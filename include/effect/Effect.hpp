@@ -8,7 +8,7 @@ using namespace std;
 class Effect {
 protected:
     string name;
-    string effectType;
+    string effectType;      // instant, dot
     string description;
     Unit* source;
     int duration;
@@ -18,7 +18,7 @@ public:
     Effect();
     Effect(string name, string effectType, string description, Unit* source, int duration);
     Effect(const Effect& other);
-    virtual ~Effect();
+    ~Effect();
     Effect& operator=(const Effect& other);
 
     string getName() const;
