@@ -10,7 +10,7 @@ protected:
 public:
     ConstantDamageSource();
     ConstantDamageSource(int base);
-    virtual void calculate(const Unit& target);
+    virtual int calculate(const Unit& target);
 };
 
 #endif

@@ -3,7 +3,7 @@
 
 class IDamageSource {
 public:
-    virtual void calculate(const Unit& target) = 0;
+    virtual int calculate(const Unit& target) = 0;
 };
 
 #endif

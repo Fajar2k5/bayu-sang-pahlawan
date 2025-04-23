@@ -10,7 +10,7 @@ protected:
 public:
     UnitBasicDamageSource();
     UnitBasicDamageSource(double multiplier);
-    virtual void calculate(const Unit& target);
+    virtual int calculate(const Unit& target);
 };
 
 #endif
