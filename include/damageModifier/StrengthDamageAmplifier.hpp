@@ -7,7 +7,7 @@ class StrengthDamageAmplifier : public IDamageAmplifier {
     public:
         StrengthDamageAmplifier();
         StrengthDamageAmplifier(double multiplier);
-        virtual int calculate(const Unit& target);
+        virtual double calculate(const Unit& target);
 };
 
 #endif

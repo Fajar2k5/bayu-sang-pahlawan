@@ -7,7 +7,7 @@ class IntelligenceDamageAmplifier : public IDamageAmplifier {
     public:
         IntelligenceDamageAmplifier();
         IntelligenceDamageAmplifier(double multiplier);
-        virtual int calculate(const Unit& target);
+        virtual double calculate(const Unit& target);
 };
 
 #endif

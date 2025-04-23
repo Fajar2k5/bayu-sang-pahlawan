@@ -8,7 +8,7 @@ protected:
 public:
     IDamageAmplifier();
     IDamageAmplifier(double multiplier);
-    virtual int calculate(const Unit& target) = 0;
+    virtual double calculate(const Unit& target) = 0;
 };
 
 #endif

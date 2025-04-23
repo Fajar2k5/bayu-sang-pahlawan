@@ -7,7 +7,7 @@ class DexterityDamageAmplifier : public IDamageAmplifier {
     public:
         DexterityDamageAmplifier();
         DexterityDamageAmplifier(double multiplier);
-        virtual int calculate(const Unit& target);
+        virtual double calculate(const Unit& target);
 };
 
 #endif
