@@ -10,7 +10,7 @@ protected:
 
 public:
     InstantEffect();
-    InstantEffect(string name, string effectType, string description, Unit* source, int duration, int healthAddition, int manaAddition);
+    InstantEffect(string name, string description, Unit* source, int duration, int healthAddition, int manaAddition);
     InstantEffect(const InstantEffect& other);
     ~InstantEffect();
     InstantEffect& operator=(const InstantEffect& other);
