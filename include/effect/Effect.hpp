@@ -1,0 +1,36 @@
+#ifndef __EFFECT__HPP__
+#define __EFFECT__HPP__
+
+#include <string>
+#include <memory>
+using namespace std;
+
+class Effect {
+protected:
+    string name;
+    string effectType;
+    string description;
+    Unit* source;
+    int duration;
+    int remainingDuration;
+    
+public:
+    Effect();
+    Effect(string name, string effectType, string description, Unit* source, int duration);
+    Effect(const Effect& other);
+    virtual ~Effect();
+    Effect& operator=(const Effect& other);
+
+    string getName() const;
+    string getEffectType() const;
+    string getDescription() const;
+    Unit* getSource() const;
+    void setSource(Unit* source);
+    int getDuration() const;
+    int getRemainingDuration() const;
+    virtual void apply(Unit& target) = 0;
+    virtual void onTick(Unit& target) = 0;
+    virtual void remove(Unit& target) = 0;
+};
+
+#endif
