@@ -4,6 +4,8 @@
 #include "IDamageAmplifier.hpp"
 
 class IntelligenceDamageAmplifier : public IDamageAmplifier {
+    protected:
+        double multiplier;
     public:
         IntelligenceDamageAmplifier();
         IntelligenceDamageAmplifier(double multiplier);
