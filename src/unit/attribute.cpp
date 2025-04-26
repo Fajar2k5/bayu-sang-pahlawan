@@ -43,6 +43,11 @@ void Attribute<T>::setBase(T value) {
 }
 
 template<class T>
+void Attribute<T>::addBase(T value) {
+    this->base += value;
+}
+
+template<class T>
 void Attribute<T>::addBonus(string key, T value) {
     this->bonus.push_back(make_pair(key, value));
 }

@@ -1,0 +1,68 @@
+#include "../../include/unit/character/assassin.hpp"
+#include "../../include/unit/character/character.hpp"
+#include "../../include/unit/unit.hpp"
+#include "../../include/unit/attribute.hpp"
+#include "../../include/unit/stats.hpp"
+
+Assassin::Assassin() : Character() {
+    this->criticalChance = 10;
+    this->criticalMultiplier = 1.1;
+}
+
+Assassin::Assassin(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
+                   int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
+                   int exp, int mastery, int gold, Inventory *inventory, float criticalChance, float criticalMultiplier) : 
+                   Character(name, type, level, currentHealth, currentMana, maxHealth,
+                             maxMana, healthRegen, manaRegen, attackDamage, defense,
+                             str, dex, intel, skills, activeEffects,
+                             exp, mastery, gold, inventory) {
+    this->criticalChance = criticalChance;
+    this->criticalMultiplier = criticalMultiplier;
+}
+
+Assassin::~Assassin() {
+}
+
+Assassin::Assassin(const Assassin& other) : Character(other) {
+    this->criticalChance = other.criticalChance;
+    this->criticalMultiplier = other.criticalMultiplier;
+}
+
+float Assassin::getCriticalChance() {
+    return this->criticalChance;
+}
+
+float Assassin::getCriticalMultiplier() {
+    return this->criticalMultiplier;
+}
+
+int calculateDamage(int attackDamage, float defense) {
+    float k = 10;
+    return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
+}
+
+void Assassin::attack(Unit enemy) {
+    srand(time(0));
+    float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
+    int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    if (randomChance <= this->criticalChance) {
+        damage *= this->criticalMultiplier;
+    }
+    enemy.takeDamage(damage);
+}
+
+void Assassin::levelUp() {
+    this->level++;
+    this->maxHealth.addBase(10);
+    this->maxMana.addBase(5);
+    this->attackDamage.addBase(5);
+    this->defense.addBase(1);
+}
+
+void Assassin::display() {
+    cout << "Assassin NIH BOSS" << endl;
+    cout << "Nama : " << this->name << endl;
+    cout << "Level : " << this->level << endl;
+    cout << "Critical Chance : " << this->criticalChance << "%" << endl;
+    cout << "Critical Multiplier : " << this->criticalMultiplier << endl;
+}

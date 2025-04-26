@@ -119,11 +119,11 @@ void Unit::attack(Unit enemy) {
 }
 
 void Unit::takeDamage(int enemyDamage) {
-
-    this->currentHealth -= enemyDamage; 
+    int damageTaken = calculateDamage(enemyDamage, this->defense.calculateValue());
+    this->currentHealth -= damageTaken; 
 }
 
-int calculateDamage(double attackDamage, double defense) {
+int calculateDamage(int attackDamage, float defense) {
     float k = 10;
     return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
@@ -151,9 +151,11 @@ void Unit::addSkill(Skill newSkill) {
 }
 
 void Unit::removeSkill(Skill deleteSkill) {
-    auto it = find(skills.begin(), skills.end(), deleteSkill);
-    if (it != skills.end()) {
-        skills.erase(it);
+    for (auto it = skills.begin(); it != skills.end(); ++it) {
+        if (it == deleteSkill) {
+            skills.erase(it);
+            return;
+        }
     }
 }
 
@@ -162,9 +164,11 @@ void Unit::addEffect(Effect newEffect) {
 }
 
 void Unit::removeEffect(Effect deleteEffect) {
-    auto it = find(activeEffects.begin(), activeEffects.end(), deleteEffect);
-    if (it != activeEffects.end()) {
-        activeEffects.erase(it);
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
+        if (it == deleteEffect) {
+            activeEffects.erase(it);
+            return;
+        }
     }
 }
 

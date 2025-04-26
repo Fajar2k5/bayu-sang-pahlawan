@@ -21,6 +21,7 @@ public:
     Attribute& operator=(const Attribute& other);
     T getBase();
     void setBase(T value);
+    void addBase(T value);
     void addBonus(string key, T value);
     void removeBonus(string key);
     void addMultiplier(string key, double value);

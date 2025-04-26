@@ -3,7 +3,7 @@
 #include "../../include/unit/attribute.hpp"
 #include "../../include/unit/stats.hpp"
 
-Character::Character() {
+Character::Character() : Unit() {
     this->exp = 0;
     this->mastery = 0;
     this->gold = 0;
