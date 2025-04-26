@@ -1,7 +1,9 @@
 #include "../../include/Armor.hpp"
 
-Armor::Armor(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_defense)
-    : Item(id, name, rarity, effects), base_defense(base_defense) {}
+Armor::Armor(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_defense)
+    : Item(id, name, rarity, effects), base_defense(base_defense) {
+    this->setPerishable(true);
+}
 
 // Item object copying
 Armor::Armor(const Armor& other) : Item(other) {}
@@ -24,3 +26,8 @@ int Armor::getBaseDefense() const { return this->rarityScaling() * this->base_de
 
 // Setters
 void Armor::setBaseDefense(int base_defense) { this->base_defense = base_defense; }
+
+
+void Armor::use() {
+    this->erodeDurability(1);
+}

@@ -1,7 +1,9 @@
 #include "../../include/Potion.hpp"
 
-Potion::Potion(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
-    : Item(id, name, rarity, effects) {}
+Potion::Potion(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
+    : Item(id, name, rarity, effects) {
+    this->setPerishable(true);
+}
     
 // Item object copying
 Potion::Potion(const Potion& other) : Item(other) {}
@@ -20,6 +22,8 @@ Potion::~Potion() {}
 
 // Potion usage
 const std::vector<Effect>& Potion::usePotion() {
-    this->setPerishable(true);
-    return this->getEffects();
-} 
+    this->durability = 0;
+    return this->effects;
+}
+
+void Potion::use() {}

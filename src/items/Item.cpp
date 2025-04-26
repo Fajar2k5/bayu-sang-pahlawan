@@ -2,8 +2,9 @@
 #include "../../include/Item.hpp"
 
 // Data from config files. 
-Item::Item(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
-    : itemID(id), name(name), rarity(rarity), effects(effects) {
+Item::Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
+    : itemID(id), name(name), effects(effects) {
+    setRarity(rarity);
     this->perishable = false; // Default value
 }
 
@@ -30,18 +31,23 @@ Item::~Item() {
     std::cout << "Item destructor called for " << this->name << std::endl;
 }
 
+bool Item::operator==(const Item& other) const {
+    return this->itemID == other.itemID;
+}
+
 // Getter
-int Item::getItemID() const { return this->itemID; }
+const std::string& Item::getId() const { return this->itemID; }
 const std::string& Item::getName() const { return this->name; }
 const std::string& Item::getRarity() const { return this->rarity; }
 const std::vector<Effect>& Item::getEffects() const { return this->effects; }
 const std::string& Item::getType() const { return this->type; }
 
 // Setters
-void Item::setItemID(int id) { this->itemID = id; }
-void Item::setName(const std::string& name) { this->name = name; }
-void Item::setRarity(const std::string& rarity) { this->rarity = rarity; }
-void Item::setEffects(const std::vector<Effect>& effects) { this->effects = effects; }
+void Item::setRarity(const std::string& rarity) {
+    this->rarity = rarity;
+    renewDurability();
+}
+void Item::setPerishable(bool perishable) { this->perishable = perishable; }
 
 // Rarity scales item stats
 double Item::rarityScaling() const {
@@ -56,4 +62,12 @@ double Item::rarityScaling() const {
 
 // Item usage
 bool Item::isPerishable() const { return this->perishable; }
-void Item::setPerishable(bool perishable) { this->perishable = perishable; }
+void Item::renewDurability() {
+    int base_durability = 60;
+    this->durability = base_durability * this->rarityScaling();
+}
+void Item::erodeDurability(int amount) {
+    if (isPerishable()) {
+        this->durability -= amount;
+    }
+}

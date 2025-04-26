@@ -7,19 +7,20 @@ class Armor : public Item {
 protected:
     int base_defense;            // Base defense of the armor
 public:
-    Armor(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_defense);
+    Armor(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_defense);
     
     // Item object copying
     Armor(const Armor& other);
     Armor& operator=(const Armor& other);
     
-    virtual ~Armor() override;
+    virtual ~Armor();
     
     // Getters
     int getBaseDefense() const;
-    
     // Setters
     void setBaseDefense(int base_defense);
+    
+    void use() override;
 };
 
 #endif

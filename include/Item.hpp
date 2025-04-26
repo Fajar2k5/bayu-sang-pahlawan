@@ -16,7 +16,7 @@ protected:
 class Item {
 protected:
     // Item info
-    int itemID;
+    std::string itemID;
     std::string name;
     std::string rarity;                 // E, D, C, B, A, S
     std::vector<Effect> effects;        // Effects granted by an item. Rarity guarantees some amount of effects
@@ -24,37 +24,41 @@ protected:
 
     // Item status
     bool perishable;                    // Perishable items should be destructed after use
+    int durability;
+
+    // Rarity scales item stats
+    double rarityScaling() const;
+
+    // Factory may modify rarity
+    void setRarity(const std::string& rarity);
+    void setPerishable(bool perishable);
+    void renewDurability();
+    void erodeDurability(int amount);
+    friend class ItemFactory;
 public:
     // Data from config files. 
-    Item(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects);
+    Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects);
     
     // Item object copying
     Item(const Item& other);
     Item& operator=(const Item& other);
     
     virtual ~Item();
+
+    // Equality by comparing itemID
+    bool operator==(const Item& other) const;
     
     // Getters
     const std::string& getType() const;
 
-    int getItemID() const;
+    const std::string& getId() const;
     const std::string& getName() const;
     const std::string& getRarity() const;
     const std::vector<Effect>& getEffects() const;
 
-    // Setters
-    void setItemID(int id);
-    void setName(const std::string& name);
-    void setRarity(const std::string& rarity);
-    void setEffects(const std::vector<Effect>& effects);
-
-    // Rarity scales item stats
-    double rarityScaling() const;
-
     // Item usage
     bool isPerishable() const;
-    void setPerishable(bool perishable);
-    // Maybe method lain: use(), equip(), unequip(), update() ...
+    virtual void use() = 0; 
 };
 
 #endif

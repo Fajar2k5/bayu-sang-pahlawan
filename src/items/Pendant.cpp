@@ -1,7 +1,9 @@
 #include "../../include/Pendant.hpp"
 
-Pendant::Pendant(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
-    : Item(id, name, rarity, effects) {}
+Pendant::Pendant(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
+    : Item(id, name, rarity, effects) {
+    this->setPerishable(false);
+}
 
 // Item object copying
 Pendant::Pendant(const Pendant& other) : Item(other) {}
@@ -17,3 +19,5 @@ Pendant& Pendant::operator=(const Pendant& other) {
 }
 
 Pendant::~Pendant() {}
+
+void Pendant::use() {}
