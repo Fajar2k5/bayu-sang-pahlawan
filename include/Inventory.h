@@ -1,4 +1,5 @@
-#pragma once
+#ifndef INVENTORY_H
+#define INVENTORY_H
 #include <vector>
 #include <utility> // for std::pair
 #include "Item.h"
@@ -40,3 +41,4 @@ class Inventory {
         void loadInventory();  // Load inventory dari file
         void loadEquipment();  // Load equipment dari file
 };
+#endif
