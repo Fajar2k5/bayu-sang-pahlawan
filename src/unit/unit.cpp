@@ -128,22 +128,26 @@ int calculateDamage(int attackDamage, float defense) {
     return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
 
-void Unit::heal() {
-    this->currentHealth += this->healthRegen.calculateValue();
-    if (this->currentHealth > this->maxHealth.calculateValue()) {
+void Unit::heal(int healValue) {
+    if (this->currentHealth + healValue > this->maxHealth.calculateValue())
+    {
         this->currentHealth = this->maxHealth.calculateValue();
+        return;
     }
+    this->currentHealth += healValue;
 }
 
-void Unit::restoreMana() {
-    this->currentMana += this->manaRegen.calculateValue();
-    if (this->currentMana > this->maxMana.calculateValue()) {
-        this->currentMana = this->maxMana.calculateValue();
+void Unit::restoreMana(int manaValue) {
+    if (this->currentMana + manaValue > this->maxMana.calculateValue())
+    {
+        this->currentHealth = this->maxMana.calculateValue();
+        return;
     }
+    this->currentMana += manaValue;
 }
 
-void Unit::useSkill() {
-    
+void Unit::useSkill(Skill usedSkill, Unit& target) {
+    usedskill.use(target);
 }
 
 void Unit::addSkill(Skill newSkill) {
@@ -173,7 +177,7 @@ void Unit::removeEffect(Effect deleteEffect) {
 }
 
 void Unit::nextTurn() {
-    this->heal();
+    this->heal(this->healthRegen.calculateValue());
     this->restoreMana();
 }
 

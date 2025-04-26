@@ -30,6 +30,7 @@ void BossMob::rage() {
 }
 
 void BossMob::decideMove() {
+    
 }
 
 void BossMob::display() {

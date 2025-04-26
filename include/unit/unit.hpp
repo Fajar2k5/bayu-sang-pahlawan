@@ -45,12 +45,13 @@ public:
     Attribute<int> getattackDamage();
     vector<Skill> getSkill();
     Stats getStats();
-    virtual void attack(Unit enemy);
+    virtual void attack(Unit& enemy);
     virtual void takeDamage(int enemyDamage);
     friend int calculateDamage(double attackDamage, double defense);
-    void heal();
-    void restoreMana();
-    virtual void useSkill();
+    void heal(int healValue);
+    void restoreMana(int manaValue);
+    void addExtraMana();
+    virtual void useSkill(Skill usedSkill, Unit& target);
     void addSkill(Skill newSkill);
     void removeSkill(Skill deleteSkill);
     void addEffect(Effect newEffect);

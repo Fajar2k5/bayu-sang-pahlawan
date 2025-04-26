@@ -51,6 +51,17 @@ void Assassin::attack(Unit enemy) {
     enemy.takeDamage(damage);
 }
 
+void Assassin::takeDamage(int damage) {
+    float missChance = (this->stats.getAgility().calculateValue()) / (100 + this->stats.getAgility().calculateValue());
+    srand(time(0));
+    float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
+    if (randomChance <= missChance)
+    {
+        return;
+    }
+    Unit::takeDamage(damage);
+}
+
 void Assassin::levelUp() {
     this->level++;
     this->maxHealth.addBase(10);

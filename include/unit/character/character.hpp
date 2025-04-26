@@ -13,6 +13,7 @@ protected:
    int mastery;
    int gold;
    Inventory *inventory;
+   int expToLevelUp;
    
 public:
     Character();

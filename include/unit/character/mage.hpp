@@ -16,7 +16,8 @@ public :
     ~Mage();
     Mage(const Mage& other);
     int getExtraMana();
-    void useSkill() override;
+    void attack();
+    void useSkill(Skill skill, Unit &target) override;
     void levelUp() override;
     void display() override;
 };

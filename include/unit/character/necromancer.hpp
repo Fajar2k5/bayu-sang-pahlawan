@@ -1,6 +1,8 @@
 #include "../unit.hpp"
 #include "character.hpp"
 #include "../mob/mob.hpp"
+#include "../mob/basicmob.hpp"
+#include "../mob/bossmob.hpp"
 #include <iostream>
 #include <vector>
 #include <cstdlib>
@@ -10,7 +12,7 @@
 
 class Necromancer : public Character {
 private :
-    vector<Mob> summons;
+    vector<Mob*> summons;
     double summonChance;
 public:
     Necromancer();
@@ -19,9 +21,11 @@ public:
                 int exp, int mastery, int gold, Inventory *inventory, vector<Mob> summons, double summonChance);
     ~Necromancer();
     Necromancer(const Necromancer& other);
-    vector<Mob> getSummons();
+    vector<Mob*> getSummons();
     double getSummonChance();
-    void attack(Unit enemy) override;
+    void summonHelper(BasicMob& enemy);
+    void summon();
+    void attack(Unit& enemy) override;
     void takeDamage(int damage);
     friend int calculateDamage(int attackDamage, float defense);
     void levelUp() override;

@@ -9,17 +9,18 @@ class Stats
 {
 private:
     Attribute<int> strength;
-    Attribute<int> dexterity;
+    Attribute<int> agility;
     Attribute<int> intelligence;
+
 public:
     Stats(/* args */);
     Stats(int str, int dex, int intel);
     ~Stats();
-    Stats(const Stats& other);
-    Stats& operator=(const Stats& other);
-    Attribute<int>& getStrength();
-    Attribute<int>& getDexterity();
-    Attribute<int>& getIntelligence();
+    Stats(const Stats &other);
+    Stats &operator=(const Stats &other);
+    Attribute<int> &getStrength();
+    Attribute<int> &getAgility();
+    Attribute<int> &getIntelligence();
 };
 
 #endif

@@ -25,7 +25,7 @@ public :
     float getCriticalMultiplier();
     friend int calculateDamage(int attackDamage, float defense);
     void attack(Unit enemy);
-    // void takeDamage(int damage);
+    void takeDamage(int damage);
     void levelUp() override;
     void display() override;
 };

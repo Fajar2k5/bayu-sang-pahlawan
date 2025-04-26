@@ -8,11 +8,12 @@ Character::Character() : Unit() {
     this->mastery = 0;
     this->gold = 0;
     this->inventory = new Inventory();
+    this->expToLevelUp = 100;
 }
 
 Character::Character(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
                      int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-                     int exp, int mastery, int gold, Inventory *inventory) : 
+                     int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp) : 
                      Unit(name, type, level, currentHealth, currentMana, maxHealth, 
                         maxMana, healthRegen, manaRegen, attackDamage, defense, 
                         str, dex, intel, skills, activeEffects) {
@@ -20,6 +21,7 @@ Character::Character(string name, string type, int level, int currentHealth, int
     this->mastery = mastery;
     this->gold = gold;
     this->inventory = inventory;
+    this->expToLevelUp = expToLevelUp;
 }
 
 Character::~Character() {
@@ -31,6 +33,7 @@ Character::Character(const Character& other) : Unit(other) {
     this->mastery = other.mastery;
     this->gold = other.gold;
     this->inventory = new Inventory(*other.inventory);
+    this->expToLevelUp = other.expToLevelUp;
 }
 
 int Character::getExp() {
