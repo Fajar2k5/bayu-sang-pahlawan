@@ -14,7 +14,7 @@ public:
     ~BossMob();
     BossMob(const BossMob& other);
     bool isRaged();
-    void takeDamage();
+    // void takeDamage(int damage);
     void rage();
     void decideMove() override;
     void display();
