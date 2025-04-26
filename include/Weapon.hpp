@@ -8,7 +8,7 @@ protected:
     int base_damage;            // Base damage of the weapon
     int bonus_damage;           // Bonus damage after other multipliers
 public:
-    Weapon(int id, const std::string& name, const std::string& rarity, int level, const std::vector<Effect>& effects, int base_damage, int bonus_damage);
+    Weapon(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_damage, int bonus_damage);
     
     // Item object copying
     Weapon(const Weapon& other);
@@ -17,7 +17,6 @@ public:
     virtual ~Weapon() override;
     
     // Getters
-    virtual const std::string& getType() const override;
     int getBaseDamage() const;
     int getBonusDamage() const;
     

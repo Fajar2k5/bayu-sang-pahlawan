@@ -1,0 +1,26 @@
+#include "../../include/Armor.hpp"
+
+Armor::Armor(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_defense)
+    : Item(id, name, rarity, effects), base_defense(base_defense) {}
+
+// Item object copying
+Armor::Armor(const Armor& other) : Item(other) {}
+Armor& Armor::operator=(const Armor& other) {
+    if (this != &other) {
+        this->itemID = other.itemID;
+        this->name = other.name;
+        this->rarity = other.rarity;
+        this->effects = other.effects;
+        this->perishable = other.perishable;
+        this->base_defense = other.base_defense;
+    }
+    return *this;
+}
+
+Armor::~Armor() {}
+
+// Getters
+int Armor::getBaseDefense() const { return this->rarityScaling() * this->base_defense; }
+
+// Setters
+void Armor::setBaseDefense(int base_defense) { this->base_defense = base_defense; }

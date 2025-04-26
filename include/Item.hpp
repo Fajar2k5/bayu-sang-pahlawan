@@ -5,7 +5,11 @@
 #include <vector>
 
 // !! Sementara. Hapus nanti
-class Effect;
+class Effect {
+protected:
+    int effectID;                      // ID of the effect
+    std::string effectName;            // Name of the effect
+};
 
 // Item abstract class
 // Derived class objects identified by getType() method
@@ -15,36 +19,37 @@ protected:
     int itemID;
     std::string name;
     std::string rarity;                 // E, D, C, B, A, S
-    int level;                          // ? Contributes scaling
     std::vector<Effect> effects;        // Effects granted by an item. Rarity guarantees some amount of effects
-    
+    std::string type;
+
     // Item status
     bool perishable;                    // Perishable items should be destructed after use
 public:
     // Data from config files. 
-    Item(int id, const std::string& name, const std::string& rarity, int level, const std::vector<Effect>& effects);
+    Item(int id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects);
     
     // Item object copying
     Item(const Item& other);
     Item& operator=(const Item& other);
     
-    virtual ~Item() = 0;
+    virtual ~Item();
     
     // Getters
-    virtual const std::string& getType() const = 0;
+    const std::string& getType() const;
 
     int getItemID() const;
     const std::string& getName() const;
     const std::string& getRarity() const;
-    int getLevel() const;
     const std::vector<Effect>& getEffects() const;
 
     // Setters
     void setItemID(int id);
     void setName(const std::string& name);
     void setRarity(const std::string& rarity);
-    void setLevel(int level);
     void setEffects(const std::vector<Effect>& effects);
+
+    // Rarity scales item stats
+    double rarityScaling() const;
 
     // Item usage
     bool isPerishable() const;
