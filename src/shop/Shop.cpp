@@ -220,3 +220,39 @@ void Shop::display(const std::string& type) const {
         std::cout << "Unknown type!" << std::endl;
     }
 }
+void Shop::addStock(Item* item, int amount) {
+    if (dynamic_cast<Weapon*>(item)) {
+        for (auto& [itemPtr, stock] : weaponStocks) {
+            if (itemPtr->getId() == item->getId()) {
+                weaponStocks[itemPtr] += amount;
+                return;
+            }
+        }
+        weaponStocks[item] = amount; 
+    } else if (dynamic_cast<Armor*>(item)) {
+        for (auto& [itemPtr, stock] : armorStocks) {
+            if (itemPtr->getId() == item->getId()) {
+                armorStocks[itemPtr] += amount;
+                return;
+            }
+        }
+        armorStocks[item] = amount;
+    } else if (dynamic_cast<Potion*>(item)) {
+        for (auto& [itemPtr, stock] : potionStocks) {
+            if (itemPtr->getId() == item->getId()) {
+                potionStocks[itemPtr] += amount;
+                return;
+            }
+        }
+        potionStocks[item] = amount;
+    } else if (dynamic_cast<Pendant*>(item)) {
+        for (auto& [itemPtr, stock] : pendantStocks) {
+            if (itemPtr->getId() == item->getId()) {
+                pendantStocks[itemPtr] += amount;
+                return;
+            }
+        }
+        pendantStocks[item] = amount;
+    } else {
+        std::cout << "Unknown item type!" << std::endl;
+}
