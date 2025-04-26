@@ -5,7 +5,8 @@
 #include "../../include/unit/stats.hpp"
 
 Berserker::Berserker() : Character() {
-    this->rageMultiplier = 1.1;
+    this->baseRageMultiplier = 1.5;
+    this->rageMultiplier = 1.5;
 }
 
 Berserker::~Berserker() {
@@ -19,8 +20,20 @@ float Berserker::getRageMultiplier() {
     return this->rageMultiplier;
 }
 
+int Berserker::calculateDamage(int attackDamage, float defense) {
+    float k = 10;
+    return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
+}
 
-void Berserker::useSkill(Skill skill) {
+void Berserker::attack(Unit &enemy) {
+    int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    enemy.takeDamage(damage);
+    this->rageMultiplier += 0.05;
+}
+
+void Berserker::useSkill(Skill skill, Unit &target) {
+    skill.use(*this, target);
+    this->rageMultiplier += 0.05;
 }
 
 void Berserker::levelUp() {
@@ -29,7 +42,9 @@ void Berserker::levelUp() {
     this->maxMana.addBase(5);
     this->attackDamage.addBase(5);
     this->defense.addBase(1);
-    this->rageMultiplier += 0.05;
+    this->stats.getStrength().addBase(3);
+    this->stats.getAgility().addBase(1);
+    this->stats.getIntelligence().addBase(1);
 }
 
 void Berserker::rage() {
@@ -48,6 +63,7 @@ void Berserker::reset() {
     if (this->currentMana > this->maxMana.calculateValue()) this->currentMana = this->maxMana.calculateValue();
     this->attackDamage.removeMultiplier("Rage");
     this->defense.removeMultiplier("Rage");
+    this->rageMultiplier = this->baseRageMultiplier;
 }
 
 void Berserker::display() {

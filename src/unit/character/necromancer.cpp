@@ -105,7 +105,7 @@ void Necromancer::levelUp()
     this->maxMana.addBase(5);
     this->attackDamage.addBase(5);
     this->defense.addBase(1);
-    this->summonChance += 2;
+    this->summonChance += 1;
 }
 
 void Necromancer::reset()
@@ -120,5 +120,5 @@ void Necromancer::display()
     cout << "Necromancer NIH BOSS" << endl;
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
-    cout << "Summon Chance : " << this->summonChance * 100.0 << "%" << endl;
+    cout << "Summon Chance : " << this->summonChance << "%" << endl;
 }

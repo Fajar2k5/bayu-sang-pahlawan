@@ -7,13 +7,16 @@
 
 class Berserker : public Character {
 private :
+    float baseRageMultiplier;
     float rageMultiplier;
 public :
     Berserker();
     ~Berserker();
     Berserker(const Berserker& other);
     float getRageMultiplier();
-    void useSkill(Skill skill);
+    int calculateDamage(int attackDamage, float defense);
+    void attack(Unit& enemy) override;
+    void useSkill(Skill skill, Unit &target) override;
     void levelUp() override;
     void rage();
     void reset();
