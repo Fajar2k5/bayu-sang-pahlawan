@@ -104,40 +104,41 @@ void Shop::sellItem(const Item& item, Inventory& playerInventory, int amount) {
     }
 
     playerInventory.remove(const_cast<Item*>(&item), amount);
-    playerInventory.addGold(sellPrice);
+    // add gold di character
+    // playerInventory.addGold(sellPrice);
     std::cout << "Sold " << amount << "x " << item.getName() << " for " << sellPrice << " gold." << std::endl;
 
-    // Tambahkan ke stok toko
-    if (const Weapon* w = dynamic_cast<const Weapon*>(&item)) {
-        // Find matching weapon in stockmap
-        for (auto& [itemPtr, stock] : weaponStocks) {
-            if (itemPtr->getId() == w->getId()) {
-                weaponStocks[itemPtr] += amount;
-                break;
-            }
-        }
-    } else if (const Armor* a = dynamic_cast<const Armor*>(&item)) {
-        for (auto& [itemPtr, stock] : armorStocks) {
-            if (itemPtr->getId() == a->getId()) {
-                armorStocks[itemPtr] += amount;
-                break;
-            }
-        }
-    } else if (const Potion* p = dynamic_cast<const Potion*>(&item)) {
-        for (auto& [itemPtr, stock] : potionStocks) {
-            if (itemPtr->getId() == p->getId()) {
-                potionStocks[itemPtr] += amount;
-                break;
-            }
-        }
-    } else if (const Pendant* pd = dynamic_cast<const Pendant*>(&item)) {
-        for (auto& [itemPtr, stock] : pendantStocks) {
-            if (itemPtr->getId() == pd->getId()) {
-                pendantStocks[itemPtr] += amount;
-                break;
-            }
-        }
-    }
+    // Tambahkan ke stok toko (gausah ditambah cik)
+    // if (const Weapon* w = dynamic_cast<const Weapon*>(&item)) {
+    //     // Find matching weapon in stockmap
+    //     for (auto& [itemPtr, stock] : weaponStocks) {
+    //         if (itemPtr->getId() == w->getId()) {
+    //             weaponStocks[itemPtr] += amount;
+    //             break;
+    //         }
+    //     }
+    // } else if (const Armor* a = dynamic_cast<const Armor*>(&item)) {
+    //     for (auto& [itemPtr, stock] : armorStocks) {
+    //         if (itemPtr->getId() == a->getId()) {
+    //             armorStocks[itemPtr] += amount;
+    //             break;
+    //         }
+    //     }
+    // } else if (const Potion* p = dynamic_cast<const Potion*>(&item)) {
+    //     for (auto& [itemPtr, stock] : potionStocks) {
+    //         if (itemPtr->getId() == p->getId()) {
+    //             potionStocks[itemPtr] += amount;
+    //             break;
+    //         }
+    //     }
+    // } else if (const Pendant* pd = dynamic_cast<const Pendant*>(&item)) {
+    //     for (auto& [itemPtr, stock] : pendantStocks) {
+    //         if (itemPtr->getId() == pd->getId()) {
+    //             pendantStocks[itemPtr] += amount;
+    //             break;
+    //         }
+    //     }
+    // }
 }
 
 
