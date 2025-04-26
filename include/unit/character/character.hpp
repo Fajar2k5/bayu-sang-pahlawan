@@ -1,0 +1,37 @@
+#include "../unit.hpp"
+#include <iostream>
+
+using namespace std;
+
+#ifndef CHARACTER_H
+#define CHARACTER_H
+
+class Character : public Unit
+{
+protected:
+   int exp;
+   int mastery;
+   int gold;
+   Inventory *inventory;
+   int expToLevelUp;
+   
+public:
+    Character();
+    Character(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
+             int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
+             int exp, int mastery, int gold, Inventory *inventory);
+    ~Character();
+    Character(const Character& other);
+    int getExp();
+    int getMastery();
+    int getGold();
+    Inventory& getInventory();
+    void addExp(int expObtained);
+    void addMastery(int masteryObtained);
+    void addGold(int goldObtained);
+    void removeGold(int goldRemoved);
+    virtual void levelUp() = 0;
+    void display();
+};
+
+#endif

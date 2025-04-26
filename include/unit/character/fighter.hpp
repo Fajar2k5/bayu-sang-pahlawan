@@ -1,0 +1,32 @@
+#include "../unit.hpp"
+#include "character.hpp"
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+#ifndef FIGHTER_H
+#define FIGHTER_H
+
+class Fighter : public Character 
+{
+private :
+    // Persentase chance to block an attack (0.0 - 100.0) 
+    float blockChance;
+
+public :
+    Fighter();
+    Fighter::Fighter(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
+        int exp, int mastery, int gold, Inventory *inventory, float blockChance);
+    ~Fighter();
+    Fighter(const Fighter& other);
+    float getBlockChance();
+    bool blockAttack();
+    void takeDamage(int enemyDamage);
+    bool Fighter::canUseSkill(Skill skill);
+    void useSkill(Skill skill, Unit &target);
+    void levelUp() override;
+    void display() override;
+};
+
+#endif
