@@ -6,3 +6,7 @@ IntelligenceAmplifier::IntelligenceAmplifier(double multiplier) : IAmplifier(), 
 double IntelligenceAmplifier::calculate(const Unit& target) {
     return target.getStats().getIntelligence().calculateValue() * multiplier;
 }
+
+unique_ptr<IAmplifier> IntelligenceAmplifier::clone() const {
+    return make_unique<IntelligenceAmplifier>(*this);
+}

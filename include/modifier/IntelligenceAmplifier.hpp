@@ -10,6 +10,7 @@ class IntelligenceAmplifier : public IAmplifier {
         IntelligenceAmplifier();
         IntelligenceAmplifier(double multiplier);
         virtual double calculate(const Unit& target);
+        virtual unique_ptr<IAmplifier> clone() const;
 };
 
 #endif

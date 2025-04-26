@@ -11,6 +11,7 @@ public:
     UnitBasicSource();
     UnitBasicSource(double multiplier);
     virtual int calculate(const Unit& target);
+    virtual unique_ptr<ISource> clone() const;
 };
 
 #endif

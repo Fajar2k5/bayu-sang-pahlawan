@@ -6,3 +6,7 @@ StrengthAmplifier::StrengthAmplifier(double multiplier) : IAmplifier(), multipli
 double StrengthAmplifier::calculate(const Unit& target) {
     return target.getStats().getStrength().calculateValue() * multiplier;
 }
+
+unique_ptr<IAmplifier> StrengthAmplifier::clone() const {
+    return make_unique<StrengthAmplifier>(*this);
+}
