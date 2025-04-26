@@ -13,7 +13,7 @@ Character::Character() : Unit() {
 
 Character::Character(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
                      int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-                     int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp) : 
+                     int exp, int mastery, int gold, Inventory *inventory) : 
                      Unit(name, type, level, currentHealth, currentMana, maxHealth, 
                         maxMana, healthRegen, manaRegen, attackDamage, defense, 
                         str, dex, intel, skills, activeEffects) {

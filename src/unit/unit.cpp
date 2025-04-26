@@ -29,7 +29,7 @@ Unit::Unit(string name, string type, int level, int currentHealth, int currentMa
     this->maxMana = Attribute<int>(maxMana);
     this->healthRegen = Attribute<int>(healthRegen);
     this->manaRegen = Attribute<int>(manaRegen);
-    this->attackDamage = Attribute<int>(attackDamage);
+    this->attackDamage = Attribute<int>(5*str);
     this->defense = Attribute<float>(defense);
     this->stats = Stats(str, dex, intel);
     this->skills = skills;
@@ -97,7 +97,7 @@ Attribute<int> Unit::getManaRegen() {
     return this->manaRegen;
 }
 
-Attribute<int> Unit::getDefense() {
+Attribute<float> Unit::getDefense() {
     return this->defense;
 }
 

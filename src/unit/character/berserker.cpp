@@ -40,11 +40,11 @@ void Berserker::levelUp() {
     this->level++;
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
-    this->attackDamage.addBase(5);
     this->defense.addBase(1);
     this->stats.getStrength().addBase(3);
     this->stats.getAgility().addBase(1);
     this->stats.getIntelligence().addBase(1);
+    this->attackDamage = Attribute<int>(5 * this->stats.getStrength().calculateValue());
 }
 
 void Berserker::rage() {

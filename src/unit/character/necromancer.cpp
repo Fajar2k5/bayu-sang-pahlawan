@@ -11,7 +11,7 @@ Necromancer::Necromancer() : Character()
 
 Necromancer::Necromancer(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
     int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-    int exp, int mastery, int gold, Inventory *inventory, vector<Mob> summons, double summonChance) : Character(name, type, level, currentHealth, currentMana, maxHealth,
+    int exp, int mastery, int gold, Inventory *inventory, vector<Mob*> summons, double summonChance) : Character(name, type, level, currentHealth, currentMana, maxHealth,
                                                                                                                                      maxMana, healthRegen, manaRegen, attackDamage, defense,
                                                                                                                                      str, dex, intel, skills, activeEffects,
                                                                                                                                      exp, mastery, gold, inventory)
@@ -103,9 +103,12 @@ void Necromancer::levelUp()
     this->level++;
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
-    this->attackDamage.addBase(5);
     this->defense.addBase(1);
     this->summonChance += 1;
+    this->stats.getStrength().addBase(1);
+    this->stats.getAgility().addBase(1);
+    this->stats.getIntelligence().addBase(3);
+    this->attackDamage = Attribute<int>(5 * this->stats.getIntelligence().calculateValue());
 }
 
 void Necromancer::reset()
