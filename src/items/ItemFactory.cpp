@@ -48,16 +48,16 @@ std::vector<std::string> ItemFactory::getAllPendants() const {
 }
 
 // Register new items
-void ItemFactory::registerWeapon(Weapon weapon) {
+void ItemFactory::registerWeapon(const Weapon& weapon) {
     weaponRegistry[weapon.getName()] = std::make_unique<Weapon>(weapon);
 }
-void ItemFactory::registerArmor(Armor armor) {
+void ItemFactory::registerArmor(const Armor& armor) {
     armorRegistry[armor.getName()] = std::make_unique<Armor>(armor);
 }
-void ItemFactory::registerPotion(Potion potion) {
+void ItemFactory::registerPotion(const Potion& potion) {
     potionRegistry[potion.getName()] = std::make_unique<Potion>(potion);
 }
-void ItemFactory::registerPendant(Pendant pendant) {
+void ItemFactory::registerPendant(const Pendant& pendant) {
     pendantRegistry[pendant.getName()] = std::make_unique<Pendant>(pendant);
 }
 

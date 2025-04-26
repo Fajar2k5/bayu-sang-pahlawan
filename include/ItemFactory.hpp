@@ -28,10 +28,10 @@ public:
     std::vector<std::string> getAllPendants() const;
 
     // Register new items
-    void registerWeapon(Weapon weapon);
-    void registerArmor(Armor armor);
-    void registerPotion(Potion potion);
-    void registerPendant(Pendant pendant);
+    void registerWeapon(const Weapon& weapon);
+    void registerArmor(const Armor& armor);
+    void registerPotion(const Potion& potion);
+    void registerPendant(const Pendant& pendant);
 
     // Create an item of a particular rarity
     Weapon createWeapon(std::string name, std::string rarity);
