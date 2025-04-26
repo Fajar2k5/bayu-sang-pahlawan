@@ -1,0 +1,74 @@
+#include "../../include/unit/character/character.hpp"
+#include "../../include/unit/unit.hpp"
+#include "../../include/unit/attribute.hpp"
+#include "../../include/unit/stats.hpp"
+
+Character::Character() {
+    this->exp = 0;
+    this->mastery = 0;
+    this->gold = 0;
+    this->inventory = new Inventory();
+}
+
+Character::Character(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
+                     int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
+                     int exp, int mastery, int gold, Inventory *inventory) : 
+                     Unit(name, type, level, currentHealth, currentMana, maxHealth, 
+                        maxMana, healthRegen, manaRegen, attackDamage, defense, 
+                        str, dex, intel, skills, activeEffects) {
+    this->exp = exp;
+    this->mastery = mastery;
+    this->gold = gold;
+    this->inventory = inventory;
+}
+
+Character::~Character() {
+    delete inventory;
+}
+
+Character::Character(const Character& other) : Unit(other) {
+    this->exp = other.exp;
+    this->mastery = other.mastery;
+    this->gold = other.gold;
+    this->inventory = new Inventory(*other.inventory);
+}
+
+int Character::getExp() {
+    return this->exp;
+}
+
+int Character::getMastery() {
+    return this->mastery;
+}
+
+int Character::getGold() {
+    return this->gold;
+}
+
+Inventory& Character::getInventory() {
+    return *this->inventory;
+}
+
+void Character::addExp(int expObtained) {
+    this->exp += expObtained;
+}
+
+void Character::addMastery(int masteryObtained) {
+    this->mastery += masteryObtained;
+}
+
+void Character::addGold(int goldObtained) {
+    this->gold += goldObtained;
+}
+
+void Character::removeGold(int goldRemoved) {
+    this->gold -= goldRemoved;
+}
+
+void Character::display() {
+    Unit::display();
+    cout << "Experience: " << this->exp << endl;
+    cout << "Mastery: " << this->mastery << endl;
+    cout << "Gold: " << this->gold << endl;
+    this->inventory->display();
+}
