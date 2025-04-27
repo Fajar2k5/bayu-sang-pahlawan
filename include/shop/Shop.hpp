@@ -4,12 +4,12 @@
 #include <string>
 #include <vector>
 #include <map>
-#include "Item.hpp"
-#include "Weapon.hpp"
-#include "Armor.hpp"
-#include "Potion.hpp"
-#include "Pendant.hpp"
-#include "Inventory.hpp"
+#include "../items/Item.hpp"
+#include "../items/Weapon.hpp"
+#include "../items/Armor.hpp"
+#include "../items/Potion.hpp"
+#include "../items/Pendant.hpp"
+#include "../inventory/Inventory.hpp"
 
 class Shop {
 private:

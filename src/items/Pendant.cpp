@@ -1,4 +1,4 @@
-#include "../../include/Pendant.hpp"
+#include "../../include/items/Pendant.hpp"
 
 Pendant::Pendant(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
     : Item(id, name, rarity, effects) {

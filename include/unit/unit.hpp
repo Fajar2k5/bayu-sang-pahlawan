@@ -2,6 +2,8 @@
 #include <string>
 #include "attribute.hpp"
 #include "stats.hpp"
+#include "../skill/Skill.hpp"
+#include "../effect/Effect.hpp"
 using namespace std;
 
 #ifndef UNIT_H

@@ -3,6 +3,7 @@
 
 #include <string>
 #include <memory>
+#include "../unit/unit.hpp"
 using namespace std;
 
 class Effect {

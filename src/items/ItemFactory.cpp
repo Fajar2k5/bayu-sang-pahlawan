@@ -1,4 +1,4 @@
-#include "../../include/ItemFactory.hpp"
+#include "../../include/items/ItemFactory.hpp"
 
 ItemFactory::ItemFactory() {
     

@@ -1,4 +1,4 @@
-#include "../../include/Inventory.hpp"
+#include "../../include/inventory/Inventory.hpp"
 #include <iostream>
 #include <algorithm>
 #include <iomanip>

@@ -1,4 +1,4 @@
-#include "../../include/Armor.hpp"
+#include "../../include/items/Armor.hpp"
 
 Armor::Armor(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, int base_defense)
     : Item(id, name, rarity, effects), base_defense(base_defense) {
