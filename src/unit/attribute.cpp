@@ -1,4 +1,4 @@
-#include "../../include/unit/attribute.hpp"
+#include "attribute.hpp"
 
 template<class T>
 Attribute<T>::Attribute() : base(T()) {

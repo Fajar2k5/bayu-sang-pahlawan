@@ -1,4 +1,4 @@
-#include "../../include/skill/Skill.hpp"
+#include "Skill.hpp"
 
 #include <cstdlib>
 #include <ctime>

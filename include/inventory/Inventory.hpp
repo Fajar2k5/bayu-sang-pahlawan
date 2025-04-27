@@ -2,11 +2,11 @@
 #define INVENTORY_H
 #include <vector>
 #include <utility> // for std::pair
-#include "Item.h"
-#include "Weapon.h"
-#include "Armor.h"
-#include "Potion.h"
-#include "Pendant.h"
+#include "Item.hpp"
+#include "Weapon.hpp"
+#include "Armor.hpp"
+#include "Potion.hpp"
+#include "Pendant.hpp"
 
 class Inventory {
     private:

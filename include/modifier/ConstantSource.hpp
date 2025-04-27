@@ -10,7 +10,7 @@ protected:
 public:
     ConstantSource();
     ConstantSource(int base);
-    virtual int calculate(const Unit& target);
+    virtual int calculate(Unit& target);
     virtual unique_ptr<ISource> clone() const;
 };
 

@@ -1,4 +1,4 @@
-#include "../../include/skill/SkillTreeNode.hpp"
+#include "SkillTreeNode.hpp"
 
 SkillTreeNode::SkillTreeNode() {}
 

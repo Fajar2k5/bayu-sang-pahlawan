@@ -1,10 +1,10 @@
-#include "../../include/Modifier/UnitBasicSource.hpp"
+#include "UnitBasicSource.hpp"
 
 UnitBasicSource::UnitBasicSource() : ISource(), multiplier(1) { }
 UnitBasicSource::UnitBasicSource(double multiplier) : ISource(), multiplier(multiplier) { }
 
-int UnitBasicSource::calculate(const Unit& target) {
-    return target.getAttack().calculateValue() * multiplier;
+int UnitBasicSource::calculate(Unit& target) {
+    return target.getattackDamage().calculateValue() * multiplier;
 }
 
 unique_ptr<ISource> UnitBasicSource::clone() const {

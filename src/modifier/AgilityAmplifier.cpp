@@ -1,9 +1,9 @@
-#include "../../include/modifier/AgilityAmplifier.hpp"
+#include "AgilityAmplifier.hpp"
 
 AgilityAmplifier::AgilityAmplifier() : IAmplifier() {}
 AgilityAmplifier::AgilityAmplifier(double multiplier) : IAmplifier(), multiplier(multiplier) {}
 
-double AgilityAmplifier::calculate(const Unit& target) {
+double AgilityAmplifier::calculate(Unit& target) {
     return target.getStats().getAgility().calculateValue() * multiplier;
 }
 
