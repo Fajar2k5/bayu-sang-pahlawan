@@ -33,9 +33,9 @@ public:
     string getDescription() const;
     int getManaCost() const;
     int getMasteryCost() const;
-    int getDamage(const Unit& caster) const;
+    int getDamage(Unit& caster) const;
     vector<pair<Effect, double>> getEffectChances() const;
-    void use(const Unit& caster, const Unit& target);
+    void use(Unit& caster, Unit& target);
     void display() const;
 };
 
