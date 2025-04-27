@@ -3,7 +3,7 @@
 ConstantSource::ConstantSource() : ISource(), base(0) {}
 ConstantSource::ConstantSource(int base) : ISource(), base(base) {} 
 
-int ConstantSource::calculate(const Unit& target) {
+int ConstantSource::calculate(Unit& target) {
     return base;
 }
 

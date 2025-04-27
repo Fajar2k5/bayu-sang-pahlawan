@@ -9,7 +9,7 @@ class StrengthAmplifier : public IAmplifier {
     public:
         StrengthAmplifier();
         StrengthAmplifier(double multiplier);
-        virtual double calculate(const Unit& target);
+        virtual double calculate(Unit& target);
         virtual unique_ptr<IAmplifier> clone() const;
 };
 

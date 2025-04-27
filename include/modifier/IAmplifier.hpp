@@ -7,7 +7,7 @@ using namespace std;
 
 class IAmplifier {
 public:
-    virtual double calculate(const Unit& target) = 0;
+    virtual double calculate(Unit& target) = 0;
     virtual unique_ptr<IAmplifier> clone() const = 0;
 };
 

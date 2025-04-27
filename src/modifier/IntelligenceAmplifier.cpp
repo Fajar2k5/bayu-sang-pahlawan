@@ -3,7 +3,7 @@
 IntelligenceAmplifier::IntelligenceAmplifier() : IAmplifier() {}
 IntelligenceAmplifier::IntelligenceAmplifier(double multiplier) : IAmplifier(), multiplier(multiplier) {}
 
-double IntelligenceAmplifier::calculate(const Unit& target) {
+double IntelligenceAmplifier::calculate(Unit& target) {
     return target.getStats().getIntelligence().calculateValue() * multiplier;
 }
 
