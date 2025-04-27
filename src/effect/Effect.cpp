@@ -2,6 +2,7 @@
 
 Effect::Effect() {
     this->name = "No Name";
+    this->level = 1;
     this->effectType = "None";
     this->description = "No Description";
     this->source = nullptr;
@@ -9,8 +10,9 @@ Effect::Effect() {
     this->remainingDuration = 0;
 }
 
-Effect::Effect(string name, string effectType, string description, Unit* source, int duration) {
+Effect::Effect(string name, int level, string effectType, string description, Unit* source, int duration) {
     this->name = name;
+    this->level = level;
     this->effectType = effectType;
     this->description = description;
     this->source = source;
@@ -20,6 +22,7 @@ Effect::Effect(string name, string effectType, string description, Unit* source,
 
 Effect::Effect(const Effect& other) {
     this->name = other.name;
+    this->level = other.level;
     this->effectType = other.effectType;
     this->description = other.description;
     this->source = other.source;
@@ -31,6 +34,7 @@ Effect::~Effect() {}
 
 Effect& Effect::operator=(const Effect& other) {
     this->name = other.name;
+    this->level = other.level;
     this->effectType = other.effectType;
     this->description = other.description;
     this->source = other.source;

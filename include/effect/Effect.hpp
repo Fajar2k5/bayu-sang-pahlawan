@@ -8,6 +8,7 @@ using namespace std;
 class Effect {
 protected:
     string name;
+    int level;
     string effectType;      // instant, dot
     string description;
     Unit* source;
@@ -16,7 +17,7 @@ protected:
     
 public:
     Effect();
-    Effect(string name, string effectType, string description, Unit* source, int duration);
+    Effect(string name, int level, string effectType, string description, Unit* source, int duration);
     Effect(const Effect& other);
     ~Effect();
     Effect& operator=(const Effect& other);
@@ -28,6 +29,7 @@ public:
     void setSource(Unit* source);
     int getDuration() const;
     int getRemainingDuration() const;
+    
     virtual void apply(Unit& target) = 0;
     virtual void onTick(Unit& target) = 0;
     virtual void remove(Unit& target) = 0;
