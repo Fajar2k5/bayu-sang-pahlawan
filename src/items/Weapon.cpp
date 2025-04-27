@@ -23,6 +23,7 @@ Weapon& Weapon::operator=(const Weapon& other) {
 Weapon::~Weapon() {}
 
 // Getters
+std::string Weapon::getType() const { return "Weapon"; }
 int Weapon::getBaseDamage() const { return this->rarityScaling() * this->base_damage; }
 int Weapon::getBonusDamage() const { return this->rarityScaling() * this->bonus_damage; }
 

@@ -28,7 +28,7 @@ Item& Item::operator=(const Item& other) {
 }
 
 Item::~Item() {
-    std::cout << "Item destructor called for " << this->name << std::endl;
+    // std::cout << "Item destructor called for " << this->name << std::endl;
 }
 
 bool Item::operator==(const Item& other) const {
@@ -40,7 +40,6 @@ const std::string& Item::getId() const { return this->itemID; }
 const std::string& Item::getName() const { return this->name; }
 const std::string& Item::getRarity() const { return this->rarity; }
 const std::vector<Effect>& Item::getEffects() const { return this->effects; }
-const std::string& Item::getType() const { return this->type; }
 
 // Setters
 void Item::setRarity(const std::string& rarity) {
@@ -62,6 +61,7 @@ double Item::rarityScaling() const {
 
 // Item usage
 bool Item::isPerishable() const { return this->perishable; }
+int Item::getDurability() const { return this->durability; }
 void Item::renewDurability() {
     int base_durability = 60;
     this->durability = base_durability * this->rarityScaling();

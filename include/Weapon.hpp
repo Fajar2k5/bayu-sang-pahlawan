@@ -17,6 +17,7 @@ public:
     virtual ~Weapon();
     
     // Getters
+    virtual std::string getType() const override;
     int getBaseDamage() const;
     int getBonusDamage() const;
     

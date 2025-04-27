@@ -20,4 +20,6 @@ Pendant& Pendant::operator=(const Pendant& other) {
 
 Pendant::~Pendant() {}
 
+std::string Pendant::getType() const { return "Pendant"; }
+
 void Pendant::use() {}

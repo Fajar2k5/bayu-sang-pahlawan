@@ -14,7 +14,8 @@ public:
 
     virtual ~Pendant();
 
-    void use() override;
+    virtual std::string getType() const override;
+    virtual void use() override;
 };
 
 #endif

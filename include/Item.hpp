@@ -20,7 +20,6 @@ protected:
     std::string name;
     std::string rarity;                 // E, D, C, B, A, S
     std::vector<Effect> effects;        // Effects granted by an item. Rarity guarantees some amount of effects
-    std::string type;
 
     // Item status
     bool perishable;                    // Perishable items should be destructed after use
@@ -49,8 +48,7 @@ public:
     bool operator==(const Item& other) const;
     
     // Getters
-    const std::string& getType() const;
-
+    virtual std::string getType() const = 0;    // Identify object subclass type
     const std::string& getId() const;
     const std::string& getName() const;
     const std::string& getRarity() const;
@@ -58,6 +56,7 @@ public:
 
     // Item usage
     bool isPerishable() const;
+    int getDurability() const;
     virtual void use() = 0; 
 };
 

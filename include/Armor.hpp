@@ -16,11 +16,12 @@ public:
     virtual ~Armor();
     
     // Getters
+    virtual std::string getType() const override;
     int getBaseDefense() const;
     // Setters
     void setBaseDefense(int base_defense);
     
-    void use() override;
+    virtual void use() override;
 };
 
 #endif

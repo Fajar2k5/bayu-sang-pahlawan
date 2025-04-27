@@ -14,10 +14,12 @@ public:
     
     virtual ~Potion();
 
+    virtual std::string getType() const override;
+
     // Potion usage
     const std::vector<Effect>& usePotion(); // Alias for getEffects()
 
-    void use() override;
+    virtual void use() override;
 };
 
 #endif

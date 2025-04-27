@@ -20,6 +20,8 @@ Potion& Potion::operator=(const Potion& other) {
 
 Potion::~Potion() {}
 
+std::string Potion::getType() const { return "Potion"; }
+
 // Potion usage
 const std::vector<Effect>& Potion::usePotion() {
     this->durability = 0;

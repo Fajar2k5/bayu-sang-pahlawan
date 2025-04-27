@@ -22,6 +22,7 @@ Armor& Armor::operator=(const Armor& other) {
 Armor::~Armor() {}
 
 // Getters
+std::string Armor::getType() const { return "Armor"; }
 int Armor::getBaseDefense() const { return this->rarityScaling() * this->base_defense; }
 
 // Setters
