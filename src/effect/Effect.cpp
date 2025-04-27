@@ -47,6 +47,14 @@ string Effect::getName() const {
     return this->name;
 }
 
+int Effect::getLevel() const {
+    return this->level;
+}
+
+void Effect::setLevel(int level) {
+    this->level = level;
+}
+
 string Effect::getEffectType() const {
     return this->effectType;
 }
