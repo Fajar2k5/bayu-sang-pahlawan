@@ -1,4 +1,4 @@
-#include "../../include/Shop.h"
+#include "../../include/Shop.hpp"
 #include <cstdlib>
 #include <ctime>
 
