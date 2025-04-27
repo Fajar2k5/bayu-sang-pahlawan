@@ -1,4 +1,4 @@
-#include "../../include/Modifier/UnitBasicSource.hpp"
+#include "UnitBasicSource.hpp"
 
 UnitBasicSource::UnitBasicSource() : ISource(), multiplier(1) { }
 UnitBasicSource::UnitBasicSource(double multiplier) : ISource(), multiplier(multiplier) { }

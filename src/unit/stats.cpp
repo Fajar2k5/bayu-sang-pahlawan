@@ -1,4 +1,4 @@
-#include "../../include/unit/stats.hpp"
+#include "stats.hpp"
 
 Stats::Stats(/* args */)
 {

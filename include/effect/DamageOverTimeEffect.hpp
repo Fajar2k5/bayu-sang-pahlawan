@@ -2,8 +2,8 @@
 #define __DAMAGEOVERTIMEEFFECT__HPP__
 
 #include "Effect.hpp"
-#include "../modifier/ISource.hpp"
-#include "../modifier/IAmplifier.hpp"
+#include "ISource.hpp"
+#include "IAmplifier.hpp"
 #include <memory>
 
 

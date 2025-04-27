@@ -1,4 +1,4 @@
-#include "../../include/modifier/IntelligenceAmplifier.hpp"
+#include "IntelligenceAmplifier.hpp"
 
 IntelligenceAmplifier::IntelligenceAmplifier() : IAmplifier() {}
 IntelligenceAmplifier::IntelligenceAmplifier(double multiplier) : IAmplifier(), multiplier(multiplier) {}

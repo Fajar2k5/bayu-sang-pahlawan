@@ -1,4 +1,4 @@
-#include "../../include/effect/DamageOverTimeEffect.hpp"
+#include "DamageOverTimeEffect.hpp"
 
 DamageOverTimeEffect::DamageOverTimeEffect() : Effect() {
     this->effectType = "dos";

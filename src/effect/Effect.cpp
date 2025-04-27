@@ -1,4 +1,4 @@
-#include "../../include/effect/Effect.hpp"
+#include "Effect.hpp"
 
 Effect::Effect() {
     this->id = "None";

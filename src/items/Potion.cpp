@@ -1,4 +1,4 @@
-#include "../../include/Potion.hpp"
+#include "Potion.hpp"
 
 Potion::Potion(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
     : Item(id, name, rarity, effects) {

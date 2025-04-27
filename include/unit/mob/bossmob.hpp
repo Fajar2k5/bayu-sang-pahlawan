@@ -1,5 +1,5 @@
 #include <iostream>
-#include "../unit.hpp"
+#include "unit.hpp"
 #include "mob.hpp"
 
 #ifndef BOSSMOB_H

@@ -1,6 +1,7 @@
 #ifndef __EFFECT__HPP__
 #define __EFFECT__HPP__
 
+#include "unit.hpp"
 #include <string>
 #include <memory>
 using namespace std;

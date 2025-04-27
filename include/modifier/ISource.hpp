@@ -1,6 +1,7 @@
 #ifndef __ISOURCE__HPP__
 #define __ISOURCE__HPP__
 
+#include "unit.hpp"
 #include <memory>
 using namespace std;
 

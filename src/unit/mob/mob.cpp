@@ -1,7 +1,7 @@
-#include "../../include/unit/mob/mob.hpp"
-#include "../../include/unit/unit.hpp"
-#include "../../include/unit/attribute.hpp"
-#include "../../include/unit/stats.hpp"
+#include "mob.hpp"
+#include "unit.hpp"
+#include "attribute.hpp"
+#include "stats.hpp"
 
 Mob::Mob() : Unit() {
     this->mobType = "";
