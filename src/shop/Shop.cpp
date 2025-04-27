@@ -81,7 +81,7 @@ void Shop::buyItem(Character& player,Item* item, Inventory& playerInventory, int
         if (it != stockMap->end() && it->second >= amount) {
             (*stockMap)[item] -= amount;
             player.removeGold(price);
-            std::cout << "Bought " << std::min(amount,64) << "x " << item->getName() << " for " << price << " gold." << std::endl;
+            playerInventory.add(item, amount);
             std::cout << "Bought " << std::min(amount,64) << "x " << item->getName() << " for " << price << " gold." << std::endl;
         } else {
             std::cout << "Not enough stock for " << item->getName() << "." << std::endl;
