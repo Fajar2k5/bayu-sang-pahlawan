@@ -6,8 +6,8 @@ DamageOverTimeEffect::DamageOverTimeEffect() : Effect() {
     this->damageAmplifier = nullptr;
 }
 
-DamageOverTimeEffect::DamageOverTimeEffect(string name, string effectType, string description, Unit* source, int duration, 
-        unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) : Effect(name, effectType, description, source, duration) {
+DamageOverTimeEffect::DamageOverTimeEffect(string id, string name, int level, string effectType, string description, Unit* source, int duration, 
+        unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) : Effect(id, name, level, effectType, description, source, duration) {
     this->effectType = "dos";
     this->damageSource = move(damageSource);
     this->damageAmplifier = move(damageAmplifier);

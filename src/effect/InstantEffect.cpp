@@ -6,8 +6,8 @@ InstantEffect::InstantEffect() : Effect() {
     this->manaAddition = 0;
 }
 
-InstantEffect::InstantEffect(string name, string description, Unit* source, int duration, int healthAddition, int manaAddition) : 
-                Effect(name, "instant", description, source, duration) {
+InstantEffect::InstantEffect(string id, string name, int level, string description, Unit* source, int duration, int healthAddition, int manaAddition) : 
+                Effect(id, name, level, "instant", description, source, duration) {
     this->healthAddition = healthAddition;
     this->manaAddition = manaAddition;
 }
