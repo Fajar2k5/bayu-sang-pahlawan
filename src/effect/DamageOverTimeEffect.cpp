@@ -39,3 +39,7 @@ void DamageOverTimeEffect::onTick(Unit& target) {
 }
 
 void DamageOverTimeEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> DamageOverTimeEffect::clone() const {
+    return make_unique<DamageOverTimeEffect>(*this);
+}

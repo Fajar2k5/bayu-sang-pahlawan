@@ -1,6 +1,7 @@
 #include "../../include/effect/Effect.hpp"
 
 Effect::Effect() {
+    this->id = "None";
     this->name = "No Name";
     this->level = 1;
     this->effectType = "None";
@@ -10,7 +11,8 @@ Effect::Effect() {
     this->remainingDuration = 0;
 }
 
-Effect::Effect(string name, int level, string effectType, string description, Unit* source, int duration) {
+Effect::Effect(string id, string name, int level, string effectType, string description, Unit* source, int duration) {
+    this->id = id;
     this->name = name;
     this->level = level;
     this->effectType = effectType;
@@ -21,6 +23,7 @@ Effect::Effect(string name, int level, string effectType, string description, Un
 }
 
 Effect::Effect(const Effect& other) {
+    this->id = other.id;
     this->name = other.name;
     this->level = other.level;
     this->effectType = other.effectType;
@@ -33,6 +36,7 @@ Effect::Effect(const Effect& other) {
 Effect::~Effect() {}
 
 Effect& Effect::operator=(const Effect& other) {
+    this->id = other.id;
     this->name = other.name;
     this->level = other.level;
     this->effectType = other.effectType;
@@ -41,6 +45,10 @@ Effect& Effect::operator=(const Effect& other) {
     this->duration = other.duration;
     this->remainingDuration = other.remainingDuration;
     return *this;
+}
+
+string Effect::getId() const {
+    return this->id;
 }
 
 string Effect::getName() const {

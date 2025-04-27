@@ -41,3 +41,7 @@ void InstantEffect::apply(Unit& target) {
 void InstantEffect::onTick(Unit& target) {}
 
 void InstantEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> InstantEffect::clone() const {
+    return make_unique<InstantEffect>(*this);
+}
