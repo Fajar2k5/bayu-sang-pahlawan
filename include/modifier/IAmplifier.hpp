@@ -1,7 +1,6 @@
 #ifndef __IAMPLIFIER__HPP__
 #define __IAMPLIFIER__HPP__
 
-#include "unit.hpp"
 #include <memory>
 using namespace std;
 

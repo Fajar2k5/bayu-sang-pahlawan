@@ -1,5 +1,4 @@
-#include "unit.hpp"
-#include "inventory.hpp"
+#include "../unit.hpp"
 #include <iostream>
 
 using namespace std;

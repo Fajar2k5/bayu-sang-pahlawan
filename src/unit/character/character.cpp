@@ -1,7 +1,7 @@
-#include "character.hpp"
-#include "unit.hpp"
-#include "attribute.hpp"
-#include "stats.hpp"
+#include "../../include/unit/character/character.hpp"
+#include "../../include/unit/unit.hpp"
+#include "../../include/unit/attribute.hpp"
+#include "../../include/unit/stats.hpp"
 
 Character::Character() : Unit() {
     this->exp = 0;

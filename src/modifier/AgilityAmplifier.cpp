@@ -1,4 +1,4 @@
-#include "AgilityAmplifier.hpp"
+#include "../../include/modifier/AgilityAmplifier.hpp"
 
 AgilityAmplifier::AgilityAmplifier() : IAmplifier() {}
 AgilityAmplifier::AgilityAmplifier(double multiplier) : IAmplifier(), multiplier(multiplier) {}

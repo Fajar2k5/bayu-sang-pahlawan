@@ -1,4 +1,4 @@
-#include "SkillTree.hpp"
+#include "../../include/skill/SkillTree.hpp"
 
 SkillTree::SkillTree() {
     this->root = nullptr;

@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Item.hpp"
+#include "../../include/Item.hpp"
 
 // Data from config files. 
 Item::Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)

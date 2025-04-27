@@ -1,10 +1,9 @@
 #ifndef __SKILL__HPP__
 #define __SKILL__HPP__
 
-#include "unit.hpp"
-#include "ISource.hpp"
-#include "IAmplifier.hpp"
-#include "Effect.hpp"
+#include "../modifier/ISource.hpp"
+#include "../modifier/IAmplifier.hpp"
+#include "../effect/Effect.hpp"
 #include <string>
 #include <vector>
 #include <utility>

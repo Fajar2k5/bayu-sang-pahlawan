@@ -1,4 +1,4 @@
-#include "EffectFactory.hpp"
+#include "../../include/effect/EffectFactory.hpp"
 
 unordered_map<string, unique_ptr<Effect>&> EffectFactory::getRegistry() {
     static unordered_map<string, unique_ptr<Effect>&> registry;

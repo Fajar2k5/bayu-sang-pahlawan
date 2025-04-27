@@ -1,6 +1,6 @@
-#include "unit.hpp"
-#include "attribute.hpp"
-#include "stats.hpp"
+#include "../../include/unit/unit.hpp"
+#include "../../include/unit/attribute.hpp"
+#include "../../include/unit/stats.hpp"
 
 Unit::Unit() {
     this->name = "";

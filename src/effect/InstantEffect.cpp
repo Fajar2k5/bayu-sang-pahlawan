@@ -1,4 +1,4 @@
-#include "InstantEffect.hpp"
+#include "../../include/effect/InstantEffect.hpp"
 
 InstantEffect::InstantEffect() : Effect() {
     this->effectType = "instant";

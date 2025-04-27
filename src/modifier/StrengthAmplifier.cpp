@@ -1,4 +1,4 @@
-#include "StrengthAmplifier.hpp"
+#include "../../include/modifier/StrengthAmplifier.hpp"
 
 StrengthAmplifier::StrengthAmplifier() : IAmplifier() {}
 StrengthAmplifier::StrengthAmplifier(double multiplier) : IAmplifier(), multiplier(multiplier) {}

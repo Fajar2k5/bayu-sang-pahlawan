@@ -1,8 +1,8 @@
-#include "unit.hpp"
+#include "../unit.hpp"
 #include "character.hpp"
-#include "mob.hpp"
-#include "basicmob.hpp"
-#include "bossmob.hpp"
+#include "../mob/mob.hpp"
+#include "../mob/basicmob.hpp"
+#include "../mob/bossmob.hpp"
 #include <iostream>
 #include <vector>
 #include <cstdlib>

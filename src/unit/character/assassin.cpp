@@ -1,8 +1,8 @@
-#include "assassin.hpp"
-#include "character.hpp"
-#include "unit.hpp"
-#include "attribute.hpp"
-#include "stats.hpp"
+#include "../../include/unit/character/assassin.hpp"
+#include "../../include/unit/character/character.hpp"
+#include "../../include/unit/unit.hpp"
+#include "../../include/unit/attribute.hpp"
+#include "../../include/unit/stats.hpp"
 
 Assassin::Assassin() : Character() {
     this->criticalChance = 10;
