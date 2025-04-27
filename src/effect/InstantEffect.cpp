@@ -28,16 +28,20 @@ InstantEffect& InstantEffect::operator=(const InstantEffect& other) {
 
 void InstantEffect::apply(Unit& target) {
     if (this->healthAddition > 0) {
-        target.heal(this->healthAddition);
+        target.heal(this->healthAddition * this->level);
     } else if (this->healthAddition < 0) {
-        target.takeDamage(-this->healthAddition);
+        target.takeDamage(-this->healthAddition * this->level);
     }
 
     if (this->manaAddition > 0) {
-        target.restoreMana(this->manaAddition);
+        target.restoreMana(this->manaAddition * this->level);
     }
 }
 
 void InstantEffect::onTick(Unit& target) {}
 
 void InstantEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> InstantEffect::clone() const {
+    return make_unique<InstantEffect>(*this);
+}

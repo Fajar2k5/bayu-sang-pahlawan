@@ -22,6 +22,8 @@ public:
     virtual void apply(Unit& target);
     virtual void onTick(Unit& target);
     virtual void remove(Unit& target);
+
+    virtual unique_ptr<Effect> clone() const;
 };
 
 #endif

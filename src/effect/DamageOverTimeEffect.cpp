@@ -32,12 +32,14 @@ void DamageOverTimeEffect::apply(Unit& target) {}
 
 void DamageOverTimeEffect::onTick(Unit& target) {
     if (this->remainingDuration > 0) {
-        int damage = (int) (this->damageSource->calculate(*source) * this->damageAmplifier->calculate(*source));
+        int damage = (int) (this->damageSource->calculate(*source) * this->damageAmplifier->calculate(*source) * this->level);
         target.takeDamage(damage);
-    } else {
-        this->remove(target);
-    }
+    } 
     this->remainingDuration--;
 }
 
 void DamageOverTimeEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> DamageOverTimeEffect::clone() const {
+    return make_unique<DamageOverTimeEffect>(*this);
+}
