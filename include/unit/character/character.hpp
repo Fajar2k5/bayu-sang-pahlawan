@@ -30,6 +30,7 @@ public:
     void addMastery(int masteryObtained);
     void addGold(int goldObtained);
     void removeGold(int goldRemoved);
+    void usePotion(Potion usedPotion);
     virtual void levelUp() = 0;
     void display();
 };
