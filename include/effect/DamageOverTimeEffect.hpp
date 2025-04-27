@@ -1,0 +1,27 @@
+#ifndef __DAMAGEOVERTIMEEFFECT__HPP__
+#define __DAMAGEOVERTIMEEFFECT__HPP__
+
+#include "Effect.hpp"
+#include "../modifier/ISource.hpp"
+#include "../modifier/IAmplifier.hpp"
+#include <memory>
+
+
+class DamageOverTimeEffect : public Effect {
+protected:
+    unique_ptr<ISource> damageSource;
+    unique_ptr<IAmplifier> damageAmplifier;
+    
+public:
+    DamageOverTimeEffect();
+    DamageOverTimeEffect(string name, string effectType, string description, Unit* source, int duration, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
+    DamageOverTimeEffect(const DamageOverTimeEffect& other);
+    ~DamageOverTimeEffect();
+    DamageOverTimeEffect& operator=(const DamageOverTimeEffect& other);
+
+    virtual void apply(Unit& target);
+    virtual void onTick(Unit& target);
+    virtual void remove(Unit& target);
+};
+
+#endif

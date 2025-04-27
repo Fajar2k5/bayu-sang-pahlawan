@@ -1,0 +1,23 @@
+#ifndef __INSTANTEFFECT__HPP__
+#define __INSTANTEFFECT__HPP__
+
+#include "Effect.hpp"
+
+class InstantEffect : public Effect {
+protected:
+    int healthAddition;
+    int manaAddition;
+
+public:
+    InstantEffect();
+    InstantEffect(string name, string description, Unit* source, int duration, int healthAddition, int manaAddition);
+    InstantEffect(const InstantEffect& other);
+    ~InstantEffect();
+    InstantEffect& operator=(const InstantEffect& other);
+
+    virtual void apply(Unit& target);
+    virtual void onTick(Unit& target);
+    virtual void remove(Unit& target);
+};
+
+#endif

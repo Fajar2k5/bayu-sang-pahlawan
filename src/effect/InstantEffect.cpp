@@ -1,0 +1,43 @@
+#include "../../include/effect/InstantEffect.hpp"
+
+InstantEffect::InstantEffect() : Effect() {
+    this->effectType = "instant";
+    this->healthAddition = 0;
+    this->manaAddition = 0;
+}
+
+InstantEffect::InstantEffect(string name, string description, Unit* source, int duration, int healthAddition, int manaAddition) : 
+                Effect(name, "instant", description, source, duration) {
+    this->healthAddition = healthAddition;
+    this->manaAddition = manaAddition;
+}
+
+InstantEffect::InstantEffect(const InstantEffect& other) : Effect(other) {
+    this->healthAddition = other.healthAddition;
+    this->manaAddition = other.manaAddition;
+}
+
+InstantEffect::~InstantEffect() {}
+
+InstantEffect& InstantEffect::operator=(const InstantEffect& other) {
+    Effect::operator=(other);
+    this->healthAddition = other.healthAddition;
+    this->manaAddition = other.manaAddition;
+    return *this;
+}
+
+void InstantEffect::apply(Unit& target) {
+    if (this->healthAddition > 0) {
+        target.heal(this->healthAddition);
+    } else if (this->healthAddition < 0) {
+        target.takeDamage(-this->healthAddition);
+    }
+
+    if (this->manaAddition > 0) {
+        target.restoreMana(this->manaAddition);
+    }
+}
+
+void InstantEffect::onTick(Unit& target) {}
+
+void InstantEffect::remove(Unit& target) {}
