@@ -24,8 +24,8 @@ bool Inventory::checkFit(Item* item, int amount) const {
 }
 
 // Cek apakah pemain memiliki cukup gold untuk membeli item
-bool Inventory::checkGold(int amount) const {
-    return gold >= amount;
+bool Inventory::checkGold(Character& player,int amount) const {
+    return player.getGold() >= amount;
 }
 
 // Menambah item ke dalam inventory
