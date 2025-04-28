@@ -9,9 +9,9 @@ Fighter::Fighter() : Character()
     this->blockChance = 10;
 }
 
-Fighter::Fighter(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
+Fighter::Fighter(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
                  int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-                 int exp, int mastery, int gold, Inventory *inventory, float blockChance) : Character(name, type, level, currentHealth, currentMana, maxHealth,
+                 int exp, int mastery, int gold, Inventory *inventory, float blockChance) : Character(name, type, level, maxHealth,
                                                                                                       maxMana, healthRegen, manaRegen, attackDamage, defense,
                                                                                                       str, dex, intel, skills, activeEffects,
                                                                                                       exp, mastery, gold, inventory)
@@ -29,6 +29,11 @@ bool Fighter::blockAttack()
     srand(time(0));
     float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
     return randomChance <= this->blockChance;
+}
+
+int calculateDamage(int attackDamage, float defense) {
+    float k = 10;
+    return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
 
 void Fighter::takeDamage(int enemyDamage)

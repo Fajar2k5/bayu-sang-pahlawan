@@ -24,12 +24,12 @@ protected:
     Attribute<int> attackDamage;
     Attribute<float> defense;
     Stats stats;
-    vector<Skill> skills;
+    vector<Skill*> skills;
     vector<Effect> activeEffects;
 public:
     Unit();
-    Unit(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
-         int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects);
+    Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects);
     ~Unit();
     Unit(const Unit& other);
     Unit& operator=(const Unit& other);
@@ -43,9 +43,9 @@ public:
     Attribute<int> getHealthRegen();
     Attribute<int> getMaxMana();
     Attribute<int> getManaRegen();
-    Attribute<int> getDefense();
+    Attribute<float> getDefense();
     Attribute<int> getattackDamage();
-    vector<Skill> getSkill();
+    vector<Skill*> getSkills();
     Stats getStats();
     virtual void attack(Unit& enemy);
     virtual void takeDamage(int enemyDamage);
@@ -53,9 +53,9 @@ public:
     void heal(int healValue);
     void restoreMana(int manaValue);
     void addExtraMana();
-    virtual void useSkill(Skill usedSkill, Unit& target);
-    void addSkill(Skill newSkill);
-    void removeSkill(Skill deleteSkill);
+    virtual void useSkill(Skill* usedSkill, Unit& target);
+    void addSkill(Skill* newSkill);
+    void removeSkill(Skill* deleteSkill);
     void addEffect(Effect newEffect);
     void removeEffect(Effect deleteEffect);
     void nextTurn();

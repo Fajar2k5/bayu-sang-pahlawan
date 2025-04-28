@@ -18,9 +18,9 @@ protected:
    
 public:
     Character();
-    Character(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
+    Character(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
              int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-             int exp, int mastery, int gold, Inventory *inventory);
+             int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp);
     ~Character();
     Character(const Character& other);
     int getExp();
@@ -31,7 +31,7 @@ public:
     void addMastery(int masteryObtained);
     void addGold(int goldObtained);
     void removeGold(int goldRemoved);
-    void usePotion(Potion usedPotion);
+    void usePotion(Potion *usedPotion);
     virtual void levelUp() = 0;
     void display();
 };

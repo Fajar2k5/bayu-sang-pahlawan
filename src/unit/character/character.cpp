@@ -11,12 +11,10 @@ Character::Character() : Unit() {
     this->expToLevelUp = 100;
 }
 
-Character::Character(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
-                     int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-                     int exp, int mastery, int gold, Inventory *inventory) : 
-                     Unit(name, type, level, currentHealth, currentMana, maxHealth, 
-                        maxMana, healthRegen, manaRegen, attackDamage, defense, 
-                        str, dex, intel, skills, activeEffects) {
+Character::Character(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
+    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
+    int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp) : Unit(name, type, level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, 
+                                                            defense, str, dex, intel, skills, activeEffects) {
     this->exp = exp;
     this->mastery = mastery;
     this->gold = gold;
@@ -68,9 +66,9 @@ void Character::removeGold(int goldRemoved) {
     this->gold -= goldRemoved;
 }
 
-void Character::usePotion(Potion usedPotion) {
-    this->inventory->removeItem(usedPotion);
-    usedPotion.use(*this);
+void Character::usePotion(Potion *usedPotion) {
+    usedPotion->usePotion();
+    this->inventory->remove(usedPotion, 1);
 }
 
 void Character::display() {
@@ -78,5 +76,5 @@ void Character::display() {
     cout << "Experience: " << this->exp << endl;
     cout << "Mastery: " << this->mastery << endl;
     cout << "Gold: " << this->gold << endl;
-    this->inventory->display();
+    this->inventory->displayBackpack();
 }
