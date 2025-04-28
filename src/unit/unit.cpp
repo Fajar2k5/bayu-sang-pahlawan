@@ -19,7 +19,7 @@ Unit::Unit() {
 }
 
 Unit::Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect> activeEffects)
+    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects)
 {
     this->name = name;
     this->type = type;
@@ -154,7 +154,7 @@ void Unit::restoreMana(int manaValue) {
 }
 
 void Unit::useSkill(Skill* usedSkill, Unit& target) {
-    usedSkill->use(target);
+    usedSkill->use(*this, target);
 }
 
 void Unit::addSkill(Skill* newSkill) {
@@ -163,7 +163,7 @@ void Unit::addSkill(Skill* newSkill) {
 
 void Unit::removeSkill(Skill* deleteSkill) {
     for (auto it = skills.begin(); it != skills.end(); ++it) {
-        if (it == deleteSkill) {
+        if (*it == deleteSkill) {
             skills.erase(it);
             return;
         }
@@ -174,9 +174,9 @@ void Unit::addEffect(Effect* newEffect) {
     this->activeEffects.push_back(newEffect);
 }
 
-void Unit::removeEffect(Effect deleteEffect) {
+void Unit::removeEffect(Effect* deleteEffect) {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        if (it == deleteEffect) {
+        if (*it == deleteEffect) {
             activeEffects.erase(it);
             return;
         }
@@ -185,7 +185,7 @@ void Unit::removeEffect(Effect deleteEffect) {
 
 void Unit::nextTurn() {
     this->heal(this->healthRegen.calculateValue());
-    this->restoreMana();
+    this->restoreMana(this->manaRegen.calculateValue());
 }
 
 void Unit::reset() {

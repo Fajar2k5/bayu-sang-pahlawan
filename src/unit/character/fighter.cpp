@@ -10,11 +10,11 @@ Fighter::Fighter() : Character()
 }
 
 Fighter::Fighter(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-                 int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-                 int exp, int mastery, int gold, Inventory *inventory, float blockChance) : Character(name, type, level, maxHealth,
+                 int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+                 int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float blockChance) : Character(name, type, level, maxHealth,
                                                                                                       maxMana, healthRegen, manaRegen, attackDamage, defense,
                                                                                                       str, dex, intel, skills, activeEffects,
-                                                                                                      exp, mastery, gold, inventory)
+                                                                                                      exp, mastery, gold, inventory, expToLevelUp)
 {
     this->blockChance = blockChance;
 }

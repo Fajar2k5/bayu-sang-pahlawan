@@ -29,7 +29,7 @@ protected:
 public:
     Unit();
     Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect> activeEffects);
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects);
     ~Unit();
     Unit(const Unit& other);
     Unit& operator=(const Unit& other);
@@ -56,8 +56,8 @@ public:
     virtual void useSkill(Skill* usedSkill, Unit& target);
     void addSkill(Skill* newSkill);
     void removeSkill(Skill* deleteSkill);
-    void addEffect(Effect newEffect);
-    void removeEffect(Effect deleteEffect);
+    void addEffect(Effect* newEffect);
+    void removeEffect(Effect* deleteEffect);
     void nextTurn();
     virtual void reset();
     virtual void display();

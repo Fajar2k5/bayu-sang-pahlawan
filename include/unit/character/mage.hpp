@@ -11,8 +11,8 @@ private :
 public :
     Mage();
     Mage(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-         int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-         int exp, int mastery, int gold, Inventory *inventory, int extraMana);
+         int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+         int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, int extraMana);
     ~Mage();
     Mage(const Mage& other);
     int getExtraMana();

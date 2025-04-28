@@ -4,6 +4,7 @@
 #include <ctime>
 
 Skill::Skill() {
+    this->id = "";
     this->name = "No Name";
     this->targetType = "self";
     this->description = "No Description";
@@ -13,7 +14,8 @@ Skill::Skill() {
     this->damageAmplifier = nullptr;
 }
 
-Skill::Skill(string name, string targetType,string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) {
+Skill::Skill(string id, string name, string targetType,string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) {
+    this->id = id;
     this->name = name;
     this->targetType = targetType;
     this->description = description;
@@ -45,6 +47,11 @@ Skill& Skill::operator=(const Skill& other) {
     this->damageAmplifier = (other.damageAmplifier ? other.damageAmplifier->clone() : nullptr); 
     return *this;
 }
+
+// bool Skill::operator==(const Skill& other) const {
+//     if (this->getId() == other.getId()) return true;
+//     else return false;
+// }
 
 string Skill::getName() const { return this->name; }
 string Skill::getTargetType() const { return this->targetType; }
