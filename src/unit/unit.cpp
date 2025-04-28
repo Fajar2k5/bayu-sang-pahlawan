@@ -130,7 +130,7 @@ void Unit::takeDamage(int enemyDamage) {
     this->currentHealth -= damageTaken; 
 }
 
-int calculateDamage(int attackDamage, float defense) {
+int Unit::calculateDamage(int attackDamage, float defense) {
     float k = 10;
     return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
@@ -170,7 +170,7 @@ void Unit::removeSkill(Skill* deleteSkill) {
     }
 }
 
-void Unit::addEffect(Effect newEffect) {
+void Unit::addEffect(Effect* newEffect) {
     this->activeEffects.push_back(newEffect);
 }
 

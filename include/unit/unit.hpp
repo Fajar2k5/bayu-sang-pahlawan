@@ -25,11 +25,11 @@ protected:
     Attribute<float> defense;
     Stats stats;
     vector<Skill*> skills;
-    vector<Effect> activeEffects;
+    vector<Effect*> activeEffects;
 public:
     Unit();
     Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects);
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect> activeEffects);
     ~Unit();
     Unit(const Unit& other);
     Unit& operator=(const Unit& other);
@@ -49,7 +49,7 @@ public:
     Stats getStats();
     virtual void attack(Unit& enemy);
     virtual void takeDamage(int enemyDamage);
-    friend int calculateDamage(double attackDamage, double defense);
+    int calculateDamage(int attackDamage, float defense);
     void heal(int healValue);
     void restoreMana(int manaValue);
     void addExtraMana();
