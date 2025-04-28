@@ -3,7 +3,7 @@
 StrengthAmplifier::StrengthAmplifier() : IAmplifier() {}
 StrengthAmplifier::StrengthAmplifier(double multiplier) : IAmplifier(), multiplier(multiplier) {}
 
-double StrengthAmplifier::calculate(const Unit& target) {
+double StrengthAmplifier::calculate(Unit& target) {
     return target.getStats().getStrength().calculateValue() * multiplier;
 }
 

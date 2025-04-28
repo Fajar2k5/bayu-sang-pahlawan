@@ -4,12 +4,13 @@
 #include <string>
 #include <vector>
 #include <map>
-#include "Item.h"
-#include "Weapon.h"
-#include "Armor.h"
-#include "Potion.h"
-#include "Pendant.h"
-#include "Inventory.h"
+#include "../items/Item.hpp"
+#include "../items/Weapon.hpp"
+#include "../items/Armor.hpp"
+#include "../items/Potion.hpp"
+#include "../items/Pendant.hpp"
+#include "../inventory/Inventory.hpp"
+#include "../unit/character/character.hpp"
 
 class Shop {
 private:
@@ -28,11 +29,12 @@ public:
     const std::map<Item*, int>& getPendantStocks() const;
 
     void restock();
-    void buyItem(Item* item, Inventory& playerInventory,int amount);
-    void sellItem(const Item& item, Inventory& playerInventory, int amount);
+    void buyItem(Character& player, Item* item, Inventory& playerInventory,int amount);
+    void sellItem(Character& player, const Item& item, Inventory& playerInventory, int amount);
     void display(const std::string& type) const;
     int calculatePrice(const Item& item) const; 
     void loadShop();
+    void addStock(Item* item, int amount);
     
 };
 

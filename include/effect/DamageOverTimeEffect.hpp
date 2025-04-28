@@ -14,7 +14,7 @@ protected:
     
 public:
     DamageOverTimeEffect();
-    DamageOverTimeEffect(string name, string effectType, string description, Unit* source, int duration, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
+    DamageOverTimeEffect(string id, string name, int level, string effectType, string description, Unit* source, int duration, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
     DamageOverTimeEffect(const DamageOverTimeEffect& other);
     ~DamageOverTimeEffect();
     DamageOverTimeEffect& operator=(const DamageOverTimeEffect& other);
@@ -22,6 +22,8 @@ public:
     virtual void apply(Unit& target);
     virtual void onTick(Unit& target);
     virtual void remove(Unit& target);
+
+    virtual unique_ptr<Effect> clone() const;
 };
 
 #endif

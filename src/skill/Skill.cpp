@@ -51,10 +51,10 @@ string Skill::getTargetType() const { return this->targetType; }
 string Skill::getDescription() const { return this->description; }
 int Skill::getManaCost() const { return this->manaCost; }
 int Skill::getMasteryCost() const { return this->masteryCost; }
-int Skill::getDamage(const Unit& caster) const { return this->damageSource->calculate(caster) * this->damageAmplifier->calculate(caster); }
+int Skill::getDamage(Unit& caster) const { return this->damageSource->calculate(caster) * this->damageAmplifier->calculate(caster); }
 vector<pair<Effect, double>> Skill::getEffectChances() const { return this->effectChances; }
 
-void Skill::use(const Unit& caster, const Unit& target) {
+void Skill::use(Unit& caster, Unit& target) {
     int damage = this->getDamage(caster);
     target.takeDamage(damage);
     srand(static_cast<unsigned int>(time(nullptr)));

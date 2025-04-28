@@ -6,8 +6,8 @@ InstantEffect::InstantEffect() : Effect() {
     this->manaAddition = 0;
 }
 
-InstantEffect::InstantEffect(string name, string description, Unit* source, int duration, int healthAddition, int manaAddition) : 
-                Effect(name, "instant", description, source, duration) {
+InstantEffect::InstantEffect(string id, string name, int level, string description, Unit* source, int duration, int healthAddition, int manaAddition) : 
+                Effect(id, name, level, "instant", description, source, duration) {
     this->healthAddition = healthAddition;
     this->manaAddition = manaAddition;
 }
@@ -28,16 +28,20 @@ InstantEffect& InstantEffect::operator=(const InstantEffect& other) {
 
 void InstantEffect::apply(Unit& target) {
     if (this->healthAddition > 0) {
-        target.heal(this->healthAddition);
+        target.heal(this->healthAddition * this->level);
     } else if (this->healthAddition < 0) {
-        target.takeDamage(-this->healthAddition);
+        target.takeDamage(-this->healthAddition * this->level);
     }
 
     if (this->manaAddition > 0) {
-        target.restoreMana(this->manaAddition);
+        target.restoreMana(this->manaAddition * this->level);
     }
 }
 
 void InstantEffect::onTick(Unit& target) {}
 
 void InstantEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> InstantEffect::clone() const {
+    return make_unique<InstantEffect>(*this);
+}

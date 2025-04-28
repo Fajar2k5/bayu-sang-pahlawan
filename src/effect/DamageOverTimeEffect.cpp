@@ -6,8 +6,8 @@ DamageOverTimeEffect::DamageOverTimeEffect() : Effect() {
     this->damageAmplifier = nullptr;
 }
 
-DamageOverTimeEffect::DamageOverTimeEffect(string name, string effectType, string description, Unit* source, int duration, 
-        unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) : Effect(name, effectType, description, source, duration) {
+DamageOverTimeEffect::DamageOverTimeEffect(string id, string name, int level, string effectType, string description, Unit* source, int duration, 
+        unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) : Effect(id, name, level, effectType, description, source, duration) {
     this->effectType = "dos";
     this->damageSource = move(damageSource);
     this->damageAmplifier = move(damageAmplifier);
@@ -32,12 +32,14 @@ void DamageOverTimeEffect::apply(Unit& target) {}
 
 void DamageOverTimeEffect::onTick(Unit& target) {
     if (this->remainingDuration > 0) {
-        int damage = (int) (this->damageSource->calculate(*source) * this->damageAmplifier->calculate(*source));
+        int damage = (int) (this->damageSource->calculate(*source) * this->damageAmplifier->calculate(*source) * this->level);
         target.takeDamage(damage);
-    } else {
-        this->remove(target);
-    }
+    } 
     this->remainingDuration--;
 }
 
 void DamageOverTimeEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> DamageOverTimeEffect::clone() const {
+    return make_unique<DamageOverTimeEffect>(*this);
+}

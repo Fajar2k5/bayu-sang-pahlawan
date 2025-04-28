@@ -68,6 +68,11 @@ void Character::removeGold(int goldRemoved) {
     this->gold -= goldRemoved;
 }
 
+void Character::usePotion(Potion usedPotion) {
+    this->inventory->removeItem(usedPotion);
+    usedPotion.use(*this);
+}
+
 void Character::display() {
     Unit::display();
     cout << "Experience: " << this->exp << endl;

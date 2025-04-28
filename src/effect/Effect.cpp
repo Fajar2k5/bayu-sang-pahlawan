@@ -1,7 +1,9 @@
 #include "../../include/effect/Effect.hpp"
 
 Effect::Effect() {
+    this->id = "None";
     this->name = "No Name";
+    this->level = 1;
     this->effectType = "None";
     this->description = "No Description";
     this->source = nullptr;
@@ -9,8 +11,10 @@ Effect::Effect() {
     this->remainingDuration = 0;
 }
 
-Effect::Effect(string name, string effectType, string description, Unit* source, int duration) {
+Effect::Effect(string id, string name, int level, string effectType, string description, Unit* source, int duration) {
+    this->id = id;
     this->name = name;
+    this->level = level;
     this->effectType = effectType;
     this->description = description;
     this->source = source;
@@ -19,7 +23,9 @@ Effect::Effect(string name, string effectType, string description, Unit* source,
 }
 
 Effect::Effect(const Effect& other) {
+    this->id = other.id;
     this->name = other.name;
+    this->level = other.level;
     this->effectType = other.effectType;
     this->description = other.description;
     this->source = other.source;
@@ -30,7 +36,9 @@ Effect::Effect(const Effect& other) {
 Effect::~Effect() {}
 
 Effect& Effect::operator=(const Effect& other) {
+    this->id = other.id;
     this->name = other.name;
+    this->level = other.level;
     this->effectType = other.effectType;
     this->description = other.description;
     this->source = other.source;
@@ -39,8 +47,20 @@ Effect& Effect::operator=(const Effect& other) {
     return *this;
 }
 
+string Effect::getId() const {
+    return this->id;
+}
+
 string Effect::getName() const {
     return this->name;
+}
+
+int Effect::getLevel() const {
+    return this->level;
+}
+
+void Effect::setLevel(int level) {
+    this->level = level;
 }
 
 string Effect::getEffectType() const {
