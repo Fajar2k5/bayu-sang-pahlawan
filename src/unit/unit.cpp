@@ -163,7 +163,7 @@ void Unit::addSkill(Skill* newSkill) {
 
 void Unit::removeSkill(Skill* deleteSkill) {
     for (auto it = skills.begin(); it != skills.end(); ++it) {
-        if (*it == deleteSkill) {
+        if ((*it)->getId() == deleteSkill->getId()) {
             skills.erase(it);
             return;
         }
@@ -176,7 +176,7 @@ void Unit::addEffect(Effect* newEffect) {
 
 void Unit::removeEffect(Effect* deleteEffect) {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        if (*it == deleteEffect) {
+        if ((*it)->getId() == deleteEffect->getId() && (*it)->getLevel() == deleteEffect->getLevel()) {
             activeEffects.erase(it);
             return;
         }
