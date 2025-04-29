@@ -12,6 +12,7 @@ using namespace std;
 
 class Skill {
 protected:
+    string id;
     string name;
     string targetType;  // self, allies, enemies, all
     string description;
@@ -23,11 +24,12 @@ protected:
     
 public:
     Skill();
-    Skill(string name, string targetType,string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
+    Skill(string id, string name, string targetType,string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
     Skill(const Skill& other);
     ~Skill();
     Skill& operator=(const Skill& other);
-
+    // bool operator==(const Skill& other);
+    string getId() const;
     string getName() const;
     string getTargetType() const;
     string getDescription() const;

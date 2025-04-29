@@ -16,9 +16,9 @@ private :
 
 public :
     Assassin();
-    Assassin(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-        int exp, int mastery, int gold, Inventory *inventory, float criticalChance, float criticalMultiplier);
+    Assassin(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+        int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float criticalChance, float criticalMultiplier);
     ~Assassin();
     Assassin(const Assassin& other);
     float getCriticalChance();

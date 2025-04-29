@@ -15,13 +15,14 @@ private :
 
 public :
     Fighter();
-    Fighter::Fighter(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-        int exp, int mastery, int gold, Inventory *inventory, float blockChance);
+    Fighter::Fighter(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+        int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float blockChance);
     ~Fighter();
     Fighter(const Fighter& other);
     float getBlockChance();
     bool blockAttack();
+    friend int calculateDamage(double attackDamage, double defense);
     void takeDamage(int enemyDamage);
     bool Fighter::canUseSkill(Skill skill);
     void useSkill(Skill skill, Unit &target);

@@ -9,12 +9,12 @@ Mage::Mage() : Character()
     this->extraMana = 5;
 }
 
-Mage::Mage(string name, string type, int level, int currentHealth, int currentMana, int maxHealth, int maxMana, int healthRegen,
-           int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill> skills, vector<Effect> activeEffects,
-           int exp, int mastery, int gold, Inventory *inventory, int extraMana) : Character(name, type, level, currentHealth, currentMana, maxHealth,
+Mage::Mage(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
+           int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+           int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, int extraMana) : Character(name, type, level, maxHealth,
                                                                                             maxMana, healthRegen, manaRegen, attackDamage, defense,
                                                                                             str, dex, intel, skills, activeEffects,
-                                                                                            exp, mastery, gold, inventory)
+                                                                                            exp, mastery, gold, inventory, expToLevelUp)
 {
     this->extraMana = extraMana;
 }
@@ -35,7 +35,7 @@ int Mage::getExtraMana()
 
 void Mage::addExtraMana()
 {
-    this->currentMana +=
+    this->currentMana += extraMana;
 }
 
 void Mage::useSkill(Skill skill, Unit &target)
