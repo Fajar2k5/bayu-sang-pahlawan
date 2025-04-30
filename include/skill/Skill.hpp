@@ -24,7 +24,7 @@ protected:
     
 public:
     Skill();
-    Skill(string id, string name, string targetType,string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
+    Skill(string id, string name, string targetType, string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
     Skill(const Skill& other);
     ~Skill();
     Skill& operator=(const Skill& other);
