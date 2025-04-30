@@ -6,6 +6,8 @@
 #include "mob.hpp"
 #include "basicmob.hpp"
 #include "bossmob.hpp"
+#include "../../config/FileReader.hpp"
+#include "../../skill/SkillRegistry.hpp"
 
 #ifndef MOBFACTORY_H
 #define MOBFACTORY_H
@@ -18,6 +20,8 @@ private:
 public:
     static vector<string> getAllBasicMobNames();
     static vector<string> getAllBossMobNames();
+
+    static void registerMobsFromFile(const string& filePath);
 
     static void registerBasicMob(const string& id, BasicMob mob);
     static BasicMob createBasicMob(const std::string& id);
