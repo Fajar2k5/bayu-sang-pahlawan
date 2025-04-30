@@ -2,6 +2,7 @@
 #include "../../include/unit/attribute.hpp"
 #include "../../include/unit/stats.hpp"
 #include "../../include/skill/Skill.hpp"
+#include "../../include/effect/Effect.hpp"
 
 Unit::Unit() {
     this->name = "";

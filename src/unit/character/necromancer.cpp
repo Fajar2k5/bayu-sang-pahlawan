@@ -1,8 +1,8 @@
-#include "../../include/unit/character/necromancer.hpp"
-#include "../../include/unit/character/character.hpp"
-#include "../../include/unit/unit.hpp"
-#include "../../include/unit/attribute.hpp"
-#include "../../include/unit/stats.hpp"
+#include "../../../include/unit/character/necromancer.hpp"
+#include "../../../include/unit/character/character.hpp"
+#include "../../../include/unit/unit.hpp"
+#include "../../../include/unit/attribute.hpp"
+#include "../../../include/unit/stats.hpp"
 
 Necromancer::Necromancer() : Character()
 {
