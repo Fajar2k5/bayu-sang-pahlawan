@@ -40,7 +40,7 @@ void SkillTree::setRoot(shared_ptr<SkillTreeNode> newRoot) {
 
 void SkillTree::addChild(const string& childId, const string& parentId) {
     auto childSkill = SkillRegistry::getSkill(childId);
-    shared_ptr<SkillTreeNode> child = make_shared<SkillTreeNode>(child);
+    shared_ptr<SkillTreeNode> child = make_shared<SkillTreeNode>(childSkill);
     child->setSelf(child);
     shared_ptr<SkillTreeNode> parent = this->root->findNodeWithSkill(parentId);
     child->setParent(parent);
