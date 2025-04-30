@@ -11,8 +11,10 @@ public:
     BasicMob(/* args */);
     ~BasicMob();
     BasicMob(const BasicMob& other);
-    void decideMove() override;
+    void decideMove(Unit& enemy);
     void display();
+
+    BasicMob* clone() const override;
 };
 
 #endif

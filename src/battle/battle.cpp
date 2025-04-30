@@ -1,10 +1,41 @@
 #include "../header/battle/battle.hpp"
+#include "../header/battle/battle_exceptions.hpp"
 
-Battle::Battle(const queue<Unit*>& enemies, const queue<Unit*>& allies, int turn = PLAYER_TURN)
+Battle::Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn = PLAYER_TURN)
     : turn(turn), enemies(enemies), allies(allies) {
         enemyTurns = enemies;
-        allyTurns = allies;
+        queue<Unit*> allyTurns;
         cout << "Battle initialized." << endl;
+        if (allies.empty()) {
+            throw BattleLogicException("Battle must have at least one ally.");
+        }
+        if (enemies.empty()) {
+            throw BattleLogicException("Battle must have at least one enemy.");
+        }
+        queue<Unit*> temp;
+        queue<Unit*> temp2;
+    
+        while (!allies.empty()) {
+            if (!allies.front()) throw BattleNullPointerException("Ally pointer is null.");
+            if (allies.front()->getCurrentHealth() <= 0) {
+                throw BattleLogicException("Ally unit is already dead (health <= 0).");
+            }
+            temp.push(allies.front());
+            allyTurns.push(allies.front());
+            allies.pop();
+        }
+        allies = temp;
+    
+        while (!enemies.empty()) {
+            if (!enemies.front()) throw BattleNullPointerException("Enemy pointer is null.");
+            if (enemies.front()->getCurrentHealth() <= 0) {
+                throw BattleLogicException("Enemy unit is already dead (health <= 0).");
+            }
+            temp2.push(enemies.front());
+            enemyTurns.push(enemies.front());
+            enemies.pop();
+        }
+        enemies = temp2;
     }
 
 Battle::~Battle() {
@@ -19,8 +50,10 @@ Battle::Battle(const Battle& other)
 Battle& Battle::operator=(const Battle& other) {
     if (this != &other) {
         turn = other.turn;
-        enemies = other.enemies;
-        allies = other.allies;
+        queue<Unit*> temp = other.enemies;
+        enemies = temp;
+        queue<Unit*> temp2 = other.allies;
+        allies = temp2;
         enemyTurns = other.enemyTurns;
         allyTurns = other.allyTurns;
     }
@@ -31,6 +64,9 @@ int Battle::getTurn() const {
     return turn;
 }
 void Battle::setTurn(int turn) {
+    if (turn != PLAYER_TURN && turn != ENEMY_TURN) {
+        throw BattleLogicException("Invalid turn value. Must be PLAYER_TURN (0) or ENEMY_TURN (1).");
+    }
     this->turn = turn;
     cout << "Turn set" << endl;
 }
@@ -38,6 +74,9 @@ queue<Unit*> Battle::getEnemies() const {
     return enemies;
 }
 void Battle::setEnemies(const queue<Unit*>& enemies) {
+    if (enemies.empty()) {
+        throw BattleLogicException("Battle must have at least one enemy.");
+    }
     this->enemies = enemies;
     cout << "Enemies set" << endl;
 }
@@ -45,6 +84,9 @@ queue<Unit*> Battle::getAllies() const {
     return allies;
 }
 void Battle::setAllies(const queue<Unit*>& allies) {
+    if (allies.empty()) {
+        throw BattleLogicException("Battle must have at least one ally.");
+    }
     this->allies = allies;
     cout << "Allies set" << endl;
 }
@@ -63,22 +105,27 @@ queue<Unit*> Battle::getAllyTurns() const {
     return allyTurns;
 }
 void Battle::addEnemy(Unit* enemy) {
+    if (!enemy) throw BattleNullPointerException("Enemy pointer is null.");
     enemies.push(enemy);
     cout << "Enemy added." << endl;
 }
 void Battle::addAlly(Unit* ally) {
+    if (!ally) throw BattleNullPointerException("Ally pointer is null.");
     allies.push(ally);
     cout << "Ally added." << endl;
 }
 void Battle::removeCurrentEnemy() {
+    if (enemies.empty()) throw BattleLogicException("No enemies to remove.");
     enemies.pop();
     cout << "Current enemy removed." << endl;
 }
 void Battle::removeCurrentAlly() {
+    if (allies.empty()) throw BattleLogicException("No allies to remove.");
     allies.pop();
     cout << "Current ally removed." << endl;
 }
 void Battle::removeEnemy(Unit* enemy) {
+    if (!enemy) throw BattleNullPointerException("Enemy pointer is null.");
     bool success = false;
     queue<Unit*> temp;
     while (!enemies.empty()) {
@@ -103,9 +150,11 @@ void Battle::removeEnemy(Unit* enemy) {
         cout << "Enemy removed." << endl;
     } else {
         cout << "Enemy not found." << endl;
+        throw BattleLogicException("Enemy not found.");
     }
 }
 void Battle::removeAlly(Unit* ally) {
+    if (!ally) throw BattleNullPointerException("Ally pointer is null.");
     bool success = false;
     queue<Unit*> temp;
     while (!allies.empty()) {
@@ -130,6 +179,7 @@ void Battle::removeAlly(Unit* ally) {
         cout << "Ally removed." << endl;
     } else {
         cout << "Ally not found." << endl;
+        throw BattleLogicException("Ally not found.");
     }
 }
 int Battle::endBattle() {
@@ -139,6 +189,9 @@ int Battle::endBattle() {
     } else if (allies.empty()) {
         cout << "Battle lost." << endl;
         return LOSE_BATTLE;
+    } else {
+        cout << "Run away from battle." << endl;
+        return BATTLE_RUN_AWAY;
     }
 }
 void Battle::nextTurn() {
@@ -166,123 +219,159 @@ void Battle::nextTurn() {
     }
 }
 void Battle::currentTurnAttack(Unit* target) {
+    if (!target) throw BattleNullPointerException("Target pointer is null.");
+    if (target->getCurrentHealth() <= 0) throw BattleLogicException("Target is already dead (health <= 0).");
     bool success = false;
     if (turn == PLAYER_TURN) {
-        queue<Unit*> enemies2 = enemies;
-        while (!enemies2.empty() && enemies2.front() != target) {
-            enemies2.pop();
-        }
-        if (enemies2.empty()) {
-            cout << "Target not found." << endl;
-            return;
-        } else {
-            allyTurns.front()->attack(enemies2.front());
-            if (enemies2.front()->getCurrentHealth() <= 0) {
-                removeEnemy(enemies2.front());
-                success = true;
+        if (allyTurns.empty()) throw BattleTurnException("No ally ready to attack");
+        if (enemies.empty()) throw BattleLogicException("No enemies to attack");
+        bool found = false;
+        queue<Unit*> temp = enemies;
+        while (!temp.empty()) {
+            if (temp.front() == target) {
+                found = true;
+                break;
             }
+            temp.pop();
+        }
+        if (!found) throw BattleInvalidTargetException("Target not found in enemy queue");
+
+        allyTurns.front()->attack(*target);
+        if (target->getCurrentHealth() <= 0) {
+            removeEnemy(target);
         }
     } else {
-        queue<Unit*> allies2 = allies;
-        while (!allies2.empty() && allies2.front() != target) {
-            allies2.pop();
-        }
-        if (allies2.empty()) {
-            cout << "Target not found." << endl;
-            return;
-        } else {
-            enemyTurns.front()->attack(allies2.front());
-            if (allies2.front()->getCurrentHealth() <= 0) {
-                removeAlly(allies2.front());
-                success = true;
+        if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to attack");
+        if (allies.empty()) throw BattleLogicException("No allies to attack");
+
+        bool found = false;
+        std::queue<Unit*> temp = allies;
+        while (!temp.empty()) {
+            if (temp.front() == target) {
+                found = true;
+                break;
             }
+            temp.pop();
+        }
+        if (!found) throw BattleInvalidTargetException("Target not found in ally queue");
+
+        enemyTurns.front()->attack(*target);
+        if (target->getCurrentHealth() <= 0) {
+            removeAlly(target);
         }
     }
     cout << "Current turn attack executed." << endl;
 }
 void Battle::currentTurnUsePotion(Potion* potion) {
+    if (!potion) throw BattleNullPointerException("Potion pointer is null.");
     if (turn == PLAYER_TURN) {
-        allyTurns.front()->usePotion(potion);
+        if (allyTurns.empty()) throw BattleTurnException("No ally ready to use potion");
+        
+        // Downcast from Unit* to Character* since only Character has usePotion()
+        Character* character = dynamic_cast<Character*>(allyTurns.front());
+        if (!character) {
+            throw BattleLogicException("Current unit is not a Character and cannot use potions");
+        }
+        
+        character->usePotion(potion);
     } else {
-        // Ya gabisalah bodoh
+        throw BattleLogicException("Enemy cannot use potion");
     }
     cout << "Current turn use potion executed." << endl;
 }
 bool Battle::isBattleOver() const {
     return enemies.empty() || allies.empty();
 }
-void Battle::currentTurnAddEffect(const Effect* effect) {
+void Battle::currentTurnAddEffect(Effect* effect) {
+    if (!effect) throw BattleNullPointerException("Effect pointer is null.");
     if (turn == PLAYER_TURN) {
+        if (allyTurns.empty()) throw BattleTurnException("No ally ready to add effect");
         allyTurns.front()->addEffect(effect);
     } else {
+        if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to add effect");
         enemyTurns.front()->addEffect(effect);
     }
     cout << "Current turn add effect executed." << endl;
 }
-void Battle::currentTurnRemoveEffect(const Effect* effect) {
+void Battle::currentTurnRemoveEffect(Effect* effect) {
+    if (!effect) throw BattleNullPointerException("Effect pointer is null.");
     if (turn == PLAYER_TURN) {
+        if (allyTurns.empty()) throw BattleTurnException("No ally ready to remove effect");
         allyTurns.front()->removeEffect(effect);
     } else {
+        if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to remove effect");
         enemyTurns.front()->removeEffect(effect);
     }
     cout << "Current turn remove effect executed." << endl;
 }
-void Battle::currentTurnUseSkillTo(Unit* target, const Skill* skill) {
+void Battle::currentTurnUseSkillTo(Unit* target, Skill* skill) {
+    if (!target) throw BattleNullPointerException("Target pointer is null.");
+    if (!skill) throw BattleNullPointerException("Skill pointer is null.");
     if (turn == PLAYER_TURN) {
+        if (allyTurns.empty()) throw BattleTurnException("No ally ready to use skill");
         if (dynamic_cast<Mob*>(target)) {
+            if (enemies.empty()) throw BattleTurnException("No enemy to use skill to");
             queue<Unit*> enemies2 = enemies;
             while (!enemies2.empty() && enemies2.front() != target) {
                 enemies2.pop();
             }
             if (enemies2.empty()) {
+                throw BattleLogicException("Target not found.");
                 cout << "Target not found." << endl;
                 return;
             } else {
-                allyTurns.front()->useSkill(enemies2.front(), skill);
+                allyTurns.front()->useSkill(skill, *enemies2.front());
                 if (enemies2.front()->getCurrentHealth() <= 0) {
                     removeEnemy(enemies2.front());
                 }
             }
         } else if (dynamic_cast<Character*>(target)) {
+            if (allies.empty()) throw BattleTurnException("No allies to use skill to");
             queue<Unit*> allies2 = allies;
             while (!allies2.empty() && allies2.front() != target) {
                 allies2.pop();
             }
             if (allies2.empty()) {
+                throw BattleLogicException("Target not found.");
                 cout << "Target not found." << endl;
                 return;
             } else {
-                enemyTurns.front()->useSkill(allies2.front(), skill);
+                enemyTurns.front()->useSkill(skill, *allies2.front());
                 if (allies2.front()->getCurrentHealth() <= 0) {
                     removeAlly(allies2.front());
                 }
             }
         }
     } else {
+        if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to use skill");
         if (dynamic_cast<Mob*>(target)) {
+            if (enemies.empty()) throw BattleTurnException("No enemies to use skill to");
             queue<Unit*> allies2 = allies;
             while (!allies2.empty() && allies2.front() != target) {
                 allies2.pop();
             }
             if (allies2.empty()) {
+                throw BattleLogicException("Target not found.");
                 cout << "Target not found." << endl;
                 return;
             } else {
-                enemyTurns.front()->useSkill(allies2.front(), skill);
+                enemyTurns.front()->useSkill(skill, *allies2.front());
                 if (allies2.front()->getCurrentHealth() <= 0) {
                     removeAlly(allies2.front());
                 }
             }
         } else if (dynamic_cast<Character*>(target)) {
+            if (allies.empty()) throw BattleTurnException("No ally to use skill to");
             queue<Unit*> enemies2 = enemies;
             while (!enemies2.empty() && enemies2.front() != target) {
                 enemies2.pop();
             }
             if (enemies2.empty()) {
+                throw BattleLogicException("Target not found.");
                 cout << "Target not found." << endl;
                 return;
             } else {
-                allyTurns.front()->useSkill(enemies2.front(), skill);
+                allyTurns.front()->useSkill(skill, *enemies2.front());
                 if (enemies2.front()->getCurrentHealth() <= 0) {
                     removeEnemy(enemies2.front());
                 }
@@ -291,9 +380,12 @@ void Battle::currentTurnUseSkillTo(Unit* target, const Skill* skill) {
     }
     cout << "Current turn use skill executed." << endl;
 }
-void Battle::addEffectToUnit(Unit* unit, const Effect* effect) {
+void Battle::addEffectToUnit(Unit* unit, Effect* effect) {
+    if (!unit) throw BattleNullPointerException("Unit pointer is null.");
+    if (!effect) throw BattleNullPointerException("Effect pointer is null.");
     bool success = false;
     if (dynamic_cast<Mob*>(unit)) {
+        if (enemies.empty()) throw BattleLogicException("No enemies to add effect to");
         queue<Unit*> temp;
         while (!enemies.empty()) {
             if (enemies.front() != unit) {
@@ -318,6 +410,7 @@ void Battle::addEffectToUnit(Unit* unit, const Effect* effect) {
         }
         enemies = temp;
     } else if (dynamic_cast<Character*>(unit)) {
+        if (allies.empty()) throw BattleLogicException("No allies to add effect to");
         queue<Unit*> temp;
         while (!allies.empty()) {
             if (allies.front() != unit) {
@@ -346,11 +439,15 @@ void Battle::addEffectToUnit(Unit* unit, const Effect* effect) {
         cout << "Effect added to unit." << endl;
     } else {
         cout << "Unit not found." << endl;
+        throw BattleLogicException("Unit not found.");
     }
 }
-void Battle::removeEffectFromUnit(Unit* unit, const Effect* effect) {
+void Battle::removeEffectFromUnit(Unit* unit, Effect* effect) {
+    if (!unit) throw BattleNullPointerException("Unit pointer is null.");
+    if (!effect) throw BattleNullPointerException("Effect pointer is null.");
     bool success = false;
     if (dynamic_cast<Mob*>(unit)) {
+        if (enemies.empty()) throw BattleLogicException("No enemies to remove effect from");
         queue<Unit*> temp;
         while (!enemies.empty()) {
             if (enemies.front() != unit) {
@@ -364,6 +461,7 @@ void Battle::removeEffectFromUnit(Unit* unit, const Effect* effect) {
         }
         enemies = temp;
     } else if (dynamic_cast<Character*>(unit)) {
+        if (allies.empty()) throw BattleLogicException("No allies to remove effect from");
         queue<Unit*> temp;
         while (!allies.empty()) {
             if (allies.front() != unit) {
@@ -381,6 +479,7 @@ void Battle::removeEffectFromUnit(Unit* unit, const Effect* effect) {
         cout << "Effect removed from unit." << endl;
     } else {
         cout << "Unit not found." << endl;
+        throw BattleLogicException("Unit not found.");
     }
 }
 bool Battle::isAlliesEmpty() const {
@@ -426,5 +525,6 @@ void Battle::advanceEnemyInQueue(Unit* mob, int steps) {
         cout << "Enemy advanced in queue." << endl;
     } else {
         cout << "Enemy not found." << endl;
+        throw BattleLogicException("Enemy not found.");
     }
 }

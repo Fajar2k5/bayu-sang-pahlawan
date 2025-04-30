@@ -39,12 +39,29 @@ char Mob::getRank() {
     return this->rank;
 }
 
+void Mob::setRank(char newRank) {
+    this->rank = newRank;
+}
+
 int Mob::getHealValue() {
     return this->healValue;
 }
 
+void Mob::setHealValue(int newHealValue) {
+    this->healValue = newHealValue;
+}
+
 int Mob::getExpDrop() {
     return this->expDrop;
+}
+
+void Mob::setExpDrop(int newExpDrop) {
+    this->expDrop = newExpDrop;
+}
+
+void Mob::addSkill(Skill* newSkill, double chance) {
+    this->skills.push_back(newSkill);
+    this->skillChance.push_back(chance);
 }
 
 vector<pair<string, double> > Mob::getLootChance() {
@@ -52,4 +69,8 @@ vector<pair<string, double> > Mob::getLootChance() {
 }
 
 void Mob::decideMove() {
+}
+
+double Mob::getRandomDouble() {
+    return (static_cast<double>(rand()) / RAND_MAX) * 100.0;
 }

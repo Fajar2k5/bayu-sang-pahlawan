@@ -36,6 +36,7 @@ public:
     void usePotion(Potion *usedPotion);
     virtual void levelUp() = 0;
     void display();
+    virtual Character* clone() const override = 0;
 };
 
 #endif

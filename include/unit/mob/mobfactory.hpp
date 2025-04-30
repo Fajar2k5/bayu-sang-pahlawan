@@ -10,7 +10,7 @@
 #ifndef MOBFACTORY_H
 #define MOBFACTORY_H
 
-class MobFactory : public BasicMob, BossMob
+class MobFactory
 {
 private:
     map<string, BasicMob> basicMobRegistry;
@@ -18,11 +18,14 @@ private:
 public:
     MobFactory(/* args */);
     ~MobFactory();
-    MobFactory(const MobFactory& other);
-    vector<string> getAllBasicMob();
-    vector<string> getAllBossMob();
-    void registerMob(Mob& mob);
-    Mob createMob(string mobType, int healValue, int expDrop, char rank);
+    vector<string> getAllBasicMobNames() const;
+    vector<string> getAllBossMobNames() const;
+    // void registerMob(Mob& mob);
+    // Mob createMob(string mobType, int healValue, int expDrop, char rank);
+    void registerBasicMob(const string& name, BasicMob mob);
+    void registerBossMob(const string& name, BossMob mob);
+    BasicMob createBasicMob(const std::string& name, int healValue, int expDrop, char rank);
+    BossMob createBossMob(const std::string& name, int healValue, int expDrop, char rank);
 };
 
 #endif

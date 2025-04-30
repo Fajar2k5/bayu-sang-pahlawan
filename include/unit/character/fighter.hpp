@@ -27,6 +27,7 @@ public :
     void useSkill(Skill skill, Unit &target);
     void levelUp() override;
     void display() override;
+    Fighter* clone() const override;
 };
 
 #endif

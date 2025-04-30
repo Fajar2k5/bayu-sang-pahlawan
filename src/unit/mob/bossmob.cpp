@@ -23,14 +23,41 @@ void BossMob::rage() {
     this->raged = true;
     this->attackDamage.addMultiplier("Rage", 1.5);
     this->defense.addMultiplier("Rage", 1.5);
-    this->currentHealth += this->healValue;
-    if (this->currentHealth > this->maxHealth.calculateValue()) {
-        this->currentHealth = this->maxHealth.calculateValue();
-    }
+    // this->currentHealth += this->healValue;
+    // if (this->currentHealth > this->maxHealth.calculateValue()) {
+    //     this->currentHealth = this->maxHealth.calculateValue();
+    // }
 }
 
-void BossMob::decideMove() {
+void BossMob::decideMove(Unit& enemy) {
+    if (this->getCurrentHealth() <= (this->getMaxHealth().calculateValue()/5))
+    {
+        rage();
+        return;
+    }
     
+    if (skills.empty()) {
+        attack(enemy);
+        return;
+    }
+
+    double randomChance = getRandomDouble();
+
+    double totalChance = 0.0;
+    for (double chance : skillChance) {
+        totalChance += chance;
+    }
+
+    double cumulative = 0.0;
+    for (size_t i = 0; i < skills.size(); ++i) {
+        cumulative += skillChance[i] / totalChance * 100.0; 
+        if (randomChance <= cumulative) {
+            skills[i]->use(*this, enemy);
+            return;
+        }
+    }
+
+    attack(enemy);
 }
 
 void BossMob::display() {
@@ -39,4 +66,7 @@ void BossMob::display() {
     cout << "Level : " << this->level << endl;
     cout << "Mob Type : " << this->mobType << endl;
     cout << "Raged : " << (this->raged ? "Yes" : "No") << endl;
+}
+BossMob* BossMob::clone() const {
+    return new BossMob(*this);
 }

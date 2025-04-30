@@ -13,6 +13,7 @@
 #include "../unit/character/character.hpp"
 #include "../config/FileReader.hpp"
 #include "../items/ItemFactory.hpp"
+#include "ShopException.hpp"
 
 class Shop {
 private:
