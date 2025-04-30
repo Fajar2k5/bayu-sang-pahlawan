@@ -34,6 +34,7 @@ public:
     void addSkill(Skill* newSkill, double chance);
     vector<pair<string, double> > getLootChance();
     virtual void decideMove();
+    void levelUp(int level);
     double getRandomDouble();
 };
 

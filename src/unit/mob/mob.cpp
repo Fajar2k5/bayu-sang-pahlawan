@@ -71,6 +71,17 @@ vector<pair<string, double> > Mob::getLootChance() {
 void Mob::decideMove() {
 }
 
+void Mob::levelUp(int level) {
+    this->level += level;
+    this->maxHealth.addBase(level*5);
+    this->maxMana.addBase(level*2);
+    this->defense.addBase(level*3);
+    this->stats.getStrength().addBase(level*1);
+    this->stats.getAgility().addBase(level*1);
+    this->stats.getIntelligence().addBase(level*1);
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
+}
+
 double Mob::getRandomDouble() {
     return (static_cast<double>(rand()) / RAND_MAX) * 100.0;
 }

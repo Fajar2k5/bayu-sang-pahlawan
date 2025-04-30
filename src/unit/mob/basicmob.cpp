@@ -6,6 +6,15 @@
 
 BasicMob::BasicMob() : Mob() {
     this->mobType = "Basic";
+    this->currentHealth /= 2;
+    this->currentMana /= 2;
+    this->maxHealth = Attribute<int>(50);
+    this->maxMana = Attribute<int>(20);
+    this->healthRegen = Attribute<int>(1);
+    this->manaRegen = Attribute<int>(1);
+    this->defense = Attribute<float>(10);
+    this->stats = Stats(5, 5, 5);
+    this->attackDamage = Attribute<int>(stats.getStrength().calculateValue() + stats.getAgility().calculateValue() + stats.getIntelligence().calculateValue());
 }
 
 BasicMob::BasicMob(std::string name, std::string type, int level, int maxHealth, int maxMana, int healthRegen,
@@ -52,6 +61,7 @@ void BasicMob::display() {
     cout << "Level : " << this->level << endl;
     cout << "Mob Type : " << this->mobType << endl;
 }
+
 BasicMob* BasicMob::clone() const {
     return new BasicMob(*this);
 }
