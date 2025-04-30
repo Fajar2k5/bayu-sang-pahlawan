@@ -22,6 +22,38 @@ const std::map<Item*, int>& Shop::getPendantStocks() const {
     return pendantStocks;
 }
 
+const std::map<std::string, int>& Shop::getItemPrices() const {
+    return itemPrices;
+}
+
+void Shop::loadFromFile(const std::string& filePath) {
+    FileReader reader(filePath);
+
+    string itemId, itemRarity;
+    int basePrice, stock;
+    while (true) {
+        bool valid = reader.getNextItem(itemId);
+        valid &= reader.getNextItem(itemRarity);
+        valid &= reader.getNextInt(basePrice);
+        valid &= reader.getNextInt(stock);
+
+        if (!valid) break;
+        auto item = ItemFactory::createItem(itemId, itemRarity).release();
+        if (item->getType() == "Weapon") {
+            weaponStocks[item] = stock;
+        } else if (item->getType() == "Armor") {
+            armorStocks[item] = stock;
+        } else if (item->getType() == "Potion") {
+            potionStocks[item] = stock;
+        } else if (item->getType() == "Pendant") {
+            pendantStocks[item] = stock;
+        }
+        itemPrices[itemId] = basePrice;
+
+        if (!reader.getNextLine()) break;
+    }
+}
+
 void Shop::restock() {
     // // for (const auto& pair : Item::itemDatabase){
     //     // Item* item = pair.second;
@@ -47,7 +79,7 @@ void Shop::restock() {
 
 
 int Shop::calculatePrice(const Item& item) const {
-    int basePrice = 100; //default Base price
+    int basePrice = (itemPrices.find(item.getName()) != itemPrices.end()) ? itemPrices.at(item.getName()) : 100; //default Base price
     std::string rarity = item.getRarity();
     int rarityFactor;
     if (rarity == "D") rarityFactor = 2;

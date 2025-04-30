@@ -140,4 +140,17 @@ Pendant ItemFactory::createPendant(std::string name, std::string rarity) {
     pendant.setRarity(rarity);
     return pendant;
 }
+unique_ptr<Item> ItemFactory::createItem(std::string name, std::string rarity) {
+    unique_ptr<Item> item;
+    if (weaponRegistry.find(name) != weaponRegistry.end()) {
+        item = make_unique<Weapon>(createWeapon(name, rarity));
+    } else if (armorRegistry.find(name) != armorRegistry.end()) {
+        item = make_unique<Armor>(createArmor(name, rarity));
+    } else if (potionRegistry.find(name) != potionRegistry.end()) {
+        item = make_unique<Potion>(createPotion(name, rarity));
+    } else if (pendantRegistry.find(name) != pendantRegistry.end()) {
+        item = make_unique<Pendant>(createPendant(name, rarity));
+    }
+    return move(item);
+}
 
