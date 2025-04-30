@@ -7,8 +7,8 @@
 #include <vector>
 #include <cstdlib>
 
-#ifndef MAGE_H
-#define MAGE_H
+#ifndef NECROMANCER_H
+#define NECROMANCER_H
 
 class Necromancer : public Character {
 private :
