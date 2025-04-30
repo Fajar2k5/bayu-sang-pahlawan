@@ -20,11 +20,13 @@ protected:
     int masteryCost;
     unique_ptr<ISource> damageSource;
     unique_ptr<IAmplifier> damageAmplifier;
-    vector<pair<Effect, double>> effectChances;
+    vector<pair<unique_ptr<Effect>, double>> effectChances;
     
 public:
     Skill();
-    Skill(string id, string name, string targetType, string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier);
+    Skill(string id, string name, string targetType, string description, int manaCost, int masteryCost, 
+        unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier, 
+        vector<pair<unique_ptr<Effect>, double>> effectChances);
     Skill(const Skill& other);
     ~Skill();
     Skill& operator=(const Skill& other);
@@ -36,7 +38,7 @@ public:
     int getManaCost() const;
     int getMasteryCost() const;
     int getDamage(Unit& caster) const;
-    vector<pair<Effect, double>> getEffectChances() const;
+    vector<pair<unique_ptr<Effect>, double>>& getEffectChances();
     void use(Unit& caster, Unit& target);
     void display() const;
 };

@@ -25,7 +25,12 @@ void SkillRegistry::registerSkillFromFile(const string& filePath) {
         unique_ptr<ISource> source = ModifierCreator::createSource(fileReader, sourceType, valid);
         valid &= fileReader.getNextItem(amplifierType);
         unique_ptr<IAmplifier> amplifier = ModifierCreator::createAmplifier(fileReader, amplifierType, valid);
+        vector<pair<string, double>> effects = fileReader.getNextStringDoublePairs(valid);
         if (!valid) break;
+        vector<pair<unique_ptr<Effect>, double>> effectChances;
+        for (auto it = effects.begin(); it != effects.end(); ++it) {
+            effectChances.push_back(pair(EffectFactory::createEffect(it->first, 1), it->second));
+        }
         shared_ptr<Skill> skill = make_shared<Skill>(id, name, targetType, description, manaCost, masteryCost, move(source), move(amplifier));
         registerSkill(id, skill);
 

@@ -4,6 +4,7 @@
 #include "Skill.hpp"
 #include "../config/FileReader.hpp"
 #include "../modifier/ModifierCreator.hpp"
+#include "../effect/EffectFactory.hpp"
 #include <memory>
 #include <unordered_map>
 using namespace std;
