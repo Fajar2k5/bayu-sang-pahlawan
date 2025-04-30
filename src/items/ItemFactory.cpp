@@ -1,11 +1,62 @@
 #include "../../include/items/ItemFactory.hpp"
 
-ItemFactory::ItemFactory() {
-    
+void registerItemsFromFile(const string& filePath) {
+    FileReader reader(filePath);
+
+    string id, name, itemType, rarity;
+    while (true) {
+        bool valid = reader.getNextItem(id);
+        valid &= reader.getNextQuotedString(name);
+        valid &= reader.getNextItem(itemType);
+        valid &= reader.getNextItem(rarity);
+        if (itemType == "Weapon") {
+            int damage;
+            valid &= reader.getNextInt(damage);
+            vector<string> effectsIds = reader.getNextStringList();
+            if (!valid) break;
+            vector<Effect*> effects;
+            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                effects.push_back(EffectFactory::createEffect(*it, 1).release());
+            }
+            unique_ptr<Weapon> weapon = make_unique<Weapon>(id, name, rarity, effects, damage);
+            ItemFactory::registerWeapon(*weapon);
+        } else if (itemType == "Armor") {
+            string armorType;
+            int baseDefense;
+            valid &= reader.getNextItem(armorType);
+            valid &= reader.getNextInt(baseDefense);
+            vector<string> effectsIds = reader.getNextStringList();
+            if (!valid) break;
+            vector<Effect*> effects;
+            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                effects.push_back(EffectFactory::createEffect(*it, 1).release());
+            }
+            unique_ptr<Armor> armor = make_unique<Armor>(id, name, rarity);
+            ItemFactory::registerArmor(*armor);
+        } else if (itemType == "Pendant") {
+            vector<string> effectsIds = reader.getNextStringList();
+            if (!valid) break;
+            vector<Effect*> effects;
+            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                effects.push_back(EffectFactory::createEffect(*it, 1).release());
+            }
+            unique_ptr<Pendant> pendant = make_unique<Pendant>(id, name, rarity, effects);
+            ItemFactory::registerPendant(*pendant);
+        } else if (itemType == "Potion") {
+            vector<string> effectsIds = reader.getNextStringList();
+            if (!valid) break;
+            vector<Effect*> effects;
+            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                effects.push_back(EffectFactory::createEffect(*it, 1).release());
+            }
+            unique_ptr<Potion> potion = make_unique<Potion>(id, name, rarity, effects);
+            ItemFactory::registerPotion(*potion);
+        }
+    }
 }
 
 // Getters
-std::vector<std::string> ItemFactory::getAllItems() const {
+std::vector<std::string> ItemFactory::getAllItems() {
     std::vector<std::string> allItems;
     allItems.reserve(weaponRegistry.size() + armorRegistry.size() + pendantRegistry.size() + potionRegistry.size());
     auto weapons = getAllWeapons(); 
@@ -18,28 +69,28 @@ std::vector<std::string> ItemFactory::getAllItems() const {
     allItems.insert(allItems.end(), potions.begin(), potions.end());
     return allItems;
 }
-std::vector<std::string> ItemFactory::getAllWeapons() const { 
+std::vector<std::string> ItemFactory::getAllWeapons() { 
     std::vector<std::string> weapons;
     for (const auto& pair : weaponRegistry) {
         weapons.push_back(pair.first);
     }
     return weapons;
 }
-std::vector<std::string> ItemFactory::getAllArmors() const {
+std::vector<std::string> ItemFactory::getAllArmors() {
     std::vector<std::string> armors;
     for (const auto& pair : armorRegistry) {
         armors.push_back(pair.first);
     }
     return armors;
 }
-std::vector<std::string> ItemFactory::getAllPotions() const {
+std::vector<std::string> ItemFactory::getAllPotions() {
     std::vector<std::string> potions;
     for (const auto& pair : potionRegistry) {
         potions.push_back(pair.first);
     }
     return potions;
 }
-std::vector<std::string> ItemFactory::getAllPendants() const {
+std::vector<std::string> ItemFactory::getAllPendants() {
     std::vector<std::string> pendants;
     for (const auto& pair : pendantRegistry) {
         pendants.push_back(pair.first);
@@ -82,3 +133,4 @@ Pendant ItemFactory::createPendant(std::string name, std::string rarity) {
     pendant.setRarity(rarity);
     return pendant;
 }
+
