@@ -19,9 +19,15 @@ public:
     ~FileReader();
 
     bool getNextItem(string& item);
+    bool getNextInt(int& item);
+    bool getNextFloat(float& number);
+    bool getNextDouble(double& number);
+    bool getNextQuotedString(string& quoted);
+    vector<string> getNextStringList();
     bool getNextLine();
 private:
     void loadNextLine();
+    void skipWhiteSpace();
 };
 
 #endif
