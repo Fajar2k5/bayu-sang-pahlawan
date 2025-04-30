@@ -32,7 +32,7 @@ Item::~Item() {
 }
 
 bool Item::operator==(const Item& other) const {
-    return this->itemID == other.itemID;
+    return this->getId()==other.getId() && (!this->isPerishable() && !other.isPerishable()) && this->getRarity()==other.getRarity();
 }
 
 // Getter
