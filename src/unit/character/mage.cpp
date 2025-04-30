@@ -49,12 +49,14 @@ void Mage::levelUp()
     this->level++;
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
-    this->defense.addBase(1);
-    this->stats.getIntelligence().addBase(3);
-    this->stats.getStrength().addBase(1);
-    this->stats.getAgility().addBase(1);
-    this->attackDamage = Attribute<int>(5 * this->stats.getIntelligence().calculateValue());
+    this->defense.addBase(5);
+    this->stats.getIntelligence().addBase(4);
+    this->stats.getStrength().addBase(2);
+    this->stats.getAgility().addBase(2);
     this->extraMana += 5;
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
+    this->exp -= this->expToLevelUp;
+    this->expToLevelUp = this->expToLevelUp * 1.2;
 }
 
 void Mage::display()

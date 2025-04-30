@@ -14,9 +14,9 @@ Unit::Unit() {
     this->maxMana = Attribute<int>(40);
     this->healthRegen = Attribute<int>(5);
     this->manaRegen = Attribute<int>(2);
-    this->attackDamage = Attribute<int>(20);
-    this->defense = Attribute<float>(20);
     this->stats = Stats(10,10,10);
+    this->attackDamage = (stats.getStrength().calculateValue()) + (stats.getAgility().calculateValue()) + (stats.getIntelligence().calculateValue());
+    this->defense = Attribute<float>(20);
 }
 
 Unit::Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,

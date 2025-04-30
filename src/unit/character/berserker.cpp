@@ -16,6 +16,7 @@ Berserker::Berserker(string name, string type, int level,  int maxHealth, int ma
                                 str, dex, intel, skills, activeEffects, exp, mastery, gold, inventory, expToLevelUp) {
     this->baseRageMultiplier = 1.5;
     this->rageMultiplier = 1.5;
+    this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
 }
 
 Berserker::~Berserker() {
@@ -44,11 +45,13 @@ void Berserker::levelUp() {
     this->level++;
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
-    this->defense.addBase(1);
-    this->stats.getStrength().addBase(3);
-    this->stats.getAgility().addBase(1);
-    this->stats.getIntelligence().addBase(1);
-    this->attackDamage = Attribute<int>(5 * this->stats.getStrength().calculateValue());
+    this->defense.addBase(5);
+    this->stats.getStrength().addBase(4);
+    this->stats.getAgility().addBase(2);
+    this->stats.getIntelligence().addBase(2);
+    this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
+    this->exp -= this->expToLevelUp;
+    this->expToLevelUp = this->expToLevelUp * 1.2;
 }
 
 void Berserker::rage() {

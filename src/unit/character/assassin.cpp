@@ -18,6 +18,7 @@ Assassin::Assassin(string name, string type, int level, int maxHealth, int maxMa
                              exp, mastery, gold, inventory, expToLevelUp) {
     this->criticalChance = criticalChance;
     this->criticalMultiplier = criticalMultiplier;
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + 1.2 * this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
 }
 
 Assassin::~Assassin() {
@@ -67,11 +68,13 @@ void Assassin::levelUp() {
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
     // this->attackDamage.addBase(5);
-    this->defense.addBase(1);
-    this->stats.getStrength().addBase(3);
-    this->stats.getAgility().addBase(1);
-    this->stats.getIntelligence().addBase(1);
-    this->attackDamage= Attribute<int>(5 * this->stats.getStrength().calculateValue());
+    this->defense.addBase(5);
+    this->stats.getStrength().addBase(4);
+    this->stats.getAgility().addBase(2);
+    this->stats.getIntelligence().addBase(2);
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + 1.2 * this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
+    this->exp -= this->expToLevelUp;
+    this->expToLevelUp = this->expToLevelUp * 1.2;
 }
 
 void Assassin::display() {

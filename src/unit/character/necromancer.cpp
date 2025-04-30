@@ -19,6 +19,7 @@ Necromancer::Necromancer(string name, string type, int level, int maxHealth, int
     this->type = "Character";
     this->summons = summons;
     this->summonChance = summonChance;
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
 }
 
 Necromancer::~Necromancer()
@@ -98,12 +99,14 @@ void Necromancer::levelUp()
     this->level++;
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
-    this->defense.addBase(1);
+    this->defense.addBase(5);
     this->summonChance += 1;
-    this->stats.getStrength().addBase(1);
-    this->stats.getAgility().addBase(1);
-    this->stats.getIntelligence().addBase(3);
-    this->attackDamage = Attribute<int>(5 * this->stats.getIntelligence().calculateValue());
+    this->stats.getStrength().addBase(2);
+    this->stats.getAgility().addBase(2);
+    this->stats.getIntelligence().addBase(4);
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
+    this->exp -= this->expToLevelUp;
+    this->expToLevelUp = this->expToLevelUp * 1.2;
 }
 
 void Necromancer::reset()
