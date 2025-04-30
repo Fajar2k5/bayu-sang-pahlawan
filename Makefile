@@ -20,7 +20,7 @@ OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
 
 # Main targets
-all: directories run
+all: build run
 
 # Create necessary directories
 directories:
