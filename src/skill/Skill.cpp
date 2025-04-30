@@ -2,6 +2,9 @@
 
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
+
+using namespace std;
 
 Skill::Skill() {
     this->id = "None";
@@ -84,5 +87,15 @@ void Skill::use(Unit& caster, Unit& target) {
 }
 
 void Skill::display() const {
-
+    cout << "Id: " << this->id << endl;
+    cout << "Name: " << this->name << endl;
+    cout << "Target Type: " << this->targetType << endl;
+    cout << "Description: " << this->description << endl;
+    cout << "Mana Cost: " << this->manaCost << endl;
+    cout << "Mastery Cost: " << this->masteryCost << endl;
+    cout << "Effect Chances: " << endl;
+    for (auto it = this->effectChances.begin(); it != this->effectChances.end(); ++it) {
+        it->first->display();
+        cout << "Chance: " << it->second << endl;
+    }
 }
