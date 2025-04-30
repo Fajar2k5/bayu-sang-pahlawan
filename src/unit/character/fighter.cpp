@@ -1,8 +1,8 @@
-#include "../../include/unit/character/fighter.hpp"
-#include "../../include/unit/character/character.hpp"
-#include "../../include/unit/unit.hpp"
-#include "../../include/unit/attribute.hpp"
-#include "../../include/unit/stats.hpp"
+#include "../../../include/unit/character/fighter.hpp"
+#include "../../../include/unit/character/character.hpp"
+#include "../../../include/unit/unit.hpp"
+#include "../../../include/unit/attribute.hpp"
+#include "../../../include/unit/stats.hpp"
 
 Fighter::Fighter() : Character()
 {
@@ -19,6 +19,10 @@ Fighter::Fighter(string name, string type, int level, int maxHealth, int maxMana
     this->blockChance = blockChance;
 }
 
+Fighter::~Fighter() {
+    
+}
+
 float Fighter::getBlockChance()
 {
     return this->blockChance;
@@ -29,11 +33,6 @@ bool Fighter::blockAttack()
     srand(time(0));
     float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
     return randomChance <= this->blockChance;
-}
-
-int calculateDamage(int attackDamage, float defense) {
-    float k = 10;
-    return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
 
 void Fighter::takeDamage(int enemyDamage)
@@ -76,4 +75,5 @@ void Fighter::display()
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
     cout << "Block Chance : " << this->blockChance << "%" << endl;
+    Character::display();
 }

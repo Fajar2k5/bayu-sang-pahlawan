@@ -8,7 +8,7 @@ protected:
     std::string armorType;       // Head, Body, Legs
     int base_defense;            // Base defense of the armor
 public:
-    Armor(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects, const std::string& armorType, int base_defense);
+    Armor(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect*>& effects, const std::string& armorType, int base_defense);
     
     // Item object copying
     Armor(const Armor& other);

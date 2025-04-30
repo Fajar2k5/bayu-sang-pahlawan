@@ -1,8 +1,8 @@
-#include "../../include/unit/mob/basicmob.hpp"
-#include "../../include/unit/mob/mob.hpp"
-#include "../../include/unit/unit.hpp"
-#include "../../include/unit/attribute.hpp"
-#include "../../include/unit/stats.hpp"
+#include "../../../include/unit/mob/basicmob.hpp"
+#include "../../../include/unit/mob/mob.hpp"
+#include "../../../include/unit/unit.hpp"
+#include "../../../include/unit/attribute.hpp"
+#include "../../../include/unit/stats.hpp"
 
 BasicMob::BasicMob() : Mob() {
     this->mobType = "Basic";

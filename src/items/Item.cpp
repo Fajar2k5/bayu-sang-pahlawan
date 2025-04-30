@@ -2,7 +2,7 @@
 #include "../../include/items/Item.hpp"
 
 // Data from config files. 
-Item::Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
+Item::Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect*>& effects)
     : itemID(id), name(name), effects(effects) {
     setRarity(rarity);
     this->perishable = false; // Default value
@@ -39,7 +39,7 @@ bool Item::operator==(const Item& other) const {
 const std::string& Item::getId() const { return this->itemID; }
 const std::string& Item::getName() const { return this->name; }
 const std::string& Item::getRarity() const { return this->rarity; }
-const std::vector<Effect>& Item::getEffects() const { return this->effects; }
+const std::vector<Effect*>& Item::getEffects() const { return this->effects; }
 
 // Setters
 void Item::setRarity(const std::string& rarity) {

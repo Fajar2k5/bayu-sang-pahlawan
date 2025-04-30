@@ -66,6 +66,7 @@ Skill& Skill::operator=(const Skill& other) {
 //     else return false;
 // }
 
+string Skill::getId() const {return this->id; }
 string Skill::getName() const { return this->name; }
 string Skill::getTargetType() const { return this->targetType; }
 string Skill::getDescription() const { return this->description; }

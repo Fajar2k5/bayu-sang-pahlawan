@@ -1,8 +1,8 @@
-#include "../../include/unit/character/berserker.hpp"
-#include "../../include/unit/character/character.hpp"
-#include "../../include/unit/unit.hpp"
-#include "../../include/unit/attribute.hpp"
-#include "../../include/unit/stats.hpp"
+#include "../../../include/unit/character/berserker.hpp"
+#include "../../../include/unit/character/character.hpp"
+#include "../../../include/unit/unit.hpp"
+#include "../../../include/unit/attribute.hpp"
+#include "../../../include/unit/stats.hpp"
 
 Berserker::Berserker() : Character() {
     this->baseRageMultiplier = 1.5;
@@ -27,11 +27,6 @@ Berserker::Berserker(const Berserker& other) : Character(other) {
 
 float Berserker::getRageMultiplier() {
     return this->rageMultiplier;
-}
-
-int Berserker::calculateDamage(int attackDamage, float defense) {
-    float k = 10;
-    return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
 
 void Berserker::attack(Unit &enemy) {
@@ -80,4 +75,5 @@ void Berserker::display() {
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
     cout << "Rage Multiplier : " << this->rageMultiplier << endl;
+    Character::display();
 }

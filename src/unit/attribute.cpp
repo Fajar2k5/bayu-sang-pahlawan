@@ -72,7 +72,7 @@ void Attribute<T>::removeBonus(string key) {
 
 template<class T>
 void Attribute<T>::addMultiplier(string key, double value) {
-    this->multiplier.push_back(make_pair(key, double));
+    this->multiplier.push_back(make_pair(key, value));
 }
 
 template<class T>

@@ -1,6 +1,6 @@
 #include "../../include/items/Potion.hpp"
 
-Potion::Potion(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects)
+Potion::Potion(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect*>& effects)
     : Item(id, name, rarity, effects) {
     this->setPerishable(true);
 }
@@ -23,7 +23,7 @@ Potion::~Potion() {}
 std::string Potion::getType() const { return "Potion"; }
 
 // Potion usage
-const std::vector<Effect>& Potion::usePotion() {
+const std::vector<Effect*>& Potion::usePotion() {
     this->durability = 0;
     return this->effects;
 }

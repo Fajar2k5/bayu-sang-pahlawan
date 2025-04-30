@@ -1,8 +1,8 @@
-#include "../../include/unit/character/mage.hpp"
-#include "../../include/unit/character/character.hpp"
-#include "../../include/unit/unit.hpp"
-#include "../../include/unit/attribute.hpp"
-#include "../../include/unit/stats.hpp"
+#include "../../../include/unit/character/mage.hpp"
+#include "../../../include/unit/character/character.hpp"
+#include "../../../include/unit/unit.hpp"
+#include "../../../include/unit/attribute.hpp"
+#include "../../../include/unit/stats.hpp"
 
 Mage::Mage() : Character()
 {
@@ -63,4 +63,5 @@ void Mage::display()
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
     cout << "Extra Mana : " << this->extraMana << endl;
+    Character::display();
 }

@@ -17,7 +17,6 @@ public :
     ~Berserker();
     Berserker(const Berserker& other);
     float getRageMultiplier();
-    int calculateDamage(int attackDamage, float defense);
     void attack(Unit& enemy) override;
     void useSkill(Skill skill, Unit &target);
     void levelUp() override;
