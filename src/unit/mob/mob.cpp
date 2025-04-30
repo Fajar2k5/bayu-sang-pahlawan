@@ -39,12 +39,24 @@ char Mob::getRank() {
     return this->rank;
 }
 
+void Mob::setRank(char newRank) {
+    this->rank = newRank;
+}
+
 int Mob::getHealValue() {
     return this->healValue;
 }
 
+void Mob::setHealValue(int newHealValue) {
+    this->healValue = newHealValue;
+}
+
 int Mob::getExpDrop() {
     return this->expDrop;
+}
+
+void Mob::setExpDrop(int newExpDrop) {
+    this->expDrop = newExpDrop;
 }
 
 void Mob::addSkill(Skill* newSkill, double chance) {
