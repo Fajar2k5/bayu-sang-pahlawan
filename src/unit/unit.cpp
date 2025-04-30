@@ -44,6 +44,29 @@ Unit::Unit(string name, string type, int level, int maxHealth, int maxMana, int 
     }
 }
 
+Unit::Unit(const Unit& other) {
+    this->name = other.name;
+    this->type = other.type;
+    this->level = other.level;
+    this->currentHealth = other.currentHealth;
+    this->currentMana = other.currentMana;
+    this->maxHealth = other.maxHealth;
+    this->maxMana = other.maxMana;
+    this->healthRegen = other.healthRegen;
+    this->manaRegen = other.manaRegen;
+    this->attackDamage = other.attackDamage;
+    this->defense = other.defense;
+    this->stats = other.stats;
+    for (auto it = other.skills.begin(); it != other.skills.end(); ++it)
+    {
+        this->skills.push_back(*it);
+    }
+    for (auto it = other.activeEffects.begin(); it != other.activeEffects.end(); ++it)
+    {
+        this->activeEffects.push_back(*it);
+    }
+}
+
 Unit::~Unit() {
 
 }
@@ -63,6 +86,7 @@ Unit& Unit::operator=(const Unit& other) {
     this->stats = other.stats;
     this->skills = other.skills;
     this->activeEffects = other.activeEffects;
+    return *this;
 }
 
 string Unit::getName() {

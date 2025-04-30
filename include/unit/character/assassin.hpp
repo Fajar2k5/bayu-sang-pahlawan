@@ -23,7 +23,6 @@ public :
     Assassin(const Assassin& other);
     float getCriticalChance();
     float getCriticalMultiplier();
-    friend int calculateDamage(int attackDamage, float defense);
     void attack(Unit enemy);
     void takeDamage(int damage);
     void levelUp() override;

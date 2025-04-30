@@ -80,4 +80,5 @@ void Assassin::display() {
     cout << "Level : " << this->level << endl;
     cout << "Critical Chance : " << this->criticalChance << "%" << endl;
     cout << "Critical Multiplier : " << this->criticalMultiplier << endl;
+    Character::display();
 }

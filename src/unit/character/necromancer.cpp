@@ -72,11 +72,6 @@ void Necromancer::attack(Unit &enemy)
     enemy.takeDamage(damage);
 }
 
-int calculateDamage(int attackDamage, float defense)
-{
-    float k = 10;
-    return (int)attackDamage * (1.0 / (1.0 + (defense / k)));
-}
 
 void Necromancer::takeDamage(int damage)
 {
@@ -124,4 +119,5 @@ void Necromancer::display()
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
     cout << "Summon Chance : " << this->summonChance << "%" << endl;
+    Character::display();
 }

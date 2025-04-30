@@ -26,6 +26,10 @@ InstantEffect& InstantEffect::operator=(const InstantEffect& other) {
     return *this;
 }
 
+void InstantEffect::display() const {
+    Effect::display();
+}
+
 void InstantEffect::apply(Unit& target) {
     if (this->healthAddition > 0) {
         target.heal(this->healthAddition * this->level);

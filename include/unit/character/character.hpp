@@ -7,6 +7,8 @@ using namespace std;
 #ifndef CHARACTER_H
 #define CHARACTER_H
 
+class Inventory;
+
 class Character : public Unit
 {
 protected:

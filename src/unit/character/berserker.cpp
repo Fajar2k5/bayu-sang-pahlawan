@@ -29,11 +29,6 @@ float Berserker::getRageMultiplier() {
     return this->rageMultiplier;
 }
 
-int Berserker::calculateDamage(int attackDamage, float defense) {
-    float k = 10;
-    return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
-}
-
 void Berserker::attack(Unit &enemy) {
     int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
     enemy.takeDamage(damage);
@@ -80,4 +75,5 @@ void Berserker::display() {
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
     cout << "Rage Multiplier : " << this->rageMultiplier << endl;
+    Character::display();
 }

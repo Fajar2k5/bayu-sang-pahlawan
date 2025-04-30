@@ -63,4 +63,5 @@ void Mage::display()
     cout << "Nama : " << this->name << endl;
     cout << "Level : " << this->level << endl;
     cout << "Extra Mana : " << this->extraMana << endl;
+    Character::display();
 }

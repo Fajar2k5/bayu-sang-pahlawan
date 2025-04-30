@@ -6,7 +6,7 @@
 class Potion : public Item {
 protected:
 public:
-    Potion(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects);
+    Potion(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect*>& effects);
     
     // Item object copying
     Potion(const Potion& other);
@@ -17,7 +17,7 @@ public:
     virtual std::string getType() const override;
 
     // Potion usage
-    const std::vector<Effect>& usePotion(); // Alias for getEffects()
+    const std::vector<Effect*>& usePotion(); // Alias for getEffects()
 
     virtual void use() override;
 };

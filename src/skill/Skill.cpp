@@ -2,9 +2,12 @@
 
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
+
+using namespace std;
 
 Skill::Skill() {
-    this->id = "";
+    this->id = "None";
     this->name = "No Name";
     this->targetType = "self";
     this->description = "No Description";
@@ -14,7 +17,7 @@ Skill::Skill() {
     this->damageAmplifier = nullptr;
 }
 
-Skill::Skill(string id, string name, string targetType,string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier) {
+Skill::Skill(string id, string name, string targetType, string description, int manaCost, int masteryCost, unique_ptr<ISource> damageSource, unique_ptr<IAmplifier> damageAmplifier, vector<pair<unique_ptr<Effect>, double>> effectChances) {
     this->id = id;
     this->name = name;
     this->targetType = targetType;
@@ -23,6 +26,9 @@ Skill::Skill(string id, string name, string targetType,string description, int m
     this->masteryCost = masteryCost;
     this->damageSource = move(damageSource);
     this->damageAmplifier = move(damageAmplifier);
+    for (auto it = effectChances.begin(); it != effectChances.end(); ++it) {
+        this->effectChances.push_back(pair(it->first->clone(), it->second));
+    }
 }
 
 Skill::Skill(const Skill& other) {
@@ -32,7 +38,10 @@ Skill::Skill(const Skill& other) {
     this->manaCost = other.manaCost;
     this->masteryCost = other.masteryCost;
     this->damageSource = (other.damageSource ? other.damageSource->clone() : nullptr);
-    this->damageAmplifier = (other.damageAmplifier ? other.damageAmplifier->clone() : nullptr); 
+    this->damageAmplifier = (other.damageAmplifier ? other.damageAmplifier->clone() : nullptr);
+    for (auto it = other.effectChances.begin(); it != other.effectChances.end(); ++it) {
+        this->effectChances.push_back(pair(it->first->clone(), it->second));
+    }
 }
 
 Skill::~Skill() {}
@@ -45,6 +54,10 @@ Skill& Skill::operator=(const Skill& other) {
     this->masteryCost = other.masteryCost;
     this->damageSource = (other.damageSource ? other.damageSource->clone() : nullptr);
     this->damageAmplifier = (other.damageAmplifier ? other.damageAmplifier->clone() : nullptr); 
+    this->effectChances.clear();
+    for (auto it = other.effectChances.begin(); it != other.effectChances.end(); ++it) {
+        this->effectChances.push_back(pair(it->first->clone(), it->second));
+    }
     return *this;
 }
 
@@ -53,26 +66,37 @@ Skill& Skill::operator=(const Skill& other) {
 //     else return false;
 // }
 
+string Skill::getId() const {return this->id; }
 string Skill::getName() const { return this->name; }
 string Skill::getTargetType() const { return this->targetType; }
 string Skill::getDescription() const { return this->description; }
 int Skill::getManaCost() const { return this->manaCost; }
 int Skill::getMasteryCost() const { return this->masteryCost; }
 int Skill::getDamage(Unit& caster) const { return this->damageSource->calculate(caster) * this->damageAmplifier->calculate(caster); }
-vector<pair<Effect, double>> Skill::getEffectChances() const { return this->effectChances; }
+vector<pair<unique_ptr<Effect>, double>>& Skill::getEffectChances() { return this->effectChances; }
 
 void Skill::use(Unit& caster, Unit& target) {
     int damage = this->getDamage(caster);
     target.takeDamage(damage);
     srand(static_cast<unsigned int>(time(nullptr)));
-    for (pair<Effect, double> effectChance : this->effectChances) {
+    for (auto it = this->effectChances.begin(); it != this->effectChances.end(); ++it) {
         int random = rand() % 101;
-        if (random <= effectChance.second) {
-            target.addEffect(effectChance.first);
+        if (random <= it->second) {
+            target.addEffect(it->first->clone().release());
         }
     }
 }
 
 void Skill::display() const {
-
+    cout << "Id: " << this->id << endl;
+    cout << "Name: " << this->name << endl;
+    cout << "Target Type: " << this->targetType << endl;
+    cout << "Description: " << this->description << endl;
+    cout << "Mana Cost: " << this->manaCost << endl;
+    cout << "Mastery Cost: " << this->masteryCost << endl;
+    cout << "Effect Chances: " << endl;
+    for (auto it = this->effectChances.begin(); it != this->effectChances.end(); ++it) {
+        it->first->display();
+        cout << "Chance: " << it->second << endl;
+    }
 }

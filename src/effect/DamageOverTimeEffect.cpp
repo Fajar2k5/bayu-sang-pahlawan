@@ -28,6 +28,10 @@ DamageOverTimeEffect& DamageOverTimeEffect::operator=(const DamageOverTimeEffect
     return *this;
 }
 
+void DamageOverTimeEffect::display() const {
+    Effect::display();
+}
+
 void DamageOverTimeEffect::apply(Unit& target) {}
 
 void DamageOverTimeEffect::onTick(Unit& target) {

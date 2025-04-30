@@ -3,13 +3,14 @@
 
 #include <string>
 #include <vector>
+#include "../effect/Effect.hpp"
 
-// !! Sementara. Hapus nanti
-class Effect {
-protected:
-    int effectID;                      // ID of the effect
-    std::string effectName;            // Name of the effect
-};
+// // !! Sementara. Hapus nanti
+// class Effect {
+// protected:
+//     int effectID;                      // ID of the effect
+//     std::string effectName;            // Name of the effect
+// };
 
 // Item abstract class
 // Derived class objects identified by getType() method
@@ -19,7 +20,7 @@ protected:
     std::string itemID;
     std::string name;
     std::string rarity;                 // E, D, C, B, A, S
-    std::vector<Effect> effects;        // Effects granted by an item. Rarity guarantees some amount of effects
+    std::vector<Effect*> effects;        // Effects granted by an item. Rarity guarantees some amount of effects
 
     // Item status
     bool perishable;                    // Perishable items should be destructed after use
@@ -36,7 +37,7 @@ protected:
     friend class ItemFactory;
 public:
     // Data from config files. 
-    Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect>& effects);
+    Item(const std::string& id, const std::string& name, const std::string& rarity, const std::vector<Effect*>& effects);
     
     // Item object copying
     Item(const Item& other);
@@ -52,7 +53,7 @@ public:
     const std::string& getId() const;
     const std::string& getName() const;
     const std::string& getRarity() const;
-    const std::vector<Effect>& getEffects() const;
+    const std::vector<Effect*>& getEffects() const;
 
     // Item usage
     bool isPerishable() const;

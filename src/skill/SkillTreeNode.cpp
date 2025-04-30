@@ -2,23 +2,32 @@
 
 SkillTreeNode::SkillTreeNode() {}
 
-SkillTreeNode::SkillTreeNode(Skill* skill, SkillTreeNode* parent) {
+SkillTreeNode::SkillTreeNode(shared_ptr<Skill> skill) {
     this->skill = skill;
-    this->parent = parent;
-    parent->children.push_back(this);
 }
 
 SkillTreeNode::~SkillTreeNode() {}
 
-Skill* SkillTreeNode::getSkill() const { return this->skill; }
-SkillTreeNode* SkillTreeNode::getParent() const { return this->parent; }
-vector<SkillTreeNode*> SkillTreeNode::getChildren() const { return this->children; }
+shared_ptr<Skill> SkillTreeNode::getSkill() const { return this->skill; }
+shared_ptr<SkillTreeNode> SkillTreeNode::getSelf() const { return this->self; }
+void SkillTreeNode::setSelf(shared_ptr<SkillTreeNode> self) { this->self = self; }
+shared_ptr<SkillTreeNode> SkillTreeNode::getParent() const { return this->parent; }
+void SkillTreeNode::setParent(shared_ptr<SkillTreeNode> parent) { this->parent = parent; }
+vector<shared_ptr<SkillTreeNode>> SkillTreeNode::getChildren() const { return this->children; }
+void SkillTreeNode::addChild(shared_ptr<SkillTreeNode> child) { this->children.push_back(child); }
 
-SkillTreeNode* SkillTreeNode::findNodeWithSkill(const Skill& skill) {
-    if (this->skill == &skill) return this;
-    for (SkillTreeNode* child : this->children) {
-        SkillTreeNode* node = child->findNodeWithSkill(skill);
+shared_ptr<SkillTreeNode> SkillTreeNode::findNodeWithSkill(const string& skillId) {
+    if (this->skill->getId() == skillId) return this->self;
+    for (shared_ptr<SkillTreeNode> child : this->children) {
+        shared_ptr<SkillTreeNode> node = child->findNodeWithSkill(skillId);
         if (node != nullptr) return node;
     }
     return nullptr;
+}
+
+void SkillTreeNode::display() {
+    cout << this->skill->getId() << endl;
+    for (shared_ptr<SkillTreeNode> child : this->children) {
+        child->display();
+    }
 }

@@ -9,6 +9,8 @@ using namespace std;
 #ifndef UNIT_H
 #define UNIT_H
 
+class Skill;
+class Effect;
 class Unit
 {
 protected:
