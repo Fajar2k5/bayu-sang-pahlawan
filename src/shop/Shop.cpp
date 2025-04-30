@@ -289,4 +289,5 @@ void Shop::addStock(Item* item, int amount) {
         pendantStocks[item] = amount;
     } else {
         std::cout << "Unknown item type!" << std::endl;
+    }
 }

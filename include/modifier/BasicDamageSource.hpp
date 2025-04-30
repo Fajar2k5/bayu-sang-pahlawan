@@ -2,6 +2,7 @@
 #define __BASICDAMAGESOURCE__HPP__
 
 #include "ISource.hpp"
+#include "../unit/unit.hpp"
 
 class BasicDamageSource : public ISource {
 protected:

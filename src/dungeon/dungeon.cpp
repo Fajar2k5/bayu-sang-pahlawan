@@ -1,4 +1,4 @@
-#include "../header/dungeon/dungeon.hpp"
+#include "../include/dungeon/dungeon.hpp"
 
 Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
                  int goldPenalty, int expPenalty, queue<Unit*> allies)
@@ -96,7 +96,7 @@ Dungeon::Dungeon(const Dungeon& other)
       chamberCount(other.chamberCount), doubleDungeon(other.doubleDungeon),
       goldReward(other.goldReward), expReward(other.expReward),
       goldPenalty(other.goldPenalty), expPenalty(other.expPenalty),
-      chambers(other.chambers), chamberIdCounter(other.chamberIdCounter), newItems(other.newItems), allies(allies) {}
+      chambers(other.chambers), chamberIdCounter(other.chamberIdCounter), newItems(other.newItems), allies(other.allies) {}
 
 Dungeon& Dungeon::operator=(const Dungeon& other) {
     if (this != &other) {
@@ -257,10 +257,10 @@ bool Dungeon::checkDungeonFinished() {
     }
     return false;
 }
-vector<Item> Dungeon::getNewItems() {
+vector<Item*> Dungeon::getNewItems() {
     return newItems;
 }
-void Dungeon::addNewItem(const Item& item) {
+void Dungeon::addNewItem(Item* item) {
     newItems.push_back(item);
     cout << "New item added to dungeon." << endl;
 }

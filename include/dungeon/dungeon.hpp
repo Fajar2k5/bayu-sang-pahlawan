@@ -9,6 +9,7 @@ using namespace std;
 #include "../chamber/chamber.hpp"
 #include "dungeon_exceptions.hpp"
 #include "../unit/mob/mobfactory.hpp"
+#include "../inventory/Inventory.hpp"
 
 #define E_CHAMBER_COUNT 1
 #define D_CHAMBER_COUNT 2
@@ -52,10 +53,6 @@ using namespace std;
 #define A_MAX_MOB_LEVEL 75
 #define S_MAX_MOB_LEVEL 100
 
-class Inventory {
-    // Assume Inventory class is already defined
-};
-
 class Dungeon {
     private:
         string rank;
@@ -71,7 +68,7 @@ class Dungeon {
         int expReward;
         int goldPenalty;
         int expPenalty;
-        vector<Item> newItems;
+        vector<Item*> newItems;
         queue<Unit*> allies;
 
         // Probably not needed, just in case to keep track of stats before entering dungeon
@@ -118,9 +115,9 @@ class Dungeon {
         void setChambers(const queue<Chamber>& chambers);
         void addChamber(const Chamber& chamber);
         bool checkDungeonFinished();
-        vector<Item> getNewItems();
+        vector<Item*> getNewItems();
         void nextChamber();
-        void addNewItem(const Item& item);
+        void addNewItem(Item* item);
         bool checkLose();
         Chamber getCurrentChamber();
         void resetDungeonChambers();

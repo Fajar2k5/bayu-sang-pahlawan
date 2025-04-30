@@ -20,6 +20,11 @@ Fighter::Fighter(string name, string type, int level, int maxHealth, int maxMana
     this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
 }
 
+Fighter::Fighter(const Fighter& other) : Character(other)
+{
+    this->blockChance = other.blockChance;
+}
+
 Fighter::~Fighter() {
     
 }

@@ -1,5 +1,5 @@
-#include "../header/battle/battle.hpp"
-#include "../header/battle/battle_exceptions.hpp"
+#include "../include/battle/battle.hpp"
+#include "../include/battle/battle_exceptions.hpp"
 
 Battle::Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn = PLAYER_TURN)
     : turn(turn), enemies(enemies), allies(allies) {

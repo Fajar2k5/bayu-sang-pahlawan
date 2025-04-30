@@ -3,12 +3,14 @@
 
 #include "../modifier/ISource.hpp"
 #include "../modifier/IAmplifier.hpp"
-#include "../effect/Effect.hpp"
 #include <string>
 #include <vector>
 #include <utility>
 #include <memory>
 using namespace std;
+
+class Effect;
+class IAmplifier;
 
 class Skill {
 protected:

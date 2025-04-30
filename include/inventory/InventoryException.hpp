@@ -10,9 +10,9 @@ public:
     explicit InventoryException(const std::string& message)
         : std::runtime_error(message) {}
 };
-class ItemNotFoundException : public InventoryException {
+class InventoryItemNotFoundException : public InventoryException {
 public:
-    explicit ItemNotFoundException(const std::string& itemName)
+    explicit InventoryItemNotFoundException(const std::string& itemName)
         : InventoryException("Item not found: " + itemName) {}
 };
 class InventoryFullException : public InventoryException {
@@ -20,9 +20,9 @@ public:
     explicit InventoryFullException()
         : InventoryException("Inventory is full") {}
 };
-class InvalidItemException : public InventoryException {
+class InventoryInvalidItemException : public InventoryException {
 public:
-    explicit InvalidItemException(const std::string& itemName)
+    explicit InventoryInvalidItemException(const std::string& itemName)
         : InventoryException("Invalid item: " + itemName) {}
 };
 class InsufficientQuantityException : public InventoryException {

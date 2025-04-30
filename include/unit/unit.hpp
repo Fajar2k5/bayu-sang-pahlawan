@@ -1,3 +1,7 @@
+
+#ifndef UNIT_H
+#define UNIT_H
+
 #include <iostream>
 #include <string>
 #include "attribute.hpp"
@@ -5,12 +9,11 @@
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
 #include <string>
-#include "../dungeon/dungeon.hpp"
+// #include "../dungeon/dungeon.hpp"
 using namespace std;
 
-#ifndef UNIT_H
-#define UNIT_H
-
+class Character;
+class Dungeon;
 class Skill;
 class Effect;
 class Unit

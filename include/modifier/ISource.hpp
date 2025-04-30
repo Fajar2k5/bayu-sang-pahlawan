@@ -2,8 +2,9 @@
 #define __ISOURCE__HPP__
 
 #include <memory>
-#include "../unit/unit.hpp"
 using namespace std;
+
+class Unit;
 
 class ISource {
 public:
