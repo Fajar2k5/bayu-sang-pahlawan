@@ -5,20 +5,27 @@
 
 class SkillTreeNode {
 private:
-    Skill* skill;
-    SkillTreeNode* parent;
-    vector<SkillTreeNode*> children;
+    shared_ptr<Skill> skill;
+    shared_ptr<SkillTreeNode> self;
+    shared_ptr<SkillTreeNode> parent;
+    vector<shared_ptr<SkillTreeNode>> children;
 
 public:
     SkillTreeNode();
-    SkillTreeNode(Skill* skill, SkillTreeNode* parent);
+    SkillTreeNode(shared_ptr<Skill> skill);
     ~SkillTreeNode();
 
-    Skill* getSkill() const;
-    SkillTreeNode* getParent() const;
-    vector<SkillTreeNode*> getChildren() const;
+    shared_ptr<Skill> getSkill() const;
+    shared_ptr<SkillTreeNode> getSelf() const;
+    void setSelf(shared_ptr<SkillTreeNode> self);
+    shared_ptr<SkillTreeNode> getParent() const;
+    void setParent(shared_ptr<SkillTreeNode> parent);
+    vector<shared_ptr<SkillTreeNode>> getChildren() const;
+    void addChild(shared_ptr<SkillTreeNode> child);
 
-    SkillTreeNode* findNodeWithSkill(const Skill& skill);
+    shared_ptr<SkillTreeNode> findNodeWithSkill(const string& skillId);
+
+    void display();
 };
 
 #endif

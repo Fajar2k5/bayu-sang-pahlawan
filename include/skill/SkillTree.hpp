@@ -2,20 +2,29 @@
 #define __SKILLTREE__HPP__
 
 #include "SkillTreeNode.hpp"
+#include "SkillRegistry.hpp"
+#include "../config/FileReader.hpp"
 
 class SkillTree {
 private:
-    SkillTreeNode* root;
+    shared_ptr<SkillTreeNode> root;
     
 public:
     SkillTree();
-    SkillTree(SkillTreeNode* root);
+    SkillTree(shared_ptr<SkillTreeNode> root);
     ~SkillTree();
 
-    SkillTreeNode* getRoot() const;
-    void setRoot(SkillTreeNode* newRoot);
+    static SkillTree growTreeFromFile(const string& filePath);
 
-    vector<Skill> findChildSkill(const Skill& skill);
+    shared_ptr<SkillTreeNode> getRoot();
+    void setRoot(shared_ptr<SkillTreeNode> newRoot);
+
+    void addChild(const string& childId, const string& parentId);
+
+    shared_ptr<SkillTreeNode> findNodeWithSkill(const string& skill);
+    vector<shared_ptr<Skill>> findChildSkill(const string& skill);
+
+    void display();
 };
 
 #endif
