@@ -36,11 +36,11 @@ public:
     static void registerPendant(const Pendant& pendant);
 
     // Create an item of a particular rarity
-    static Weapon createWeapon(std::string name, std::string rarity);
-    static Armor createArmor(std::string name, std::string rarity);
-    static Potion createPotion(std::string name, std::string rarity);
-    static Pendant createPendant(std::string name, std::string rarity);
-    static unique_ptr<Item> createItem(std::string name, std::string rarity);
+    static Weapon createWeapon(std::string id, std::string rarity);
+    static Armor createArmor(std::string id, std::string rarity);
+    static Potion createPotion(std::string id, std::string rarity);
+    static Pendant createPendant(std::string id, std::string rarity);
+    static unique_ptr<Item> createItem(std::string id, std::string rarity);
 };
 
 

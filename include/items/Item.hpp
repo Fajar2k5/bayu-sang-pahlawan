@@ -45,7 +45,7 @@ public:
     
     virtual ~Item();
 
-    // Equality by comparing itemID
+    // Equal items may stack in inventory
     bool operator==(const Item& other) const;
     
     // Getters

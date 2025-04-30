@@ -1,0 +1,2 @@
+fire "Fire Burst" 1 instant "Burns the enemy" 3 50 10
+poison "Poison" 1 dos "Poisons the target" 5 Constant 20 None

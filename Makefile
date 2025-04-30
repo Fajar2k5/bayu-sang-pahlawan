@@ -15,11 +15,12 @@ INCLUDE_DIR = include
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/items/*.cpp)
+SRCS = $(shell find $(SRC_DIR) -name '*.cpp')
 OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
+
 # Main targets
-all: directories $(TARGET)
+all: build run
 
 # Create necessary directories
 directories:
@@ -33,8 +34,11 @@ $(TARGET): $(OBJS)
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+build: directories
+	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET)
+
 # Run the game
-run: all
+run:
 	$(TARGET)
 
 # Clean up generated files

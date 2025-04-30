@@ -1,0 +1,4 @@
+drag_helmet "Dragon Helmet" Armor S Helmet 30 -
+drag_sword "Dragon Sword" Weapon A 20 Fire -
+fire_pot "Fire Potion" Potion A -
+fire_pendant "Fire Pendant" Pendant S -

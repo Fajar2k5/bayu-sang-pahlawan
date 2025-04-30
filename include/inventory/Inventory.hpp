@@ -21,7 +21,7 @@ class Inventory {
 
     public:
         std::vector<std::pair<Item*, int>> backpack;
-        Inventory() : backpack(32, {nullptr, 0}) {}
+        Inventory() {backpack.push_back({nullptr, 0});}
 
         bool checkExist(Item* item, int amount) const;
         bool checkFit(Item* item, int amount) const;

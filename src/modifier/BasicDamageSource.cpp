@@ -1,4 +1,4 @@
-#include "../../include/Modifier/BasicDamageSource.hpp"
+#include "../../include/modifier/BasicDamageSource.hpp"
 
 BasicDamageSource::BasicDamageSource() : ISource(), multiplier(1) { }
 BasicDamageSource::BasicDamageSource(double multiplier) : ISource(), multiplier(multiplier) { }

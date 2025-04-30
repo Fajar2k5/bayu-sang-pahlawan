@@ -1,14 +1,19 @@
+
+#ifndef UNIT_H
+#define UNIT_H
+
 #include <iostream>
 #include <string>
 #include "attribute.hpp"
 #include "stats.hpp"
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
+#include <string>
+// #include "../dungeon/dungeon.hpp"
 using namespace std;
 
-#ifndef UNIT_H
-#define UNIT_H
-
+class Character;
+class Dungeon;
 class Skill;
 class Effect;
 class Unit
@@ -64,7 +69,8 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
-    friend void cheat(Dungeon& dungeon, Character character, String kode);
+    friend void cheat(Dungeon& dungeon, Character character, string kode);
+    virtual Unit* clone() const = 0;
 };
 
 #endif

@@ -1,12 +1,15 @@
-#include <iostream>
-#include <vector>
-#include "../unit.hpp"
-#include <cstdlib>
-#include <ctime>
-using namespace std;
 
 #ifndef MOB_H
 #define MOB_H
+
+#include <iostream>
+#include <vector>
+#include <cstdlib>
+#include <ctime>
+#include "../unit.hpp"
+using namespace std;
+
+class Unit;
 
 class Mob : public Unit
 {
@@ -36,6 +39,7 @@ public:
     virtual void decideMove();
     void levelUp(int level);
     double getRandomDouble();
+    Mob* clone() const override = 0;
 };
 
 #endif

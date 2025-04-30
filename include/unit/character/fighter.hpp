@@ -18,8 +18,8 @@ public :
     Fighter(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
         int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
         int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float blockChance);
-    ~Fighter();
     Fighter(const Fighter& other);
+    ~Fighter();
     float getBlockChance();
     bool blockAttack();
     void takeDamage(int enemyDamage);

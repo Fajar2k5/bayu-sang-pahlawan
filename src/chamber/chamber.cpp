@@ -1,4 +1,4 @@
-#include "../header/chamber/chamber.hpp"
+#include "../include/chamber/chamber.hpp"
 #include <algorithm>
 
 // Operasi 4 sekawan

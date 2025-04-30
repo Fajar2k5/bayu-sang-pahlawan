@@ -15,27 +15,64 @@ vector<std::string> MobFactory::getAllBossMobNames() {
     return names;
 }
 
-void MobFactory::registerBasicMob(const std::string& id, BasicMob mob) {
-    basicMobRegistry.at(id) = mob;
+void MobFactory::registerMobsFromFile(const std::string& filePath) {
+    FileReader reader(filePath);
+
+    string name, mobType;
+    int maxHealth, maxMana, healthRegen, manaRegen, attackDamage, str, dex, intel, healValue, expDrop;
+    float defense;
+
+    while (true) {
+        bool valid = reader.getNextQuotedString(name);
+        valid &= reader.getNextItem(mobType);
+        valid &= reader.getNextInt(maxHealth);
+        valid &= reader.getNextInt(maxMana);
+        valid &= reader.getNextInt(healthRegen);
+        valid &= reader.getNextInt(manaRegen);
+        valid &= reader.getNextInt(attackDamage);
+        valid &= reader.getNextInt(str);
+        valid &= reader.getNextInt(dex);
+        valid &= reader.getNextInt(intel);
+        valid &= reader.getNextInt(healValue);
+        valid &= reader.getNextInt(expDrop);
+        valid &= reader.getNextFloat(defense);
+        vector<string> skillIds = reader.getNextStringList();
+        vector<Skill*> skills;
+        for (auto it = skillIds.begin(); it != skillIds.end(); ++it) {
+            skills.push_back(SkillRegistry::getSkill(*it).get());
+        }
+        if (!valid) break;
+        if (mobType == "Basic") {
+            registerBasicMob(name, BasicMob(name, "Mob", 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), vector<Effect*>(), "Basic", 'E', healValue, expDrop));
+        } else if (mobType == "Boss") {
+            registerBossMob(name, BossMob(name, "Mob", 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), vector<Effect*>(), "Boss", 'E', healValue, expDrop));
+        }
+
+        if (!reader.getNextLine()) break;
+    }
 }
 
-BasicMob MobFactory::createBasicMob(const std::string& id) {
-    BasicMob mob = basicMobRegistry.at(id);
+void MobFactory::registerBasicMob(const std::string& name, BasicMob mob) {
+    basicMobRegistry[name] = mob;
+}
+
+BasicMob MobFactory::createBasicMob(const std::string& name) {
+    BasicMob mob = basicMobRegistry.at(name);
     return mob;
 }
 
-BasicMob MobFactory::createRandomMob() {
+BasicMob MobFactory::createRandomBasicMob() {
     srand(time(0));
     int randomIdx = rand() % basicMobRegistry.size();
     return basicMobRegistry.at(getAllBasicMobNames().at(randomIdx));
 }
 
-void MobFactory::registerBossMob(const std::string& id, BossMob mob) {
-    bossMobRegistry.at(id) = mob;
+void MobFactory::registerBossMob(const std::string& name, BossMob mob) {
+    bossMobRegistry[name] = mob;
 }
 
-BossMob MobFactory::createBossMob(const std::string& id) {
-    BossMob mob = bossMobRegistry.at(id);
+BossMob MobFactory::createBossMob(const std::string& name) {
+    BossMob mob = bossMobRegistry.at(name);
     return mob;
 }
 
