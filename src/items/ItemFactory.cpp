@@ -107,49 +107,63 @@ std::vector<std::string> ItemFactory::getAllPendants() {
 
 // Register new items
 void ItemFactory::registerWeapon(const Weapon& weapon) {
-    weaponRegistry[weapon.getName()] = std::make_unique<Weapon>(weapon);
+    weaponRegistry[weapon.getId()] = std::make_unique<Weapon>(weapon);
 }
 void ItemFactory::registerArmor(const Armor& armor) {
-    armorRegistry[armor.getName()] = std::make_unique<Armor>(armor);
+    armorRegistry[armor.getId()] = std::make_unique<Armor>(armor);
 }
 void ItemFactory::registerPotion(const Potion& potion) {
-    potionRegistry[potion.getName()] = std::make_unique<Potion>(potion);
+    potionRegistry[potion.getId()] = std::make_unique<Potion>(potion);
 }
 void ItemFactory::registerPendant(const Pendant& pendant) {
-    pendantRegistry[pendant.getName()] = std::make_unique<Pendant>(pendant);
+    pendantRegistry[pendant.getId()] = std::make_unique<Pendant>(pendant);
 }
 
 // Create an item of a particular rarity
-Weapon ItemFactory::createWeapon(std::string name, std::string rarity) {
-    Weapon weapon(*weaponRegistry[name]);
+Weapon ItemFactory::createWeapon(std::string id, std::string rarity) {
+    if (weaponRegistry.find(id) == weaponRegistry.end()) {
+        throw std::invalid_argument("Item ID not found in registry: " + id);
+    }
+    Weapon weapon(*weaponRegistry[id]);
     weapon.setRarity(rarity);
     return weapon;
 }
-Armor ItemFactory::createArmor(std::string name, std::string rarity) {
-    Armor armor(*armorRegistry[name]);
+Armor ItemFactory::createArmor(std::string id, std::string rarity) {
+    if (armorRegistry.find(id) == armorRegistry.end()) {
+        throw std::invalid_argument("Item ID not found in registry: " + id);
+    }
+    Armor armor(*armorRegistry[id]);
     armor.setRarity(rarity);
     return armor;
 }
-Potion ItemFactory::createPotion(std::string name, std::string rarity) {
-    Potion potion(*potionRegistry[name]);
+Potion ItemFactory::createPotion(std::string id, std::string rarity) {
+    if (potionRegistry.find(id) == potionRegistry.end()) {
+        throw std::invalid_argument("Item ID not found in registry: " + id);
+    }
+    Potion potion(*potionRegistry[id]);
     potion.setRarity(rarity);
     return potion;
 }
-Pendant ItemFactory::createPendant(std::string name, std::string rarity) {
-    Pendant pendant(*pendantRegistry[name]);
+Pendant ItemFactory::createPendant(std::string id, std::string rarity) {
+    if (pendantRegistry.find(id) == pendantRegistry.end()) {
+        throw std::invalid_argument("Item ID not found in registry: " + id);
+    }
+    Pendant pendant(*pendantRegistry[id]);
     pendant.setRarity(rarity);
     return pendant;
 }
-unique_ptr<Item> ItemFactory::createItem(std::string name, std::string rarity) {
+unique_ptr<Item> ItemFactory::createItem(std::string id, std::string rarity) {
     unique_ptr<Item> item;
-    if (weaponRegistry.find(name) != weaponRegistry.end()) {
-        item = make_unique<Weapon>(createWeapon(name, rarity));
-    } else if (armorRegistry.find(name) != armorRegistry.end()) {
-        item = make_unique<Armor>(createArmor(name, rarity));
-    } else if (potionRegistry.find(name) != potionRegistry.end()) {
-        item = make_unique<Potion>(createPotion(name, rarity));
-    } else if (pendantRegistry.find(name) != pendantRegistry.end()) {
-        item = make_unique<Pendant>(createPendant(name, rarity));
+    if (weaponRegistry.find(id) != weaponRegistry.end()) {
+        item = make_unique<Weapon>(createWeapon(id, rarity));
+    } else if (armorRegistry.find(id) != armorRegistry.end()) {
+        item = make_unique<Armor>(createArmor(id, rarity));
+    } else if (potionRegistry.find(id) != potionRegistry.end()) {
+        item = make_unique<Potion>(createPotion(id, rarity));
+    } else if (pendantRegistry.find(id) != pendantRegistry.end()) {
+        item = make_unique<Pendant>(createPendant(id, rarity));
+    } else {
+        throw std::invalid_argument("Item ID not found in registry: " + id);
     }
     return move(item);
 }
