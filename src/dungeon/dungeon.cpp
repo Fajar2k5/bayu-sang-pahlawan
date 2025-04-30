@@ -54,6 +54,8 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
         maxMobLevel = 100;
         entryCost = 0;
         chamberCount = 100;
+    } else {
+        throw DungeonLogicException("Invalid rank: " + rank);
     }
     doubleDungeon = (rand() % 2 == 0);
     diffScaling *= doubleDungeon ? 2 : 1;
@@ -260,6 +262,7 @@ bool Dungeon::checkLose() {
 Chamber Dungeon::getCurrentChamber() {
     if (!chambers.empty()) {
         return chambers.front();
-    }
+    } 
     cout << "No current chamber available.";
+    throw ChamberLogicException("No current chamber available.");
 }

@@ -77,3 +77,6 @@ void Berserker::display() {
     cout << "Rage Multiplier : " << this->rageMultiplier << endl;
     Character::display();
 }
+Berserker* Berserker::clone() const {
+    return new Berserker(*this);
+}

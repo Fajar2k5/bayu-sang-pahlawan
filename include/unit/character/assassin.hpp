@@ -23,10 +23,11 @@ public :
     Assassin(const Assassin& other);
     float getCriticalChance();
     float getCriticalMultiplier();
-    void attack(Unit enemy);
+    void attack(Unit& enemy);
     void takeDamage(int damage);
     void levelUp() override;
     void display() override;
+    Assassin* clone() const override;
 };
 
 #endif

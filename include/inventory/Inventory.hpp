@@ -8,6 +8,7 @@
 #include "../items/Potion.hpp"
 #include "../items/Pendant.hpp"
 #include "../unit/character/character.hpp"
+#include "InventoryException.hpp"
 
 class Inventory {
     private:

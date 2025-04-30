@@ -18,6 +18,8 @@ public:
     void rage();
     void decideMove(Unit& enemy);
     void display();
+
+    BossMob* clone() const override;
 };
 
 #endif

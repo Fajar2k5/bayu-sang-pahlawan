@@ -30,6 +30,7 @@ public:
     void levelUp() override;
     void reset();
     void display() override;
+    Necromancer* clone() const override;
 };
 
 #endif

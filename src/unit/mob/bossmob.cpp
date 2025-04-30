@@ -67,3 +67,6 @@ void BossMob::display() {
     cout << "Mob Type : " << this->mobType << endl;
     cout << "Raged : " << (this->raged ? "Yes" : "No") << endl;
 }
+BossMob* BossMob::clone() const {
+    return new BossMob(*this);
+}

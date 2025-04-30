@@ -23,6 +23,7 @@ public :
     void rage();
     void reset();
     void display();
+    Berserker* clone() const override;
 };
 
 #endif
