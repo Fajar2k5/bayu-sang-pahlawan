@@ -11,6 +11,9 @@ private:
     bool raged;
 public:
     BossMob(/* args */);
+    BossMob(std::string name, std::string type, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+        std::string mobType, char rank, int healValue, int expDrop);
     ~BossMob();
     BossMob(const BossMob& other);
     bool isRaged();
