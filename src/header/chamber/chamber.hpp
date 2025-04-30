@@ -6,6 +6,8 @@ using namespace std;
 #include <queue>
 #include "../battle/battle.hpp"
 #include <iostream>
+#include "chamber_exceptions.hpp"
+#include <algorithm>
 
 class Chamber {
     private:
@@ -21,7 +23,7 @@ class Chamber {
         Battle battle;
     public:
         // Constructor
-        Chamber(int id, const string& rank, double diffScaling, int minMobLevel, int maxMobLevel, const queue<Unit*>& allies, const queue<Unit*>& enemies);
+        Chamber(int id, const string& rank, double diffScaling, int minMobLevel, int maxMobLevel, queue<Unit*>& allies, queue<Unit*>& enemies);
         // Destructor
         ~Chamber();
         // Copy Constructor

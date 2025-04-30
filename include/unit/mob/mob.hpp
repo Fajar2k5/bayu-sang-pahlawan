@@ -27,6 +27,7 @@ public:
     int getExpDrop();
     vector<pair<string, double> > getLootChance();
     virtual void decideMove() = 0;
+    virtual Mob* clone() const override = 0;
 };
 
 #endif

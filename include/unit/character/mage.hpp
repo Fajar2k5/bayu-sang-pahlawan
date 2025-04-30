@@ -21,6 +21,7 @@ public :
     void useSkill(Skill skill, Unit &target);
     void levelUp() override;
     void display() override;
+    Mage* clone() const override;
 };
 
 #endif

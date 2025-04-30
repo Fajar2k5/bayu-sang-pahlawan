@@ -24,3 +24,6 @@ void BasicMob::display() {
     cout << "Level : " << this->level << endl;
     cout << "Mob Type : " << this->mobType << endl;
 }
+BasicMob* BasicMob::clone() const {
+    return new BasicMob(*this);
+}

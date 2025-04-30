@@ -63,6 +63,7 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
+    virtual Unit* clone() const = 0;
 };
 
 #endif

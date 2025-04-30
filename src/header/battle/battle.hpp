@@ -3,56 +3,23 @@
 
 #include <queue>
 #include <iostream>
+#include <algorithm>
+#include "../../../include/unit/unit.hpp"
+#include "../../../include/unit/mob/mob.hpp"
+#include "../../../include/unit/character/character.hpp"
+#include "../../../include/skill/Skill.hpp"
+#include "../../../include/effect/Effect.hpp"
+#include "../../../include/items/Item.hpp"
+#include "../../../include/items/Potion.hpp"
 
 #define PLAYER_TURN 0
 #define ENEMY_TURN 1
 
 #define LOSE_BATTLE 0
 #define WIN_BATTLE 1
+#define BATTLE_RUN_AWAY 2
 
 using namespace std;
-
-class Skill {
-    // Assume Skill class is already defined
-};
-
-class Effect {
-    // Assume Effect class is already defined
-};
-
-class Unit {
-    // Assume Unit class is already defined
-    public:
-        virtual ~Unit() {}
-        void attack(Unit* unit);
-        void addEffect(const Effect* effect);
-        void removeEffect(const Effect* effect);
-        void useSkill(Unit* target, const Skill* skill);
-        void usePotion(Potion* potion);
-        int getCurrentHealth() const;
-
-};
-
-class Mob: public Unit {
-    public:
-        ~Mob() {}
-    // Assume Mob class is already defined
-};
-
-class Character: public Unit {
-    // Assume Character class is already defined
-    public:
-        Character(const Character& other) : Unit(other) {}
-        ~Character() {}
-};
-
-class Item {
-    // Assume Item class is already defined
-};
-
-class Potion : public Item {
-    // Assume Potion class is already defined
-};
 
 class Battle {
     private:
@@ -63,7 +30,7 @@ class Battle {
         queue<Unit*> allyTurns;
     public:
         // Constructor
-        Battle(const queue<Unit*>& enemies, const queue<Unit*>& allies, int turn);
+        Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn);
         // Destructor
         ~Battle();
         // Copy Constructor
@@ -97,12 +64,13 @@ class Battle {
         void currentTurnAttack(Unit* target);
         void currentTurnUsePotion(Potion* potion);
         bool isBattleOver() const;
-        void currentTurnAddEffect(const Effect* effect);
-        void currentTurnRemoveEffect(const Effect* effect);
-        void currentTurnUseSkillTo(Unit* target, const Skill* skill);
-        void addEffectToUnit(Unit* unit, const Effect* effect);
-        void removeEffectFromUnit(Unit* unit, const Effect* effect);
+        void currentTurnAddEffect(Effect* effect);
+        void currentTurnRemoveEffect(Effect* effect);
+        void currentTurnUseSkillTo(Unit* target, Skill* skill);
+        void addEffectToUnit(Unit* unit, Effect* effect);
+        void removeEffectFromUnit(Unit* unit, Effect* effect);
         void advanceEnemyInQueue(Unit* mob, int steps);
+        void sortEnemiesByAgility();
 };
 
 #endif

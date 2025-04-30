@@ -121,3 +121,8 @@ void Necromancer::display()
     cout << "Summon Chance : " << this->summonChance << "%" << endl;
     Character::display();
 }
+
+Necromancer *Necromancer::clone() const
+{
+    return new Necromancer(*this);
+}

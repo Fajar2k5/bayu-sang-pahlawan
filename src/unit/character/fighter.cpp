@@ -77,3 +77,8 @@ void Fighter::display()
     cout << "Block Chance : " << this->blockChance << "%" << endl;
     Character::display();
 }
+
+Fighter* Fighter::clone() const
+{
+    return new Fighter(*this);
+}

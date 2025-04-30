@@ -13,6 +13,8 @@ public:
     BasicMob(const BasicMob& other);
     void decideMove() override;
     void display();
+
+    BasicMob* clone() const override;
 };
 
 #endif

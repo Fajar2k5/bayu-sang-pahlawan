@@ -65,3 +65,8 @@ void Mage::display()
     cout << "Extra Mana : " << this->extraMana << endl;
     Character::display();
 }
+
+Mage* Mage::clone() const
+{
+    return new Mage(*this);
+}

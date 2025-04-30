@@ -41,7 +41,7 @@ int calculateDamage(int attackDamage, float defense) {
     return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
 
-void Assassin::attack(Unit enemy) {
+void Assassin::attack(Unit& enemy) {
     srand(time(0));
     float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
     int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
@@ -81,4 +81,7 @@ void Assassin::display() {
     cout << "Critical Chance : " << this->criticalChance << "%" << endl;
     cout << "Critical Multiplier : " << this->criticalMultiplier << endl;
     Character::display();
+}
+Assassin* Assassin::clone() const {
+    return new Assassin(*this);
 }
