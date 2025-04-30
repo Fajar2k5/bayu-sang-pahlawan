@@ -15,7 +15,29 @@ BasicMob::BasicMob(const BasicMob& other) : Mob(other) {
     this->mobType = other.mobType;
 }
 
-void BasicMob::decideMove() {
+void BasicMob::decideMove(Unit& enemy) {
+    if (skills.empty()) {
+        attack(enemy);
+        return;
+    }
+
+    double randomChance = getRandomDouble();
+
+    double totalChance = 0.0;
+    for (double chance : skillChance) {
+        totalChance += chance;
+    }
+
+    double cumulative = 0.0;
+    for (size_t i = 0; i < skills.size(); ++i) {
+        cumulative += skillChance[i] / totalChance * 100.0; 
+        if (randomChance <= cumulative) {
+            skills[i]->use(*this, enemy);
+            return;
+        }
+    }
+
+    attack(enemy);
 }
 
 void BasicMob::display() {

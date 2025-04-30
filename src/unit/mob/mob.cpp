@@ -47,9 +47,18 @@ int Mob::getExpDrop() {
     return this->expDrop;
 }
 
+void Mob::addSkill(Skill* newSkill, double chance) {
+    this->skills.push_back(newSkill);
+    this->skillChance.push_back(chance);
+}
+
 vector<pair<string, double> > Mob::getLootChance() {
     return this->lootChance;
 }
 
 void Mob::decideMove() {
+}
+
+double Mob::getRandomDouble() {
+    return (static_cast<double>(rand()) / RAND_MAX) * 100.0;
 }
