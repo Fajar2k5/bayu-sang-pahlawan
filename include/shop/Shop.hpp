@@ -11,6 +11,7 @@
 #include "../items/Pendant.hpp"
 #include "../inventory/Inventory.hpp"
 #include "../unit/character/character.hpp"
+#include "ShopException.hpp"
 
 class Shop {
 private:
