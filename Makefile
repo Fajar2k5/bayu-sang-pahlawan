@@ -33,6 +33,9 @@ $(TARGET): $(OBJS)
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+build:
+	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET)
+
 # Run the game
 run: all
 	$(TARGET)
