@@ -38,6 +38,6 @@ void SkillRegistry::registerSkillFromFile(const string& filePath) {
     }
 }
 
-shared_ptr<Skill> SkillRegistry::getSkill(const string& skillName) {
-    return getRegistry()[skillName];
+shared_ptr<Skill> SkillRegistry::getSkill(const string& skillId) {
+    return getRegistry()[skillId];
 }
