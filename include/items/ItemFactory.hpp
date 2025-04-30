@@ -40,6 +40,7 @@ public:
     static Armor createArmor(std::string name, std::string rarity);
     static Potion createPotion(std::string name, std::string rarity);
     static Pendant createPendant(std::string name, std::string rarity);
+    static unique_ptr<Item> createItem(std::string name, std::string rarity);
 };
 
 

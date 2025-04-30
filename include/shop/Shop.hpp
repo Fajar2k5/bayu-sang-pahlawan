@@ -11,6 +11,8 @@
 #include "../items/Pendant.hpp"
 #include "../inventory/Inventory.hpp"
 #include "../unit/character/character.hpp"
+#include "../config/FileReader.hpp"
+#include "../items/ItemFactory.hpp"
 
 class Shop {
 private:
@@ -18,6 +20,7 @@ private:
     std::map<Item*, int> armorStocks;
     std::map<Item*, int> potionStocks;
     std::map<Item*, int> pendantStocks;
+    std::map<std::string, int> itemPrices;
     std::map<std::string, int> rarityPriceFactors;
 
 public:
@@ -27,6 +30,9 @@ public:
     const std::map<Item*, int>& getArmorStocks() const;
     const std::map<Item*, int>& getPotionStocks() const;
     const std::map<Item*, int>& getPendantStocks() const;
+    const std::map<std::string, int>& getItemPrices() const;
+
+    void loadFromFile(const std::string& filePath);
 
     void restock();
     void buyItem(Character& player, Item* item, Inventory& playerInventory,int amount);
