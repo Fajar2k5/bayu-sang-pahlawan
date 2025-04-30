@@ -1,4 +1,4 @@
-#include "../include/skill/SkillRegistry.hpp"
+#include "../../include/skill/SkillRegistry.hpp"
 
 unordered_map<string, shared_ptr<Skill>>& SkillRegistry::getRegistry() {
     static unordered_map<string, shared_ptr<Skill>> registry;
@@ -31,7 +31,7 @@ void SkillRegistry::registerSkillFromFile(const string& filePath) {
         for (auto it = effects.begin(); it != effects.end(); ++it) {
             effectChances.push_back(pair(EffectFactory::createEffect(it->first, 1), it->second));
         }
-        shared_ptr<Skill> skill = make_shared<Skill>(id, name, targetType, description, manaCost, masteryCost, move(source), move(amplifier));
+        shared_ptr<Skill> skill = make_shared<Skill>(id, name, targetType, description, manaCost, masteryCost, move(source), move(amplifier), move(effectChances));
         registerSkill(id, skill);
 
         if (!fileReader.getNextLine()) break;
