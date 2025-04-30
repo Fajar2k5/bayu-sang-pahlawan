@@ -4,24 +4,60 @@ SkillTree::SkillTree() {
     this->root = nullptr;
 }
 
-SkillTree::SkillTree(SkillTreeNode* root) {
+SkillTree::SkillTree(shared_ptr<SkillTreeNode> root) {
     this->root = root;
 }
 
-SkillTree::~SkillTree() { }
+SkillTree::~SkillTree() {}
 
-SkillTreeNode* SkillTree::getRoot() const {
+SkillTree SkillTree::growTreeFromFile(const string& filePath) {
+    FileReader reader(filePath);
+    SkillTree tree;
+    string skillId;
+    bool valid = reader.getNextItem(skillId);
+    if (!valid) return tree;
+
+    shared_ptr<SkillTreeNode> root = make_shared<SkillTreeNode>(SkillRegistry::getSkill(skillId));
+    root->setSelf(root);
+    tree.setRoot(root);
+    while (reader.getNextLine()) {
+        string childId, parentId;
+        valid = reader.getNextItem(childId);
+        valid &= reader.getNextItem(parentId);
+        if (!valid) break;
+        tree.addChild(childId, parentId);
+    }
+
+    return tree;
+}
+
+shared_ptr<SkillTreeNode> SkillTree::getRoot() {
     return this->root;
 }
-void SkillTree::setRoot(SkillTreeNode* newRoot) {
+void SkillTree::setRoot(shared_ptr<SkillTreeNode> newRoot) {
     this->root = newRoot;
 }
 
-vector<Skill> SkillTree::findChildSkill(const Skill& skill) {
-    vector<SkillTreeNode*> childrenNodes = this->root->findNodeWithSkill(skill)->getChildren();
-    vector<Skill> childrenSkills;
-    for (SkillTreeNode* childNode : childrenNodes) {
-        childrenSkills.push_back(*(childNode->getSkill()));
+void SkillTree::addChild(const string& childId, const string& parentId) {
+    auto childSkill = SkillRegistry::getSkill(childId);
+    shared_ptr<SkillTreeNode> child = make_shared<SkillTreeNode>(child);
+    child->setSelf(child);
+    shared_ptr<SkillTreeNode> parent = this->root->findNodeWithSkill(parentId);
+    child->setParent(parent);
+    parent->addChild(child);
+}
+
+shared_ptr<SkillTreeNode> SkillTree::findNodeWithSkill(const string& skillId) {
+    return this->root->findNodeWithSkill(skillId);
+}
+
+vector<shared_ptr<Skill>> SkillTree::findChildSkill(const string& skillId) {
+    vector<shared_ptr<SkillTreeNode>> childrenNodes = this->root->findNodeWithSkill(skillId)->getChildren();
+    vector<shared_ptr<Skill>> childrenSkills;
+    for (shared_ptr<SkillTreeNode> childNode : childrenNodes) {
+        childrenSkills.push_back(childNode->getSkill());
     }
     return childrenSkills;
 }
+
+void SkillTree::display() { this->root->display(); }
