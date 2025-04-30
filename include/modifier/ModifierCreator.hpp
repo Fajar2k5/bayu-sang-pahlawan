@@ -4,6 +4,8 @@
 #include <memory>
 #include "../unit/unit.hpp"
 #include "../config/FileReader.hpp"
+#include "ISource.hpp"
+#include "IAmplifier.hpp"
 using namespace std;
 
 class ModifierCreator {
