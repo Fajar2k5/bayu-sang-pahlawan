@@ -65,14 +65,15 @@ bool FileReader::getNextQuotedString(string& quoted) {
 }
 
 std::vector<std::string> FileReader::getNextStringList() {
-        skipWhiteSpace();
-        std::vector<std::string> list;
-        std::string word;
-        while (lineStream >> word) {
-            list.push_back(word);
-        }
-        return list;
+    skipWhiteSpace();
+    std::vector<std::string> list;
+    std::string word;
+    while (lineStream >> word) {
+        if (word == "-") break;
+        list.push_back(word);
     }
+    return list;
+}
 
 bool FileReader::getNextLine() {
     if (getline(file, currentLine)) {
