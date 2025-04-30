@@ -58,16 +58,25 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
         throw DungeonLogicException("Invalid rank: " + rank);
     }
     doubleDungeon = (rand() % 2 == 0);
-    diffScaling *= doubleDungeon ? 2 : 1;
+    int N = 5 * (doubleDungeon ? 2 : 1);
     queue<Unit*> enemies;
     for (int i = 0; i < chamberCount; ++i) {
-        for (int j = 0; j < 5; ++j) {
-            // Isi mob factory yang bener jir
-            if (i == chamberCount-1 && j == 4 && rank != "E" && rank != "D") {
-                Mob* boss;
+        for (int j = 0; j < N; ++j) {
+            int randomLev = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+            if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
+                srand(time(0));
+                Mob* boss = new BossMob(MobFactory::createRandomBossMob());
+                boss->levelUp(randomLev);
+                boss->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
+                boss->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
+                boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
             }
-            Mob* mob;
+            Mob* mob = new BasicMob(MobFactory::createRandomMob());
+            mob->levelUp(randomLev);
+            mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
+            mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
+            mob->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
             enemies.push(mob);
         }
         Chamber chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
@@ -113,25 +122,37 @@ Dungeon& Dungeon::operator=(const Dungeon& other) {
 }
 
 void Dungeon::resetDungeonChambers() {
+    doubleDungeon = (rand() % 2 == 0);
+    int N = 5 * (doubleDungeon ? 2 : 1);
     queue<Unit*> enemies;
     while (!chambers.empty()) {
+        delete &(chambers.front());
         chambers.pop();
     }
     for (int i = 0; i < chamberCount; ++i) {
-        for (int j = 0; j < 5; ++j) {
-            // Isi mob factory yang bener jir
-            if (i == chamberCount-1 && j == 4 && rank != "E" && rank != "D") {
-                Mob* boss;
+        for (int j = 0; j < N; ++j) {
+            int randomLev = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+            if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
+                srand(time(0));
+                Mob* boss = new BossMob(MobFactory::createRandomBossMob());
+                boss->levelUp(randomLev);
+                boss->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
+                boss->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
+                boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
             }
-            Mob* mob;
+            Mob* mob = new BasicMob(MobFactory::createRandomMob());
+            mob->levelUp(randomLev);
+            mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
+            mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
+            mob->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
             enemies.push(mob);
         }
         Chamber chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
         chambers.push(chamber);
     }
-    cout << "Dungeon chambers reset." << endl;
     cout << "Dungeon created." << endl;
+    cout << "Dungeon chambers reset." << endl;
 }
 
 // Getters and Setters

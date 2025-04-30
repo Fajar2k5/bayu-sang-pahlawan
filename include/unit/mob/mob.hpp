@@ -36,6 +36,7 @@ public:
     virtual void decideMove();
     void levelUp(int level);
     double getRandomDouble();
+    Mob* clone() const override = 0;
 };
 
 #endif

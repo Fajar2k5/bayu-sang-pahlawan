@@ -4,6 +4,8 @@
 #include "stats.hpp"
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
+#include <string>
+#include "../../header/dungeon/dungeon.hpp"
 using namespace std;
 
 #ifndef UNIT_H
@@ -64,7 +66,8 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
-    friend void cheat(Dungeon& dungeon, Character character, String kode);
+    friend void cheat(Dungeon& dungeon, Character character, string kode);
+    virtual Unit* clone() const = 0;
 };
 
 #endif
