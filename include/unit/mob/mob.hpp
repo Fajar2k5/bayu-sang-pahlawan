@@ -18,7 +18,7 @@ protected:
     char rank;
     int healValue;
     int expDrop;
-    vector<pair<string, double> > lootChance;
+    vector<pair<string, double>> lootChance;
     vector<double> skillChance;
 public:
     Mob(/* args */);
@@ -36,6 +36,7 @@ public:
     void setExpDrop(int newExpDrop);
     void addSkill(Skill* newSkill, double chance);
     vector<pair<string, double> > getLootChance();
+    void addLoot(string item, double chance);
     virtual void decideMove();
     void levelUp(int level);
     double getRandomDouble();

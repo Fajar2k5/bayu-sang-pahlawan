@@ -68,6 +68,10 @@ vector<pair<string, double> > Mob::getLootChance() {
     return this->lootChance;
 }
 
+void Mob::addLoot(string item, double chance) {
+    this->lootChance.push_back(make_pair(item, chance));
+}
+
 void Mob::decideMove() {
 }
 

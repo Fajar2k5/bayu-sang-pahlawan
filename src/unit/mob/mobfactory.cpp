@@ -52,6 +52,27 @@ void MobFactory::registerMobsFromFile(const std::string& filePath) {
     }
 }
 
+void MobFactory::registerMobLootsFromFile(const std::string& filePath) {
+    FileReader reader(filePath);
+
+    string mobName, itemId;
+    double chance;
+    while (true) {
+        bool valid = reader.getNextQuotedString(mobName);
+        valid &= reader.getNextItem(itemId);
+        valid &= reader.getNextDouble(chance);
+
+        if (!valid) break;
+        if (basicMobRegistry.find(mobName) != basicMobRegistry.end()) {
+            basicMobRegistry.at(mobName).addLoot(itemId, chance);
+        } else if (bossMobRegistry.find(mobName) != bossMobRegistry.end()) {
+            bossMobRegistry.at(mobName).addLoot(itemId, chance);
+        }
+
+        if (!reader.getNextLine()) break;
+    }
+}
+
 void MobFactory::registerBasicMob(const std::string& name, BasicMob mob) {
     basicMobRegistry[name] = mob;
 }

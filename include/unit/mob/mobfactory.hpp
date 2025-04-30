@@ -22,6 +22,7 @@ public:
     static vector<string> getAllBossMobNames();
 
     static void registerMobsFromFile(const string& filePath);
+    static void registerMobLootsFromFile(const string& filePath);
 
     static void registerBasicMob(const string& id, BasicMob mob);
     static BasicMob createBasicMob(const std::string& id);
