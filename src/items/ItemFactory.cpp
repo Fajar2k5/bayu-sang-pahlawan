@@ -1,6 +1,11 @@
 #include "../../include/items/ItemFactory.hpp"
 
-void registerItemsFromFile(const string& filePath) {
+std::map<std::string, std::unique_ptr<Weapon>> ItemFactory::weaponRegistry;
+std::map<std::string, std::unique_ptr<Armor>> ItemFactory::armorRegistry;
+std::map<std::string, std::unique_ptr<Pendant>> ItemFactory::pendantRegistry;
+std::map<std::string, std::unique_ptr<Potion>> ItemFactory::potionRegistry;
+
+void ItemFactory::registerItemsFromFile(const string& filePath) {
     FileReader reader(filePath);
 
     string id, name, itemType, rarity;
@@ -31,7 +36,7 @@ void registerItemsFromFile(const string& filePath) {
             for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
                 effects.push_back(EffectFactory::createEffect(*it, 1).release());
             }
-            unique_ptr<Armor> armor = make_unique<Armor>(id, name, rarity);
+            unique_ptr<Armor> armor = make_unique<Armor>(id, name, rarity, effects, armorType, baseDefense);
             ItemFactory::registerArmor(*armor);
         } else if (itemType == "Pendant") {
             vector<string> effectsIds = reader.getNextStringList();
@@ -52,6 +57,8 @@ void registerItemsFromFile(const string& filePath) {
             unique_ptr<Potion> potion = make_unique<Potion>(id, name, rarity, effects);
             ItemFactory::registerPotion(*potion);
         }
+
+        if (!reader.getNextLine()) break;
     }
 }
 
