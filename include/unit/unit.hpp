@@ -28,6 +28,7 @@ protected:
     Stats stats;
     vector<Skill*> skills;
     vector<Effect*> activeEffects;
+    bool godMode = false;
 public:
     Unit();
     Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
@@ -63,7 +64,7 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
-    virtual Unit* clone() const = 0;
+    friend void cheat(Dungeon& dungeon, Character character, String kode);
 };
 
 #endif

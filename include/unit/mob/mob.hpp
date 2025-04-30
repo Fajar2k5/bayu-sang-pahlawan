@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include "../unit.hpp"
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 #ifndef MOB_H
@@ -14,6 +16,7 @@ protected:
     int healValue;
     int expDrop;
     vector<pair<string, double> > lootChance;
+    vector<double> skillChance;
 public:
     Mob(/* args */);
     Mob(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
@@ -23,11 +26,15 @@ public:
     Mob(const Mob& other);
     string getMobType();
     char getRank();
+    void setRank(char newRank);
     int getHealValue();
+    void setHealValue(int newHealValue);
     int getExpDrop();
+    void setExpDrop(int newExpDrop);
+    void addSkill(Skill* newSkill, double chance);
     vector<pair<string, double> > getLootChance();
-    virtual void decideMove() = 0;
-    virtual Mob* clone() const override = 0;
+    virtual void decideMove();
+    double getRandomDouble();
 };
 
 #endif
