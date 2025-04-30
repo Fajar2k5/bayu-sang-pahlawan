@@ -12,9 +12,9 @@ cout << "╠╩╗║╚═╗╠═╣╠═╣  ╠╩╗╠═╣╚╦╝║
 cout << "╩ ╩╩╚═╝╩ ╩╩ ╩  ╚═╝╩ ╩ ╩ ╚═╝  ╚═╝╩ ╩╝╚╝╚═╝  ╩  ╩ ╩╩ ╩╩═╝╩ ╩╚╩╝╩ ╩╝╚╝" << endl;
 }
 
-int main() {
-    lore();
-    printWelcome();
-    cout << "> Enter" << endl;
-    return 0;
-}
+// int main() {
+//     lore();
+//     printWelcome();
+//     cout << "> Enter" << endl;
+//     return 0;
+// }

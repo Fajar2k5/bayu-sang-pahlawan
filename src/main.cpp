@@ -1,23 +1,23 @@
-// #include "../include/effect/EffectFactory.hpp"
-// #include <iostream>
+#include "effect/EffectFactory.hpp"
+#include "skill/SkillRegistry.hpp"
+#include "skill/SkillTree.hpp"
+#include "items/ItemFactory.hpp"
+#include "shop/Shop.hpp"
+#include "unit/mob/mobfactory.hpp"
+#include <iostream>
+using namespace std;
 
-// int main() {
-//     EffectFactory::registerEffectFromFile("effects.txt");
+int main() {
+    EffectFactory::registerEffectFromFile("data/effects.txt");
+    SkillRegistry::registerSkillFromFile("data/skills.txt");
+    SkillTree tree = SkillTree::growTreeFromFile("data/tree.txt");
+    ItemFactory::registerItemsFromFile("data/items.txt");
+    Shop shop;
+    shop.loadFromFile("data/shop.txt");
+    MobFactory::registerMobsFromFile("data/mobs.txt");
 
-//     auto effect1 = EffectFactory::createEffect("fire_burst", 3);
-//     auto effect2 = EffectFactory::createEffect("poison_dot", 4);
+    BasicMob mob = MobFactory::createRandomBasicMob();
+    mob.display();
 
-//     if (effect1) {
-//         std::cout << "Created Effect: " << effect1->getName() << " Level: " << effect1->getLevel() << "\n";
-//     } else {
-//         std::cout << "Failed to create fire_burst\n";
-//     }
-
-//     if (effect2) {
-//         std::cout << "Created Effect: " << effect2->getName() << " Level: " << effect2->getLevel() << "\n";
-//     } else {
-//         std::cout << "Failed to create poison_dot\n";
-//     }
-
-//     return 0;
-// }
+    return 0;
+}

@@ -72,7 +72,7 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
                 boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
             }
-            Mob* mob = new BasicMob(MobFactory::createRandomMob());
+            Mob* mob = new BasicMob(MobFactory::createRandomBasicMob());
             mob->levelUp(randomLev);
             mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
@@ -141,7 +141,7 @@ void Dungeon::resetDungeonChambers() {
                 boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
             }
-            Mob* mob = new BasicMob(MobFactory::createRandomMob());
+            Mob* mob = new BasicMob(MobFactory::createRandomBasicMob());
             mob->levelUp(randomLev);
             mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);

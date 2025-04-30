@@ -25,7 +25,7 @@ public:
 
     static void registerBasicMob(const string& id, BasicMob mob);
     static BasicMob createBasicMob(const std::string& id);
-    static BasicMob createRandomMob();
+    static BasicMob createRandomBasicMob();
     static void registerBossMob(const string& id, BossMob mob);
     static BossMob createBossMob(const std::string& id);
     static BossMob createRandomBossMob();

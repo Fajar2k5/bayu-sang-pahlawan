@@ -52,27 +52,27 @@ void MobFactory::registerMobsFromFile(const std::string& filePath) {
     }
 }
 
-void MobFactory::registerBasicMob(const std::string& id, BasicMob mob) {
-    basicMobRegistry.at(id) = mob;
+void MobFactory::registerBasicMob(const std::string& name, BasicMob mob) {
+    basicMobRegistry[name] = mob;
 }
 
-BasicMob MobFactory::createBasicMob(const std::string& id) {
-    BasicMob mob = basicMobRegistry.at(id);
+BasicMob MobFactory::createBasicMob(const std::string& name) {
+    BasicMob mob = basicMobRegistry.at(name);
     return mob;
 }
 
-BasicMob MobFactory::createRandomMob() {
+BasicMob MobFactory::createRandomBasicMob() {
     srand(time(0));
     int randomIdx = rand() % basicMobRegistry.size();
     return basicMobRegistry.at(getAllBasicMobNames().at(randomIdx));
 }
 
-void MobFactory::registerBossMob(const std::string& id, BossMob mob) {
-    bossMobRegistry.at(id) = mob;
+void MobFactory::registerBossMob(const std::string& name, BossMob mob) {
+    bossMobRegistry[name] = mob;
 }
 
-BossMob MobFactory::createBossMob(const std::string& id) {
-    BossMob mob = bossMobRegistry.at(id);
+BossMob MobFactory::createBossMob(const std::string& name) {
+    BossMob mob = bossMobRegistry.at(name);
     return mob;
 }
 
