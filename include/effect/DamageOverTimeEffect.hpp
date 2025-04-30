@@ -19,6 +19,8 @@ public:
     ~DamageOverTimeEffect();
     DamageOverTimeEffect& operator=(const DamageOverTimeEffect& other);
 
+    virtual void display() const;
+
     virtual void apply(Unit& target);
     virtual void onTick(Unit& target);
     virtual void remove(Unit& target);
