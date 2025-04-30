@@ -4,13 +4,13 @@
 #include <queue>
 #include <iostream>
 #include <algorithm>
-#include "../../../include/unit/unit.hpp"
-#include "../../../include/unit/mob/mob.hpp"
-#include "../../../include/unit/character/character.hpp"
-#include "../../../include/skill/Skill.hpp"
-#include "../../../include/effect/Effect.hpp"
-#include "../../../include/items/Item.hpp"
-#include "../../../include/items/Potion.hpp"
+#include "../unit/unit.hpp"
+#include "../unit/mob/mob.hpp"
+#include "../unit/character/character.hpp"
+#include "../skill/Skill.hpp"
+#include "../effect/Effect.hpp"
+#include "../items/Item.hpp"
+#include "../items/Potion.hpp"
 
 #define PLAYER_TURN 0
 #define ENEMY_TURN 1

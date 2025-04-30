@@ -8,7 +8,7 @@ using namespace std;
 #include <queue>
 #include "../chamber/chamber.hpp"
 #include "dungeon_exceptions.hpp"
-#include "../../include/unit/mob/mobfactory.hpp"
+#include "../unit/mob/mobfactory.hpp"
 
 #define E_CHAMBER_COUNT 1
 #define D_CHAMBER_COUNT 2
