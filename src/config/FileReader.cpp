@@ -64,7 +64,7 @@ bool FileReader::getNextQuotedString(string& quoted) {
     return true;
 }
 
-std::vector<std::string> FileReader::getNextStringList() {
+vector<string> FileReader::getNextStringList() {
     skipWhiteSpace();
     std::vector<std::string> list;
     std::string word;
@@ -73,6 +73,27 @@ std::vector<std::string> FileReader::getNextStringList() {
         list.push_back(word);
     }
     return list;
+}
+
+vector<pair<string, double>> FileReader::getNextStringDoublePairs(bool& valid) {
+    skipWhiteSpace();
+    vector<pair<string, double>> pairs;
+    string key;
+    double value;
+    valid = true;
+
+    while (lineStream >> key) {
+        if (key == "-") break;
+
+        if (!(lineStream >> value)) {
+            valid = false;
+            break; // Failed to read a double after the string
+        }
+
+        pairs.emplace_back(key, value);
+    }
+
+    return pairs;
 }
 
 bool FileReader::getNextLine() {

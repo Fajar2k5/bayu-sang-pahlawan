@@ -24,6 +24,7 @@ public:
     bool getNextDouble(double& number);
     bool getNextQuotedString(string& quoted);
     vector<string> getNextStringList();
+    vector<pair<string, double>> getNextStringDoublePairs(bool& valid);
     bool getNextLine();
 private:
     void loadNextLine();
