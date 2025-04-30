@@ -5,7 +5,7 @@
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
 #include <string>
-#include "../../header/dungeon/dungeon.hpp"
+#include "../dungeon/dungeon.hpp"
 using namespace std;
 
 #ifndef UNIT_H
