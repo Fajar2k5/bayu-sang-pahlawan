@@ -618,6 +618,7 @@ string inputCodeCheat() {
     std::cout << "\033[2A";
     std::cout << "\033[6C";
     string name;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::getline(std::cin, name);
     return name;
   }
