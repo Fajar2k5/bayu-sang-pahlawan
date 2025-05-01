@@ -34,32 +34,32 @@ Character* createCharacter() {
 
     if (characterType == 1) {
         character = new Assassin(
-            name, "Assassin", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            name,  1, 100, 40, 5, 2, 0, 10, 10, 10,
+            vector<Skill*>(), 0, 0, 0,
             new Inventory(), 100, 20, 1.5
         );
     } else if (characterType == 2) {
         character = new Berserker(
-            name, "Berserker", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+            vector<Skill*>(), 0, 0, 0,
             new Inventory(), 100
         );
     } else if (characterType == 3) {
         character = new Fighter(
-            name, "Fighter", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+            vector<Skill*>(), 0, 0, 0,
             new Inventory(), 100, 20
         );
     } else if (characterType == 4) {
         character = new Mage(
-            name, "Mage", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+            vector<Skill*>(), 0, 0, 0,
             new Inventory(), 100, 5
         );
     } else if (characterType == 5) {
         character = new Necromancer(
-            name, "Necromancer", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+            vector<Skill*>(), 0, 0, 0,
             new Inventory(), 100, vector<Mob*>(), 50
         );
     }
@@ -78,20 +78,20 @@ Character* createCharacter() {
         clearScreen();
 
         if (characterType == 1) {
-            character = new Assassin(name, "Assassin", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, 20, 1.5);
+            character = new Assassin(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+                vector<Skill*>(), 0, 0, 0, new Inventory(), 100, 20, 1.5);
         } else if (characterType == 2) {
-            character = new Berserker(name, "Berserker", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100);
+            character = new Berserker(name,  1, 100, 40, 5, 2, 0, 10, 10, 10,
+                vector<Skill*>(), 0, 0, 0, new Inventory(), 100);
         } else if (characterType == 3) {
-            character = new Fighter(name, "Fighter", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, 20);
+            character = new Fighter(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+                vector<Skill*>(), 0, 0, 0, new Inventory(), 100, 20);
         } else if (characterType == 4) {
-            character = new Mage(name, "Mage", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, 5);
+            character = new Mage(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+                vector<Skill*>(), 0, 0, 0, new Inventory(), 100, 5);
         } else if (characterType == 5) {
-            character = new Necromancer(name, "Necromancer", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
-                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, vector<Mob*>(), 50);
+            character = new Necromancer(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
+                vector<Skill*>(), 0, 0, 0, new Inventory(), 100, vector<Mob*>(), 50);
         }
 
         confirm = IOHandler::characterConfirmation(character);
