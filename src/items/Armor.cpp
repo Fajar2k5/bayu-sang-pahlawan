@@ -33,5 +33,8 @@ void Armor::setBaseDefense(int base_defense) { this->base_defense = base_defense
 
 
 void Armor::use() {
+    if (this->isPerishable() && this->getDurability() <= 0) {
+        throw BrokenItemException(this->itemID, this->name);
+    }
     this->erodeDurability(1);
 }

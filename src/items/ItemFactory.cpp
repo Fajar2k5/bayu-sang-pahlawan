@@ -6,59 +6,63 @@ std::map<std::string, std::unique_ptr<Pendant>> ItemFactory::pendantRegistry;
 std::map<std::string, std::unique_ptr<Potion>> ItemFactory::potionRegistry;
 
 void ItemFactory::registerItemsFromFile(const string& filePath) {
-    FileReader reader(filePath);
+    try {
+        FileReader reader(filePath);
 
-    string id, name, itemType, rarity;
-    while (true) {
-        bool valid = reader.getNextItem(id);
-        valid &= reader.getNextQuotedString(name);
-        valid &= reader.getNextItem(itemType);
-        valid &= reader.getNextItem(rarity);
-        if (itemType == "Weapon") {
-            int damage;
-            valid &= reader.getNextInt(damage);
-            vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
-            vector<Effect*> effects;
-            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
-                effects.push_back(EffectFactory::createEffect(*it, 1).release());
+        string id, name, itemType, rarity;
+        while (true) {
+            bool valid = reader.getNextItem(id);
+            valid &= reader.getNextQuotedString(name);
+            valid &= reader.getNextItem(itemType);
+            valid &= reader.getNextItem(rarity);
+            if (itemType == "Weapon") {
+                int damage;
+                valid &= reader.getNextInt(damage);
+                vector<string> effectsIds = reader.getNextStringList();
+                if (!valid) break;
+                vector<Effect*> effects;
+                for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                    effects.push_back(EffectFactory::createEffect(*it, 1).release());
+                }
+                unique_ptr<Weapon> weapon = make_unique<Weapon>(id, name, rarity, effects, damage);
+                ItemFactory::registerWeapon(*weapon);
+            } else if (itemType == "Armor") {
+                string armorType;
+                int baseDefense;
+                valid &= reader.getNextItem(armorType);
+                valid &= reader.getNextInt(baseDefense);
+                vector<string> effectsIds = reader.getNextStringList();
+                if (!valid) break;
+                vector<Effect*> effects;
+                for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                    effects.push_back(EffectFactory::createEffect(*it, 1).release());
+                }
+                unique_ptr<Armor> armor = make_unique<Armor>(id, name, rarity, effects, armorType, baseDefense);
+                ItemFactory::registerArmor(*armor);
+            } else if (itemType == "Pendant") {
+                vector<string> effectsIds = reader.getNextStringList();
+                if (!valid) break;
+                vector<Effect*> effects;
+                for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                    effects.push_back(EffectFactory::createEffect(*it, 1).release());
+                }
+                unique_ptr<Pendant> pendant = make_unique<Pendant>(id, name, rarity, effects);
+                ItemFactory::registerPendant(*pendant);
+            } else if (itemType == "Potion") {
+                vector<string> effectsIds = reader.getNextStringList();
+                if (!valid) break;
+                vector<Effect*> effects;
+                for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
+                    effects.push_back(EffectFactory::createEffect(*it, 1).release());
+                }
+                unique_ptr<Potion> potion = make_unique<Potion>(id, name, rarity, effects);
+                ItemFactory::registerPotion(*potion);
             }
-            unique_ptr<Weapon> weapon = make_unique<Weapon>(id, name, rarity, effects, damage);
-            ItemFactory::registerWeapon(*weapon);
-        } else if (itemType == "Armor") {
-            string armorType;
-            int baseDefense;
-            valid &= reader.getNextItem(armorType);
-            valid &= reader.getNextInt(baseDefense);
-            vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
-            vector<Effect*> effects;
-            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
-                effects.push_back(EffectFactory::createEffect(*it, 1).release());
-            }
-            unique_ptr<Armor> armor = make_unique<Armor>(id, name, rarity, effects, armorType, baseDefense);
-            ItemFactory::registerArmor(*armor);
-        } else if (itemType == "Pendant") {
-            vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
-            vector<Effect*> effects;
-            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
-                effects.push_back(EffectFactory::createEffect(*it, 1).release());
-            }
-            unique_ptr<Pendant> pendant = make_unique<Pendant>(id, name, rarity, effects);
-            ItemFactory::registerPendant(*pendant);
-        } else if (itemType == "Potion") {
-            vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
-            vector<Effect*> effects;
-            for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
-                effects.push_back(EffectFactory::createEffect(*it, 1).release());
-            }
-            unique_ptr<Potion> potion = make_unique<Potion>(id, name, rarity, effects);
-            ItemFactory::registerPotion(*potion);
+    
+            if (!reader.getNextLine()) break;
         }
-
-        if (!reader.getNextLine()) break;
+    } catch (const std::exception& e) {
+        throw ItemConfigLoadException(e.what());
     }
 }
 
@@ -122,7 +126,7 @@ void ItemFactory::registerPendant(const Pendant& pendant) {
 // Create an item of a particular rarity
 Weapon ItemFactory::createWeapon(std::string id, std::string rarity) {
     if (weaponRegistry.find(id) == weaponRegistry.end()) {
-        throw std::invalid_argument("Item ID not found in registry: " + id);
+        throw ItemNotFoundException(id);
     }
     Weapon weapon(*weaponRegistry[id]);
     weapon.setRarity(rarity);
@@ -130,7 +134,7 @@ Weapon ItemFactory::createWeapon(std::string id, std::string rarity) {
 }
 Armor ItemFactory::createArmor(std::string id, std::string rarity) {
     if (armorRegistry.find(id) == armorRegistry.end()) {
-        throw std::invalid_argument("Item ID not found in registry: " + id);
+        throw ItemNotFoundException(id);
     }
     Armor armor(*armorRegistry[id]);
     armor.setRarity(rarity);
@@ -138,7 +142,7 @@ Armor ItemFactory::createArmor(std::string id, std::string rarity) {
 }
 Potion ItemFactory::createPotion(std::string id, std::string rarity) {
     if (potionRegistry.find(id) == potionRegistry.end()) {
-        throw std::invalid_argument("Item ID not found in registry: " + id);
+        throw ItemNotFoundException(id);
     }
     Potion potion(*potionRegistry[id]);
     potion.setRarity(rarity);
@@ -146,7 +150,7 @@ Potion ItemFactory::createPotion(std::string id, std::string rarity) {
 }
 Pendant ItemFactory::createPendant(std::string id, std::string rarity) {
     if (pendantRegistry.find(id) == pendantRegistry.end()) {
-        throw std::invalid_argument("Item ID not found in registry: " + id);
+        throw ItemNotFoundException(id);
     }
     Pendant pendant(*pendantRegistry[id]);
     pendant.setRarity(rarity);
@@ -163,8 +167,8 @@ unique_ptr<Item> ItemFactory::createItem(std::string id, std::string rarity) {
     } else if (pendantRegistry.find(id) != pendantRegistry.end()) {
         item = make_unique<Pendant>(createPendant(id, rarity));
     } else {
-        throw std::invalid_argument("Item ID not found in registry: " + id);
+        throw ItemNotFoundException(id);
     }
-    return move(item);
+    return item;
 }
 

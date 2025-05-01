@@ -4,13 +4,7 @@
 #include <string>
 #include <vector>
 #include "../effect/Effect.hpp"
-
-// // !! Sementara. Hapus nanti
-// class Effect {
-// protected:
-//     int effectID;                      // ID of the effect
-//     std::string effectName;            // Name of the effect
-// };
+#include "ItemException.hpp"
 
 // Item abstract class
 // Derived class objects identified by getType() method

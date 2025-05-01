@@ -29,5 +29,8 @@ int Weapon::getBaseDamage() const { return this->rarityScaling() * this->baseDam
 void Weapon::setBaseDamage(int baseDamage) { this->baseDamage = baseDamage; }
 
 void Weapon::use() {
+    if (this->isPerishable() && this->getDurability() <= 0) {
+        throw BrokenItemException(this->itemID, this->name);
+    }
     erodeDurability(1);
 }
