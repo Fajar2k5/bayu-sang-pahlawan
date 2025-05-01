@@ -36,8 +36,8 @@ public:
     void loadFromFile(const std::string& filePath);
 
     void restock();
-    void buyItem(Character& player, Item* item, Inventory& playerInventory,int amount);
-    void sellItem(Character& player, const Item& item, Inventory& playerInventory, int amount);
+    void buyItem(Character& player, string itemID, string rarity, Inventory& playerInventory,int amount);
+    void sellItem(Character& player, string itemID, Inventory& playerInventory, int amount);
     void display(const std::string& type) const;
     int calculatePrice(const Item& item) const; 
     void loadShop();
