@@ -561,7 +561,7 @@ int main() {
                             character->getInventory().getItemInfo(item->getId());
                         } else {
                             throw InvalidItemException("No item found at that position.");
-                        }
+                        } 
                     } catch (const std::invalid_argument&) {
                         std::cout << "Invalid input. Please enter numeric row and column.\n";
                     } catch (const InventoryException& e) {
@@ -596,14 +596,21 @@ int main() {
                         }
                     } catch (const std::invalid_argument&) {
                         std::cout << "Invalid input. Please enter numeric row and column.\n";
-                    }
+                    } catch (const InventoryException& e) {
+                        std::cout << e.what() << std::endl;
+                    } 
                     pressEnterToContinue();
                 } else if (choice == 2) {
                     character->getInventory().displayEquipment();
-                    std::cout << "Enter the type of item you want to remove (Weapon, Helmet, Armor, Leg Armor, Pendant): ";
+                    std::cout << "Enter the type of item you want to remove (Weapon, Helmet, Chestplate, Leggings, Pendant) or type 'back' to return: ";
                     try {
                         std::string itemType;
                         std::cin >> itemType;
+                        if (itemType != "Weapon" && itemType != "Helmet" && itemType != "Chestplate" &&
+                            itemType != "Leggings" && itemType != "Pendant" && itemType != "back") {
+                            throw InventoryException("Invalid Type.");
+                        }
+                        if (itemType == "back") break;
                         Item* item = character->getInventory().getUnequippedItemFromEquipment(itemType);
                         if (item) {
                             character->getInventory().unequip(item);
