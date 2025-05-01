@@ -2,9 +2,9 @@
 
 Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
                  int goldPenalty, int expPenalty, queue<Unit*> allies)
-    : rank(rank), doubleDungeon(doubleDungeon), goldReward(goldReward),
+    : rank(rank), goldReward(goldReward),
       expReward(expReward), goldPenalty(goldPenalty), expPenalty(expPenalty),
-      chamberIdCounter(0), allies(allies) {
+      chamberIdCounter(0) {
     if (rank == "E") {
         diffScaling = E_SCALING;
         minPlayerLevel = E_MIN_LEVEL;
@@ -57,21 +57,24 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
     } else {
         throw DungeonLogicException("Invalid rank: " + rank);
     }
-    doubleDungeon = (rand() % 2 == 0);
-    int N = 5 * (doubleDungeon ? 2 : 1);
+    this->allies = allies;
+    // srand(time(0));
+    this->doubleDungeon = (rand() % 2 == 0);
+    int N = 5 * (this->doubleDungeon ? 2 : 1);
     int levelUp;
     queue<Unit*> enemies;
     for (int i = 0; i < chamberCount; ++i) {
+        enemies = queue<Unit*>();
         cout << "Creating chamber " << i << "..." << endl;
         for (int j = 0; j < N; ++j) {
             if (rank == "Special") {
                 levelUp = i;
             } else {
-                int levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+                levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
             }
             if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
                 cout << "Creating boss..." << endl;
-                srand(time(0));
+                // srand(time(0));
                 Mob* boss = new BossMob(MobFactory::createRandomBossMob());
                 boss->levelUp(levelUp);
                 boss->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
@@ -89,7 +92,7 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
             enemies.push(mob);
             cout << "Mob created." << endl;
         }
-        Chamber chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
+        Chamber* chamber = new Chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
         chambers.push(chamber);
         cout << "Chamber " << i << " created." << endl;
     }
@@ -133,6 +136,7 @@ Dungeon& Dungeon::operator=(const Dungeon& other) {
 }
 
 void Dungeon::resetDungeonChambers() {
+    // srand(time(0));
     doubleDungeon = (rand() % 2 == 0);
     int N = 5 * (doubleDungeon ? 2 : 1);
     int levelUp;
@@ -142,10 +146,10 @@ void Dungeon::resetDungeonChambers() {
             if (rank == "Special") {
                 levelUp = i;
             } else {
-                int levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+                levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
             }
             if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
-                srand(time(0));
+                // srand(time(0));
                 Mob* boss = new BossMob(MobFactory::createRandomBossMob());
                 boss->levelUp(levelUp);
                 boss->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
@@ -160,7 +164,7 @@ void Dungeon::resetDungeonChambers() {
             mob->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
             enemies.push(mob);
         }
-        Chamber chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
+        Chamber *chamber = new Chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
         chambers.push(chamber);
     }
     cout << "Dungeon created." << endl;
@@ -252,14 +256,14 @@ void Dungeon::setExpPenalty(int expPenalty) {
     this->expPenalty = expPenalty;
     cout << "Dungeon exp penalty set." << endl;
 }
-queue<Chamber> Dungeon::getChambers() const {
+queue<Chamber*> Dungeon::getChambers() const {
     return chambers;
 }
-void Dungeon::setChambers(const queue<Chamber>& chambers) {
+void Dungeon::setChambers(const queue<Chamber*>& chambers) {
     this->chambers = chambers;
     cout << "Dungeon chambers set." << endl;
 }
-void Dungeon::addChamber(const Chamber& chamber) {
+void Dungeon::addChamber(Chamber* chamber) {
     chambers.push(chamber);
     cout << "Chamber added to dungeon." << endl;
 }
@@ -285,14 +289,14 @@ void Dungeon::nextChamber() {
 }
 bool Dungeon::checkLose() {
     if (!chambers.empty()) {
-        Chamber currentChamber = chambers.front();
-        if (currentChamber.checkBattleStatus() == LOSE_BATTLE) {
+        Chamber* currentChamber = chambers.front();
+        if (currentChamber->checkBattleStatus() == LOSE_BATTLE) {
             return true;
         }
     }
     return false;
 }
-Chamber Dungeon::getCurrentChamber() {
+Chamber* Dungeon::getCurrentChamber() {
     if (!chambers.empty()) {
         return chambers.front();
     } 

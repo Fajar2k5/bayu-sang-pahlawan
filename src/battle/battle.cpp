@@ -3,39 +3,39 @@
 
 Battle::Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn = PLAYER_TURN)
     : turn(turn), enemies(enemies), allies(allies) {
-        enemyTurns = enemies;
-        queue<Unit*> allyTurns;
+        enemyTurns = queue<Unit*>(enemies);
+        allyTurns = queue<Unit*>(allies);
         
-        if (allies.empty()) {
-            throw BattleLogicException("Battle must have at least one ally.");
-        }
-        if (enemies.empty()) {
-            throw BattleLogicException("Battle must have at least one enemy.");
-        }
-        queue<Unit*> temp;
-        queue<Unit*> temp2;
+        // if (allies.empty()) {
+        //     throw BattleLogicException("Battle must have at least one ally.");
+        // }
+        // if (enemies.empty()) {
+        //     throw BattleLogicException("Battle must have at least one enemy.");
+        // }
+        // queue<Unit*> temp;
+        // queue<Unit*> temp2;
     
-        while (!allies.empty()) {
-            if (!allies.front()) throw BattleNullPointerException("Ally pointer is null.");
-            if (allies.front()->getCurrentHealth() <= 0) {
-                throw BattleLogicException("Ally unit is already dead (health <= 0).");
-            }
-            temp.push(allies.front());
-            allyTurns.push(allies.front());
-            allies.pop();
-        }
-        allies = temp;
+        // while (!allies.empty()) {
+        //     if (!allies.front()) throw BattleNullPointerException("Ally pointer is null.");
+        //     if (allies.front()->getCurrentHealth() <= 0) {
+        //         throw BattleLogicException("Ally unit is already dead (health <= 0).");
+        //     }
+        //     temp.push(allies.front());
+        //     allyTurns.push(allies.front());
+        //     allies.pop();
+        // }
+        // allies = temp;
     
-        while (!enemies.empty()) {
-            if (!enemies.front()) throw BattleNullPointerException("Enemy pointer is null.");
-            if (enemies.front()->getCurrentHealth() <= 0) {
-                throw BattleLogicException("Enemy unit is already dead (health <= 0).");
-            }
-            temp2.push(enemies.front());
-            enemyTurns.push(enemies.front());
-            enemies.pop();
-        }
-        enemies = temp2;
+        // while (!enemies.empty()) {
+        //     if (!enemies.front()) throw BattleNullPointerException("Enemy pointer is null.");
+        //     if (enemies.front()->getCurrentHealth() <= 0) {
+        //         throw BattleLogicException("Enemy unit is already dead (health <= 0).");
+        //     }
+        //     temp2.push(enemies.front());
+        //     enemyTurns.push(enemies.front());
+        //     enemies.pop();
+        // }
+        // enemies = temp2;
         cout << "Battle initialized." << endl;
     }
 

@@ -91,7 +91,7 @@ class Dungeon {
     private:
         string rank;
         double diffScaling;
-        queue<Chamber> chambers;
+        queue<Chamber*> chambers;
         int minPlayerLevel;
         int minMobLevel;
         int maxMobLevel;
@@ -145,15 +145,15 @@ class Dungeon {
         void setGoldPenalty(int goldPenalty);
         int getExpPenalty() const;
         void setExpPenalty(int expPenalty);
-        queue<Chamber> getChambers() const;
-        void setChambers(const queue<Chamber>& chambers);
-        void addChamber(const Chamber& chamber);
+        queue<Chamber*> getChambers() const;
+        void setChambers(const queue<Chamber*>& chambers);
+        void addChamber(Chamber* chamber);
         bool checkDungeonFinished();
         vector<Item*> getNewItems();
         void nextChamber();
         void addNewItem(Item* item);
         bool checkLose();
-        Chamber getCurrentChamber();
+        Chamber* getCurrentChamber();
         void resetDungeonChambers();
 };
 

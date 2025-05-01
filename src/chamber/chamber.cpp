@@ -129,7 +129,7 @@ void Chamber::setMaxMobLevel(int maxMobLevel) {
     cout << "Chamber max mob level set." << endl;
 }
 queue<Unit*> Chamber::getAllies() const {
-    return allies;
+    return battle->getAllies();
 }
 void Chamber::setAllies(const queue<Unit*>& allies) {
     if (allies.empty()) throw ChamberLogicException("Chamber allies cannot be empty.");
@@ -137,7 +137,7 @@ void Chamber::setAllies(const queue<Unit*>& allies) {
     cout << "Chamber allies set." << endl;
 }
 queue<Unit*> Chamber::getEnemies() const {
-    return enemies;
+    return battle->getEnemies();
 }
 void Chamber::setEnemies(const queue<Unit*>& enemies) {
     if (enemies.empty()) throw ChamberLogicException("Chamber enemies cannot be empty.");

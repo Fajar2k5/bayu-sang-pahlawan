@@ -118,11 +118,12 @@ int getMax2(int a, int b) {
     return (a > b) ? a : b;
 }  
 
-std::vector<Unit*> unitQueToVector(std::queue<Unit*>& q) {
+std::vector<Unit*> unitQueToVector(const std::queue<Unit*>& q) {
     std::vector<Unit*> vec;
-    while (!q.empty()) {
-        vec.push_back(q.front());
-        q.pop();
+    std::queue<Unit*> qCopy = q; // Create a non-const copy
+    while (!qCopy.empty()) {
+        vec.push_back(qCopy.front());
+        qCopy.pop();
     }
     return vec;
 }
@@ -180,19 +181,27 @@ std::vector<std::string> battleOptions = {
     "5. Run Away"
 };
 
-int runBattleMenu(const std::string& name = "") {
+int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", string characterType = "") {
     int selected = 0;
-    string displayName;
-    if (name == "") {
-        displayName = "Player";
-    } else {
-        displayName = name;
-    }
+    // string displayName;
 
 #ifndef _WIN32
     setBufferedInput(false);
 #endif
-
+    string banner;
+    if (characterType == "") {
+        banner = IOHandler::battleBanner;
+    } else if (characterType == "Fighter") {
+        banner = IOHandler::fighter;
+    } else if (characterType == "Berserker") {
+        banner = IOHandler::berserker;
+    } else if (characterType == "Assassin") {
+        banner = IOHandler::assassin;
+    } else if (characterType == "Mage") {
+        banner = IOHandler::mage;
+    } else if (characterType == "Necromancer") {
+        banner = IOHandler::necromancer;
+    }
     while (true) {
             // Clear the screen
         #ifdef _WIN32
@@ -200,16 +209,16 @@ int runBattleMenu(const std::string& name = "") {
         #else
         std::cout << "\033[2J\033[H";
         #endif
-        cout << IOHandler::battleBanner << endl;
+        cout << banner << endl;
         cout << IOHandler::musuh << endl;
-        printMenu(displayName + "'s Turn", battleOptions, selected);
+        printMenu(title, options, selected);
         char ch = getInput();
 
 #ifdef _WIN32
         if (ch == -32) {
             char arrow = _getch();
-            if (arrow == 72) selected = (selected - 1 + battleOptions.size()) % battleOptions.size(); // Up
-            if (arrow == 80) selected = (selected + 1) % battleOptions.size(); // Down
+            if (arrow == 72) selected = (selected - 1 + options.size()) % options.size(); // Up
+            if (arrow == 80) selected = (selected + 1) % options.size(); // Down
         } else if (ch == 13) {
             break; // Enter
         }
@@ -219,8 +228,8 @@ int runBattleMenu(const std::string& name = "") {
             read(STDIN_FILENO, &seq[0], 1);
             read(STDIN_FILENO, &seq[1], 1);
             if (seq[0] == '[') {
-                if (seq[1] == 'A') selected = (selected - 1 + battleOptions.size()) % battleOptions.size(); // Up
-                if (seq[1] == 'B') selected = (selected + 1) % battleOptions.size(); // Down
+                if (seq[1] == 'A') selected = (selected - 1 + options.size()) % options.size(); // Up
+                if (seq[1] == 'B') selected = (selected + 1) % options.size(); // Down
             }
         } else if (ch == '\n') {
             err_msg = "";

@@ -173,7 +173,7 @@ int main() {
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
 
-    queue<Unit*> player;
+    queue<Unit*> player = {};
     std::vector<std::string> dungeonOptions = {"1. Enter Dungeon", "2. Return"};
     int dungeonChoice;
 
@@ -182,7 +182,6 @@ int main() {
 
     clearScreen();
     IOHandler::showMessage(IOHandler::title);
-    Unit* clonedPlayer;
 
     int command;
     Character* character = nullptr;
@@ -206,12 +205,9 @@ int main() {
                 if (pressEnterToContinue()) {
                     clearScreen();
                     character = createCharacter();
-                    clonedPlayer = createCharacter()->clone();
-                player.push(clonedPlayer);
-                if (clonedPlayer == nullptr) {
-                    cli_menu::err_msg = "Failed to create character.";
-                }
-                break;
+                    player.push(character);
+                    if (player.empty()) throw std::runtime_error("Player queue is empty.");
+                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 }
                 break;
             }
@@ -261,7 +257,7 @@ int main() {
                 }
                 for (int i=0; i<cheatOptions.size(); i++) {
                     if (isStringEqual(code, cheatOptions.at(i))) {
-                        cheatOutCombat(*dynamic_cast<Character*>(clonedPlayer), code);
+                        cheatOutCombat(*dynamic_cast<Character*>(player.front()), code);
                         printCheatSuccess();
                         if (isStringEqual(code, "ADD_GOLD")) {
                             std::cout << "Added 1000 gold to player.\n";
@@ -364,7 +360,6 @@ int main() {
                     
                 } else if (dungeonChoice == 1) {
                     // Return
-                    break;
                 }
                 // break;
             }
@@ -575,8 +570,6 @@ int main() {
                         std::cout << "Enter row and column of the item you want to equip (or type 'back' to return): ";
                         std::string row, col;
                         std::cin >> row;
-                        std::cin >> row;
-                        std::cin >> row;
                         if (row == "back") {
                             break;
                         }
@@ -714,35 +707,47 @@ int main() {
                 Dungeon* dung = new Dungeon(dungRank, dungGoldReward, dungExpReward,
                 dungGoldPenalty, dungExpPenalty, player);
 
-                character->removeGold(dungEntryCost);
-                cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
-                while (!(dung->checkDungeonFinished())) {
+                    character->removeGold(dungEntryCost);
+                    cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
                     int action;
-                    while (!(dung->getCurrentChamber().checkBattleStatus())) {
-                        if (dung->getCurrentChamber().getCurrentTurn() == PLAYER_TURN) {
-                            action = cli_menu::runBattleMenu(character->getName());
-                            if (action == 0) {
-                                // Attack
-                                
-                            } else if (action == 1) {
-                                // Use Item
-                                
-                            } else if (action == 2) {
-                                // Use Skill
-                                
-                            } else if (action == 3) {
-                                // Skip Turn
-                                
-                            } else if (action == 4) {
-                                // Run Away
-                                
+                    while (!(dung->checkDungeonFinished())) {
+                        while (!(dung->getCurrentChamber()->checkBattleStatus())) {
+                            if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
+                                action = cli_menu::runBattleMenu(cli_menu::battleOptions, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName(), character->getCharacterType());
+                                if (action == 0) {
+                                    // Attack
+                                    vector<string> enemiesV;
+                                    vector<Unit*> enemiesPointerV;
+                                    queue<Unit*> enemiesQ = dung->getCurrentChamber()->getEnemies();
+                                    while (!enemiesQ.empty()) {
+                                        enemiesV.push_back(enemiesQ.front()->getName());
+                                        enemiesPointerV.push_back(enemiesQ.front());
+                                        enemiesQ.pop();
+                                    }
+                                    int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", character->getCharacterType());
+                                    Unit* target = enemiesPointerV[enemyNum];
+                                    dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
+                                } else if (action == 1) {
+                                    // Use Item
+                                    
+                                } else if (action == 2) {
+                                    // Use Skill
+                                    
+                                } else if (action == 3) {
+                                    // Skip Turn
+                                    
+                                } else if (action == 4) {
+                                    // Run Away
+                                    
+                                }
                             }
+                            dung->getCurrentChamber()->getBattle()->nextTurn();
                         }
                     }
+                    break;
                 }
-            }
 
-        // break; // jika case valid (1/2), keluar loop
+            // break; // jika case valid (1/2), keluar loop
         }
     
     }

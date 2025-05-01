@@ -43,7 +43,7 @@ run:
 
 # Clean up generated files
 clean:
-	rm -rf $(OBJ_DIR) $(BIN_DIR)
+	@rm -rf $(OBJ_DIR) $(BIN_DIR)
 
 # Rebuild everything from scratch
 rebuild: clean all

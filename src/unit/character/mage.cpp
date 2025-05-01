@@ -64,6 +64,7 @@ void Mage::levelUp()
     this->expToLevelUp = this->expToLevelUp * 1.2;
 }
 
+
 void Mage::display()
 {
     cout << "Mage NIH BOSS" << endl;
