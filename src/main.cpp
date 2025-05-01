@@ -179,7 +179,6 @@ int main() {
                 printWelcome();
                 if (pressEnterToContinue()) {
                     clearScreen();
-                    Character* character = createCharacter();
                     clonedPlayer = createCharacter()->clone();
                 player.push(clonedPlayer);
                 if (clonedPlayer == nullptr) {
@@ -237,114 +236,113 @@ int main() {
                 IOHandler::showMessage("Perkataan yang Anda masukkan salah!");
                 IOHandler::showMessage(code); cout << " : \"Bayu Sang Pahlawan Tidak Pernah Mengatakan Hal Seperti Itu\"" << endl;
             }
-
-            switch (choice) {
-                case 0:
-                    cout << IOHandler::dungeonBanner << endl;
-                    dungeonChoice = cli_menu::runMenu(dungeonOptions, "Main Menu", IOHandler::dungeonBanner);
-                    std::cout << "You chose: " << dungeonOptions[dungeonChoice] << "\n";
-                    if (dungeonChoice == 0) {
-                        // Enter Dungeon
-                        cout << "Entering dungeon..." << endl;
-                        options = {"1. Rank S", "2. Rank A", "3. Rank B", "4. Rank C", "5. Rank D", "6. Rank E", "7. Special Dungeon", "8. Return"};
-                        choice = cli_menu::runMenu(options, "Pick Dungeon Rank to Enter", IOHandler::dungeonBanner);
-                        if (choice == 0) {
-                            location = DUNGEON;
-                            dungRank = "S";
-                            dungGoldReward = S_GOLD_REWARD;
-                            dungExpReward = S_EXP_REWARD;
-                            dungGoldPenalty = S_GOLD_PENALTY;
-                            dungExpPenalty = S_EXP_PENALTY;
-                            dungEntryCost = S_ENTRY_COST;
-                            dungMinPlayerLvl = S_MIN_LEVEL;
-                            // Enter S Rank Dungeon
-                        } else if (choice == 1) {
-                            location = DUNGEON;
-                            dungRank = "A";
-                            dungGoldReward = A_GOLD_REWARD;
-                            dungExpReward = A_EXP_REWARD;
-                            dungGoldPenalty = A_GOLD_PENALTY;
-                            dungExpPenalty = A_EXP_PENALTY;
-                            dungEntryCost = A_ENTRY_COST;
-                            dungMinPlayerLvl = A_MIN_LEVEL;
-                            // Enter A Rank Dungeon
-                        } else if (choice == 2) {
-                            location = DUNGEON;
-                            dungRank = "B";
-                            dungGoldReward = B_GOLD_REWARD;
-                            dungExpReward = B_EXP_REWARD;
-                            dungGoldPenalty = B_GOLD_PENALTY;
-                            dungExpPenalty = B_EXP_PENALTY;
-                            dungEntryCost = B_ENTRY_COST;
-                            dungMinPlayerLvl = B_MIN_LEVEL;
-                            // Enter B Rank Dungeon
-                        } else if (choice == 3) {
-                            location = DUNGEON;
-                            dungRank = "C";
-                            dungGoldReward = C_GOLD_REWARD;
-                            dungExpReward = C_EXP_REWARD;
-                            dungGoldPenalty = C_GOLD_PENALTY;
-                            dungExpPenalty = C_EXP_PENALTY;
-                            dungEntryCost = C_ENTRY_COST;
-                            dungMinPlayerLvl = C_MIN_LEVEL;
-                            // Enter C Rank Dungeon
-                        } else if (choice == 4) {
-                            location = DUNGEON;
-                            dungRank = "D";
-                            dungGoldReward = D_GOLD_REWARD;
-                            dungExpReward = D_EXP_REWARD;
-                            dungGoldPenalty = D_GOLD_PENALTY;
-                            dungExpPenalty = D_EXP_PENALTY;
-                            dungEntryCost = D_ENTRY_COST;
-                            dungMinPlayerLvl = D_MIN_LEVEL;
-                            // Enter D Rank Dungeon
-                        } else if (choice == 5) {
-                            location = DUNGEON;
-                            dungRank = "E";
-                            dungGoldReward = E_GOLD_REWARD;
-                            dungExpReward = E_EXP_REWARD;
-                            dungGoldPenalty = E_GOLD_PENALTY;
-                            dungExpPenalty = E_EXP_PENALTY;
-                            dungEntryCost = E_ENTRY_COST;
-                            dungMinPlayerLvl = E_MIN_LEVEL;
-                            // Enter E Rank Dungeon
-                        } else if (choice == 6) {
-                            location = DUNGEON;
-                            dungRank = "Special";
-                            dungGoldReward = SPECIAL_GOLD_REWARD;
-                            dungExpReward = SPECIAL_EXP_REWARD;
-                            dungGoldPenalty = SPECIAL_GOLD_PENALTY;
-                            dungExpPenalty = SPECIAL_EXP_PENALTY;
-                            dungEntryCost = 0;
-                            dungMinPlayerLvl = 0;
-                            // Enter Special Dungeon
-                        } else if (choice == 7) {
-                            break;
-                        }
-                        
-                    } else if (dungeonChoice == 1) {
-                        // Return
+        } else if (choice == 0) {
+                cout << IOHandler::dungeonBanner << endl;
+                dungeonChoice = cli_menu::runMenu(dungeonOptions, "Main Menu", IOHandler::dungeonBanner);
+                std::cout << "You chose: " << dungeonOptions[dungeonChoice] << "\n";
+                if (dungeonChoice == 0) {
+                    // Enter Dungeon
+                    cout << "Entering dungeon..." << endl;
+                    options = {"1. Rank S", "2. Rank A", "3. Rank B", "4. Rank C", "5. Rank D", "6. Rank E", "7. Special Dungeon", "8. Return"};
+                    choice = cli_menu::runMenu(options, "Pick Dungeon Rank to Enter", IOHandler::dungeonBanner);
+                    if (choice == 0) {
+                        location = DUNGEON;
+                        dungRank = "S";
+                        dungGoldReward = S_GOLD_REWARD;
+                        dungExpReward = S_EXP_REWARD;
+                        dungGoldPenalty = S_GOLD_PENALTY;
+                        dungExpPenalty = S_EXP_PENALTY;
+                        dungEntryCost = S_ENTRY_COST;
+                        dungMinPlayerLvl = S_MIN_LEVEL;
+                        // Enter S Rank Dungeon
+                    } else if (choice == 1) {
+                        location = DUNGEON;
+                        dungRank = "A";
+                        dungGoldReward = A_GOLD_REWARD;
+                        dungExpReward = A_EXP_REWARD;
+                        dungGoldPenalty = A_GOLD_PENALTY;
+                        dungExpPenalty = A_EXP_PENALTY;
+                        dungEntryCost = A_ENTRY_COST;
+                        dungMinPlayerLvl = A_MIN_LEVEL;
+                        // Enter A Rank Dungeon
+                    } else if (choice == 2) {
+                        location = DUNGEON;
+                        dungRank = "B";
+                        dungGoldReward = B_GOLD_REWARD;
+                        dungExpReward = B_EXP_REWARD;
+                        dungGoldPenalty = B_GOLD_PENALTY;
+                        dungExpPenalty = B_EXP_PENALTY;
+                        dungEntryCost = B_ENTRY_COST;
+                        dungMinPlayerLvl = B_MIN_LEVEL;
+                        // Enter B Rank Dungeon
+                    } else if (choice == 3) {
+                        location = DUNGEON;
+                        dungRank = "C";
+                        dungGoldReward = C_GOLD_REWARD;
+                        dungExpReward = C_EXP_REWARD;
+                        dungGoldPenalty = C_GOLD_PENALTY;
+                        dungExpPenalty = C_EXP_PENALTY;
+                        dungEntryCost = C_ENTRY_COST;
+                        dungMinPlayerLvl = C_MIN_LEVEL;
+                        // Enter C Rank Dungeon
+                    } else if (choice == 4) {
+                        location = DUNGEON;
+                        dungRank = "D";
+                        dungGoldReward = D_GOLD_REWARD;
+                        dungExpReward = D_EXP_REWARD;
+                        dungGoldPenalty = D_GOLD_PENALTY;
+                        dungExpPenalty = D_EXP_PENALTY;
+                        dungEntryCost = D_ENTRY_COST;
+                        dungMinPlayerLvl = D_MIN_LEVEL;
+                        // Enter D Rank Dungeon
+                    } else if (choice == 5) {
+                        location = DUNGEON;
+                        dungRank = "E";
+                        dungGoldReward = E_GOLD_REWARD;
+                        dungExpReward = E_EXP_REWARD;
+                        dungGoldPenalty = E_GOLD_PENALTY;
+                        dungExpPenalty = E_EXP_PENALTY;
+                        dungEntryCost = E_ENTRY_COST;
+                        dungMinPlayerLvl = E_MIN_LEVEL;
+                        // Enter E Rank Dungeon
+                    } else if (choice == 6) {
+                        location = DUNGEON;
+                        dungRank = "Special";
+                        dungGoldReward = SPECIAL_GOLD_REWARD;
+                        dungExpReward = SPECIAL_EXP_REWARD;
+                        dungGoldPenalty = SPECIAL_GOLD_PENALTY;
+                        dungExpPenalty = SPECIAL_EXP_PENALTY;
+                        dungEntryCost = 0;
+                        dungMinPlayerLvl = 0;
+                        // Enter Special Dungeon
+                    } else if (choice == 7) {
                         break;
                     }
-                    // break;
-                case 1:
-                    // Shop
+                    
+                } else if (dungeonChoice == 1) {
+                    // Return
                     break;
-                case 2:
-                    // Inventory & Equip
-                    break;
-                case 3:
-                    // Skill
-                    break;
-                case 4:
-                    // Exit
-                    break;
-                case 5:
-                    // ???????
-                    break;
-                default:
-                    cli_menu::err_msg = "Invalid choice. Please try again.";
                 }
+                // break;
+            }
+            else if (choice == 1) {
+                // Shop
+            }
+            else if (choice == 2) {
+                // Inventory & Equip
+            }
+            else if (choice == 3) {
+                // Skill
+            }
+            else if (choice == 4) {
+                // Exit
+            }
+            else if (choice == 5) {
+                // ???????
+            }
+            else {
+                cli_menu::err_msg = "Invalid choice. Please try again.";
+            }
                 
             while (location == DUNGEON) {
                 
@@ -389,14 +387,14 @@ int main() {
                             }
                         }
                     }
-                    break;
                 }
             }
 
-            // break; // jika case valid (1/2), keluar loop
+        // break; // jika case valid (1/2), keluar loop
         }
-        
-    }
     
+    }
+
     return 0;
 }
+
