@@ -10,6 +10,7 @@
 #include "unit/character/fighter.hpp"
 #include "unit/character/mage.hpp"
 #include "unit/character/necromancer.hpp"
+#include "cheat/cheat.hpp" // Apakah Error include cpp
 #include "ui/IOHandler.hpp"
 #include "../include/dungeon/dungeon.hpp"
 #include <cstdlib>
@@ -33,7 +34,7 @@
 
 using namespace std;
 
-void printAnimated(const std::string& text, int delayMs = 50) {
+void printAnimated(const std::string& text, int delayMs = 20) {
     for (char c : text) {
         std::cout << c << std::flush;
         std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
@@ -53,6 +54,14 @@ bool isStringEqual(const std::string& str1, const std::string& str2) {
     }
 
     return true;
+}
+
+void printCheatSuccess() {
+    clearScreen();
+    printAnimated(IOHandler::bayuSangPahlawan, 1);
+    clearScreen();
+    IOHandler::showMessage(IOHandler::berkah);
+    printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
 }
 
 Character* createCharacter() {
@@ -175,7 +184,12 @@ int main() {
         switch (command) {
             case 1: {
                 printAnimated(IOHandler::lore, 20);
-                IOHandler::showMessage(IOHandler::musuh);
+                std::this_thread::sleep_for(std::chrono::seconds(3));
+                IOHandler::showMessage(IOHandler::musuh); cout << std::endl;
+                cout << "> Press Enter to continue" << endl;
+                if (pressEnterToContinue()) {
+                    clearScreen();
+                }
                 printWelcome();
                 if (pressEnterToContinue()) {
                     clearScreen();
@@ -204,37 +218,52 @@ int main() {
             }
         }
 
+        // std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+        // choice = cli_menu::runMenu(options, "Main Menu");
+        // std::cout << "You chose: " << options[choice] << "\n";
         while (true) {
-            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. Misterious"};
+            IOHandler::showMessage(IOHandler::title);
+            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
             choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);
             std::cout << "You chose: " << options[choice] << "\n";
-        if (choice == 4) {
+        if (choice == 5) {
             IOHandler::showMessage(IOHandler::exitScreen);
             std::this_thread::sleep_for(std::chrono::seconds(3));
             return 0;
         }
-        else if (choice == 5)
+        else if (choice == 6)
         {
             IOHandler::showMessage(IOHandler::berkah);
-            std::string code = inputCodeCheat();
-            if ( isStringEqual(code, "Bayu Sang Pahlawan")) {
-                clearScreen();
-                printAnimated(IOHandler::bayuSangPahlawan, 1);
-                clearScreen();
-                IOHandler::showMessage(IOHandler::berkah);
-                printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
-                printAnimated("Anda mendapatkan berkah dari Pahlawan Bayu, Sekarang Anda kebal dari serangan musuh", 20); cout << std::endl;
-            } else if (isStringEqual(code, "Bayu Ganteng")) {
-                clearScreen();
-                printAnimated(IOHandler::bayuSangPahlawan, 1);
-                clearScreen();
-                IOHandler::showMessage(IOHandler::berkah);
-                printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
-                printAnimated("Anda mendapatkan berkah berupa 10.000 Gold", 20); cout << std::endl;
-            } else {
-                clearScreen();
-                IOHandler::showMessage("Perkataan yang Anda masukkan salah!");
-                IOHandler::showMessage(code); cout << " : \"Bayu Sang Pahlawan Tidak Pernah Mengatakan Hal Seperti Itu\"" << endl;
+            string code = "apalah";
+            vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE"};
+            while (!isStringEqual(code, "back")) {
+                std::string code = inputCodeCheat();
+                if (isStringEqual(code, "back")) {
+                    clearScreen();
+                    IOHandler::showMessage(IOHandler::title);
+                    std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+                    choice = cli_menu::runMenu(options, "Main Menu");
+                    break;
+                }
+                for (int i=0; i<cheatOptions.size(); i++) {
+                    if (isStringEqual(code, cheatOptions.at(i))) {
+                        cheatOutCombat(*dynamic_cast<Character*>(clonedPlayer), code);
+                        printCheatSuccess();
+                        if (isStringEqual(code, "ADD_GOLD")) {
+                            std::cout << "Added 1000 gold to player.\n";
+                        } else if (isStringEqual(code, "HESOYAM")) {
+
+                        } else if (isStringEqual(code, "BAYUSANGPAHLAWAN")) {
+                            std::cout << "God mode activated for player.\n";
+                        } else {
+                            std::cout << "God mode deactivated for player.\n";
+                        }
+                        break;
+                    }
+                    clearScreen();
+                    IOHandler::showMessage("Perkataan yang Anda masukkan salah!");
+                    cout << code; cout << " : \"Bayu Sang Pahlawan Tidak Pernah Mengatakan Hal Seperti Itu\"" << endl;
+                }
             }
         } else if (choice == 0) {
                 cout << IOHandler::dungeonBanner << endl;

@@ -583,12 +583,7 @@ const std::string IOHandler::berkah = R"(
 
 )";
 
-const std::string IOHandler::lore = R"(Dunia kini dihantui oleh gate-gate yang muncul di Ketalen, 
-Fajar sang Pecundang melarikan diri dan tidak mau melindungi kota. 
-Kini tersisa Bayu seorang diri berusaha melindungi warga Rohingya. 
-Bayu harus mencegah terjadinya dungeon break agar kota tidak dipenuhi seisi monster. 
-Oleh karena itu, Bayu harus memasuki satu per satu dungeon yang muncul serta menghabisi seluruh musuh di dalamnya. 
-Kisah Bayu sang Pahlawan dimulai di sini!)";
+const std::string IOHandler::lore = R"(Dunia kini dihantui oleh gate-gate yang muncul di Ketalen, Fajar sang Pecundang melarikan diri dan tidak mau melindungi kota. Kini tersisa Bayu seorang diri berusaha melindungi warga Rohingya. Bayu harus mencegah terjadinya dungeon break agar kota tidak dipenuhi seisi monster. Oleh karena itu, Bayu harus memasuki satu per satu dungeon yang muncul serta menghabisi seluruh musuh di dalamnya. Kisah Bayu sang Pahlawan dimulai di sini!)";
 
 const std::string IOHandler::exitScreen = R"(
   ________                        ______                       
@@ -603,12 +598,18 @@ const std::string IOHandler::exitScreen = R"(
 )";
 
 void printWelcome() {
-cout << "╦╔═╦╔═╗╔═╗╦ ╦  ╔╗ ╔═╗╦ ╦╦ ╦  ╔═╗╔═╗╔╗╔╔═╗  ╔═╗╔═╗╦ ╦╦  ╔═╗╦ ╦╔═╗╔╗╔" << endl;
-cout << "╠╩╗║╚═╗╠═╣╠═╣  ╠╩╗╠═╣╚╦╝║ ║  ╚═╗╠═╣║║║║ ╦  ╠═╝╠═╣╠═╣║  ╠═╣║║║╠═╣║║║" << endl;
-cout << "╩ ╩╩╚═╝╩ ╩╩ ╩  ╚═╝╩ ╩ ╩ ╚═╝  ╚═╝╩ ╩╝╚╝╚═╝  ╩  ╩ ╩╩ ╩╩═╝╩ ╩╚╩╝╩ ╩╝╚╝" << endl;
-cout << ">========================================<" << endl;
-cout << "Press Enter to start the game" << endl;
-cout << ">========================================<" << endl;
+cout << "  ██╗  ██╗██╗███████╗ █████╗ ██╗  ██╗    ██████╗  █████╗ ██╗  ██╗██╗      █████╗ ██╗    ██╗ █████╗ ███╗   ██╗    ██████╗  █████╗ ██╗   ██╗██╗   ██╗" << endl;
+cout << "  ██║ ██╔╝██║██╔════╝██╔══██╗██║  ██║    ██╔══██╗██╔══██╗██║  ██║██║     ██╔══██╗██║    ██║██╔══██╗████╗  ██║    ██╔══██╗██╔══██╗╚██╗ ██╔╝██║   ██║" << endl;
+cout << "  █████╔╝ ██║███████╗███████║███████║    ██████╔╝███████║███████║██║     ███████║██║ █╗ ██║███████║██╔██╗ ██║    ██████╔╝███████║ ╚████╔╝ ██║   ██║" << endl;
+cout << "  ██╔═██╗ ██║╚════██║██╔══██║██╔══██║    ██╔═══╝ ██╔══██║██╔══██║██║     ██╔══██║██║███╗██║██╔══██║██║╚██╗██║    ██╔══██╗██╔══██║  ╚██╔╝  ██║   ██║" << endl;
+cout << "  ██║  ██╗██║███████║██║  ██║██║  ██║    ██║     ██║  ██║██║  ██║███████╗██║  ██║╚███╔███╔╝██║  ██║██║ ╚████║    ██████╔╝██║  ██║   ██║   ╚██████╔╝" << endl;
+cout << "  ╚═╝  ╚═╝╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝    ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═══╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝    ╚═════╝ " << endl << endl;
+cout << "                           ╔═╗┬┌─┌─┐┬  ╦ ╦┌─┐┬─┐┌─┐┬┬┌─  ╔╗ ┌─┐┬ ┬┬ ┬  ╔╦╗┌─┐┌┬┐┌┐ ┌─┐┬─┐┌─┐┌┐┌┌┬┐┌─┐┌─┐  ╔═╗┌─┐┌┬┐┌─┐" << endl;
+cout << "                           ╠═╣├┴┐└─┐│  ╠═╣├┤ ├┬┘│ ││├┴┐  ╠╩╗├─┤└┬┘│ │  ║║║├┤ │││├┴┐├┤ ├┬┘├─┤│││ │ ├─┤└─┐  ║ ╦├─┤ │ ├┤ "<< endl;
+cout << "                           ╩ ╩┴ ┴└─┘┴  ╩ ╩└─┘┴└─└─┘┴┴ ┴  ╚═╝┴ ┴ ┴ └─┘  ╩ ╩└─┘┴ ┴└─┘└─┘┴└─┴ ┴┘└┘ ┴ ┴ ┴└─┘  ╚═╝┴ ┴ ┴ └─┘" << endl << endl << endl;
+
+cout << "> Press Enter to Start the Game" << endl;
+
 }
 
 void showMenu() {
@@ -711,6 +712,8 @@ string inputName() {
 
 string inputCodeCheat() {
     std::cout << R"(
+    > return 'back' to the menu
+
       ╔═════════════════════════════════════════╗
       ║      Perkataan Bayu Sang Pahlawan       ║
       ╠═════════════════════════════════════════╣
@@ -745,8 +748,6 @@ int chooseCharacter() {
   std::cin >> characterType;
   return characterType;
 }
-
-
 
 void clearScreen() {
   #ifdef _WIN32
