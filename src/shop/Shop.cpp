@@ -1,4 +1,5 @@
 #include "../../include/shop/Shop.hpp"
+#include "../../include/config/ConfigExceptions.hpp"
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
@@ -37,7 +38,7 @@ void Shop::loadFromFile(const std::string& filePath) {
         valid &= reader.getNextInt(basePrice);
         valid &= reader.getNextInt(stock);
 
-        if (!valid) break;
+        if (!valid) throw ConfigInvalidException(filePath);
         auto item = ItemFactory::createItem(itemId, itemRarity).release();
         if (item->getType() == "Weapon") {
             weaponStocks[item] = stock;

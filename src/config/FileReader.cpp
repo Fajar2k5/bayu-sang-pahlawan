@@ -1,9 +1,10 @@
 #include "../../include/config/FileReader.hpp"
+#include "../../include/config/ConfigExceptions.hpp"
 
 FileReader::FileReader(const string& fileName) {
     file.open(fileName);
     if (!file.is_open()) {
-        throw runtime_error("Failed to open file: " + fileName);
+        throw ConfigNotFoundException(fileName);
     }
     loadNextLine();
 }

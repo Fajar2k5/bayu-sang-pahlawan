@@ -1,4 +1,6 @@
 #include "../../include/skill/SkillRegistry.hpp"
+#include "../../include/skill/SkillExceptions.hpp"
+#include "../../include/config/ConfigExceptions.hpp"
 
 unordered_map<string, shared_ptr<Skill>>& SkillRegistry::getRegistry() {
     static unordered_map<string, shared_ptr<Skill>> registry;
@@ -6,6 +8,7 @@ unordered_map<string, shared_ptr<Skill>>& SkillRegistry::getRegistry() {
 }
 
 void SkillRegistry::registerSkill(const string& skillId, shared_ptr<Skill> skill) {
+    if (getRegistry().find(skillId) != getRegistry().end()) throw SkillAlreadyExistsException(skillId);
     getRegistry()[skillId] = skill;
 }
 
@@ -26,7 +29,7 @@ void SkillRegistry::registerSkillFromFile(const string& filePath) {
         valid &= fileReader.getNextItem(amplifierType);
         unique_ptr<IAmplifier> amplifier = ModifierCreator::createAmplifier(fileReader, amplifierType, valid);
         vector<pair<string, double>> effects = fileReader.getNextStringDoublePairs(valid);
-        if (!valid) break;
+        if (!valid) throw ConfigInvalidException(filePath);
         vector<pair<unique_ptr<Effect>, double>> effectChances;
         for (auto it = effects.begin(); it != effects.end(); ++it) {
             effectChances.push_back(pair(EffectFactory::createEffect(it->first, 1), it->second));
@@ -39,5 +42,6 @@ void SkillRegistry::registerSkillFromFile(const string& filePath) {
 }
 
 shared_ptr<Skill> SkillRegistry::getSkill(const string& skillId) {
+    if (getRegistry().find(skillId) == getRegistry().end()) throw SkillNotFoundException(skillId);
     return getRegistry()[skillId];
 }

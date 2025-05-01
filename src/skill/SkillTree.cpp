@@ -1,4 +1,5 @@
 #include "../../include/skill/SkillTree.hpp"
+#include "../../include/config/ConfigExceptions.hpp"
 
 SkillTree::SkillTree() {
     this->root = nullptr;
@@ -24,7 +25,7 @@ SkillTree SkillTree::growTreeFromFile(const string& filePath) {
         string childId, parentId;
         valid = reader.getNextItem(childId);
         valid &= reader.getNextItem(parentId);
-        if (!valid) break;
+        if (!valid) throw ConfigInvalidException(filePath);
         tree.addChild(childId, parentId);
     }
 

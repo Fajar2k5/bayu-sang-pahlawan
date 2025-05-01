@@ -1,4 +1,5 @@
 #include "../../include/items/ItemFactory.hpp"
+#include "../../include/config/ConfigExceptions.hpp"
 
 std::map<std::string, std::unique_ptr<Weapon>> ItemFactory::weaponRegistry;
 std::map<std::string, std::unique_ptr<Armor>> ItemFactory::armorRegistry;
@@ -18,7 +19,7 @@ void ItemFactory::registerItemsFromFile(const string& filePath) {
             int damage;
             valid &= reader.getNextInt(damage);
             vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             vector<Effect*> effects;
             for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
                 effects.push_back(EffectFactory::createEffect(*it, 1).release());
@@ -31,7 +32,7 @@ void ItemFactory::registerItemsFromFile(const string& filePath) {
             valid &= reader.getNextItem(armorType);
             valid &= reader.getNextInt(baseDefense);
             vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             vector<Effect*> effects;
             for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
                 effects.push_back(EffectFactory::createEffect(*it, 1).release());
@@ -40,7 +41,7 @@ void ItemFactory::registerItemsFromFile(const string& filePath) {
             ItemFactory::registerArmor(*armor);
         } else if (itemType == "Pendant") {
             vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             vector<Effect*> effects;
             for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
                 effects.push_back(EffectFactory::createEffect(*it, 1).release());
@@ -49,7 +50,7 @@ void ItemFactory::registerItemsFromFile(const string& filePath) {
             ItemFactory::registerPendant(*pendant);
         } else if (itemType == "Potion") {
             vector<string> effectsIds = reader.getNextStringList();
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             vector<Effect*> effects;
             for (auto it = effectsIds.begin(); it != effectsIds.end(); ++it) {
                 effects.push_back(EffectFactory::createEffect(*it, 1).release());

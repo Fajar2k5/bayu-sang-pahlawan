@@ -1,4 +1,5 @@
 #include "../../../include/unit/mob/mobfactory.hpp"
+#include "../../../include/config/ConfigExceptions.hpp"
 
 map<string, BasicMob> MobFactory::basicMobRegistry;
 map<string, BossMob> MobFactory::bossMobRegistry;
@@ -37,11 +38,12 @@ void MobFactory::registerMobsFromFile(const std::string& filePath) {
         valid &= reader.getNextInt(expDrop);
         valid &= reader.getNextFloat(defense);
         vector<string> skillIds = reader.getNextStringList();
+
+        if (!valid) throw ConfigInvalidException(filePath);
         vector<Skill*> skills;
         for (auto it = skillIds.begin(); it != skillIds.end(); ++it) {
             skills.push_back(SkillRegistry::getSkill(*it).get());
         }
-        if (!valid) break;
         if (mobType == "Basic") {
             registerBasicMob(name, BasicMob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop));
         } else if (mobType == "Boss") {
@@ -62,7 +64,7 @@ void MobFactory::registerMobLootsFromFile(const std::string& filePath) {
         valid &= reader.getNextItem(itemId);
         valid &= reader.getNextDouble(chance);
 
-        if (!valid) break;
+        if (!valid) throw ConfigInvalidException(filePath);
         if (basicMobRegistry.find(mobName) != basicMobRegistry.end()) {
             basicMobRegistry.at(mobName).addLoot(itemId, chance);
         } else if (bossMobRegistry.find(mobName) != bossMobRegistry.end()) {

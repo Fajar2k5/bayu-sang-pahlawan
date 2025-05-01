@@ -1,4 +1,5 @@
 #include "../../../include/unit/character/CharacterCreator.hpp"
+#include "../../../include/config/ConfigExceptions.hpp"
 
 unique_ptr<Character> createCharacterFromFile(const string& filePath) {
     FileReader reader(filePath);
@@ -33,7 +34,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
                 skills.push_back(SkillRegistry::getSkill(*it).get());
             }
 
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             return make_unique<Assassin>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, criticalChance, criticalMultiplier);
         } else if (characterType == "Berserker") {
             vector<string> skillIds = reader.getNextStringList();
@@ -42,7 +43,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
                 skills.push_back(SkillRegistry::getSkill(*it).get());
             }
 
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             return make_unique<Berserker>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp);
         } else if (characterType == "Fighter") {
             float blockChance;
@@ -53,7 +54,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
                 skills.push_back(SkillRegistry::getSkill(*it).get());
             }
 
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             return make_unique<Fighter>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, blockChance);
         } else if (characterType == "Mage") {
             int extraMana;
@@ -64,7 +65,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
                 skills.push_back(SkillRegistry::getSkill(*it).get());
             }
 
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             return make_unique<Mage>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, extraMana);
         } else if (characterType == "Necromancer") {
             double summonChance;
@@ -75,7 +76,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
                 skills.push_back(SkillRegistry::getSkill(*it).get());
             }
 
-            if (!valid) break;
+            if (!valid) throw ConfigInvalidException(filePath);
             return make_unique<Necromancer>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, vector<Mob*>(), summonChance);
         }
     }
