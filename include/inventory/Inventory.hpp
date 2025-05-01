@@ -20,10 +20,13 @@ class Inventory {
         Armor* chestArmor = nullptr;
         Armor* legArmor = nullptr;
         Pendant* pendant = nullptr;
+        Character* character = nullptr;
 
     public:
         std::vector<std::pair<Item*, int>> backpack;
-        Inventory() {backpack.push_back({nullptr, 0});}
+
+        Inventory(Character* caller): character(caller), backpack(32, {nullptr, 0}) {}
+        Inventory(): backpack(32,{nullptr, 0}){};
 
         void loadEquipmentFromFile(const std::string& filePath);
 
@@ -38,6 +41,7 @@ class Inventory {
 
         void displayBackpack() const;
         void displayEquipment() const;
+        void setCharacter(Character* character) { this->character = character; }  // Setter untuk karakter
         
         void loadInventory();  // Load inventory dari file
         void loadEquipment();  // Load equipment dari file
