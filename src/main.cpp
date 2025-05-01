@@ -30,6 +30,20 @@ void printAnimated(const std::string& text, int delayMs = 50) {
     std::cout << std::endl;
 }
 
+bool isStringEqual(const std::string& str1, const std::string& str2) {
+    if (str1.length() != str2.length()) {
+        return false;
+    }
+
+    for (size_t i = 0; i < str1.length(); ++i) {
+        if (str1[i] != str2[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 Character* createCharacter() {
     IOHandler::showMessage(IOHandler::newCharacter);
     int characterType = chooseCharacter();
@@ -133,7 +147,7 @@ int main() {
 
         switch (command) {
             case 1: {
-                IOHandler::showMessage(IOHandler::lore);
+                printAnimated(IOHandler::lore, 20);
                 IOHandler::showMessage(IOHandler::musuh);
                 printWelcome();
                 if (pressEnterToContinue()) {
@@ -158,25 +172,41 @@ int main() {
             }
         }
 
-        std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. ???????"};
+        std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. Misterious"};
         choice = cli_menu::runMenu(options, "Main Menu");
         std::cout << "You chose: " << options[choice] << "\n";
-        if (choice == 5)
+        if (choice == 4) {
+            IOHandler::showMessage(IOHandler::exitScreen);
+            std::this_thread::sleep_for(std::chrono::seconds(3));
+            return 0;
+        }
+        else if (choice == 5)
         {
             IOHandler::showMessage(IOHandler::berkah);
             std::string code = inputCodeCheat();
-            // if (code == "Bayu Sang Pahlawan") {
-            // cout << "apalah";
-            clearScreen();
-            printAnimated(IOHandler::bayuSangPahlawan, 1);
-            clearScreen();
-            IOHandler::showMessage(IOHandler::berkah);
-            printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
-            printAnimated("Anda mendapatkan berkah dari Pahlawan Bayu, Sekarang Anda kebal dari serangan musuh", 20); cout << std::endl;
-        }
+            if ( isStringEqual(code, "Bayu Sang Pahlawan")) {
+                clearScreen();
+                printAnimated(IOHandler::bayuSangPahlawan, 1);
+                clearScreen();
+                IOHandler::showMessage(IOHandler::berkah);
+                printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
+                printAnimated("Anda mendapatkan berkah dari Pahlawan Bayu, Sekarang Anda kebal dari serangan musuh", 20); cout << std::endl;
+            } else if (isStringEqual(code, "Bayu Ganteng")) {
+                clearScreen();
+                printAnimated(IOHandler::bayuSangPahlawan, 1);
+                clearScreen();
+                IOHandler::showMessage(IOHandler::berkah);
+                printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
+                printAnimated("Anda mendapatkan berkah berupa 10.000 Gold", 20); cout << std::endl;
+            } else {
+                clearScreen();
+                IOHandler::showMessage("Perkataan yang Anda masukkan salah!");
+                IOHandler::showMessage(code); cout << " : \"Bayu Sang Pahlawan Tidak Pernah Mengatakan Hal Seperti Itu\"" << endl;
+            }
 
         break; // jika case valid (1/2), keluar loop
     }
     
     return 0;
+}
 }

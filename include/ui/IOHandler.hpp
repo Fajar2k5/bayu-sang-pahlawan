@@ -479,7 +479,6 @@ const std::string IOHandler::berkah = R"(
 ║││││ ┬├─┤ │ │  ├─┤├─┤  ╠═╝├┤ ├┬┘├┴┐├─┤ │ ├─┤├─┤│││  ╠╩╗├─┤└┬┘│ │  ╚═╗├─┤││││ ┬  ╠═╝├─┤├─┤│  ├─┤│││├─┤│││
 ╩┘└┘└─┘┴ ┴ ┴ ┴─┘┴ ┴┴ ┴  ╩  └─┘┴└─┴ ┴┴ ┴ ┴ ┴ ┴┴ ┴┘└┘  ╚═╝┴ ┴ ┴ └─┘  ╚═╝┴ ┴┘└┘└─┘  ╩  ┴ ┴┴ ┴┴─┘┴ ┴└┴┘┴ ┴┘└┘
 
-
 )";
 
 const std::string IOHandler::lore = R"(Dunia kini dihantui oleh gate-gate yang muncul di Ketalen, 
@@ -619,7 +618,7 @@ string inputCodeCheat() {
     std::cout << "\033[2A";
     std::cout << "\033[6C";
     string name;
-    std::cin >> name;
+    std::getline(std::cin, name);
     return name;
   }
 
