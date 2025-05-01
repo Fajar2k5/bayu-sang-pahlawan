@@ -5,8 +5,8 @@
 #include "../../../include/unit/stats.hpp"
 
 Assassin::Assassin() : Character() {
-    this->criticalChance = 10;
-    this->criticalMultiplier = 1.1;
+    this->criticalChance = 20;
+    this->criticalMultiplier = 1.5;
 }
 
 Assassin::Assassin(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
@@ -75,6 +75,8 @@ void Assassin::levelUp() {
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + 1.2 * this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
     this->expToLevelUp = this->expToLevelUp * 1.2;
+    this->criticalChance += 1;
+    this->criticalMultiplier += 0.05;
 }
 
 void Assassin::display() {

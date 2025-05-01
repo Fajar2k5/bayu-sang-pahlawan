@@ -2,12 +2,13 @@
 #define IOHANDLER_HPP
 #include <string>
 #include <iostream>
+#include <limits>
 
 #include <vector>
 
 #pragma once
 #include <iomanip>
-
+using namespace std;
 // Contoh penggung
 // #include "menu.hpp"
 // #include <iostream>
@@ -274,7 +275,7 @@ cout << "╦╔═╦╔═╗╔═╗╦ ╦  ╔╗ ╔═╗╦ ╦╦ ╦  
 cout << "╠╩╗║╚═╗╠═╣╠═╣  ╠╩╗╠═╣╚╦╝║ ║  ╚═╗╠═╣║║║║ ╦  ╠═╝╠═╣╠═╣║  ╠═╣║║║╠═╣║║║" << endl;
 cout << "╩ ╩╩╚═╝╩ ╩╩ ╩  ╚═╝╩ ╩ ╩ ╚═╝  ╚═╝╩ ╩╝╚╝╚═╝  ╩  ╩ ╩╩ ╩╩═╝╩ ╩╚╩╝╩ ╩╝╚╝" << endl;
 cout << ">========================================<" << endl;
-cout << "Press any key to start the game" << endl;
+cout << "Press Enter to start the game" << endl;
 cout << ">========================================<" << endl;
 }
 
@@ -291,7 +292,65 @@ void showMenu() {
     ╚════════════════════════════════╝
   )";
   std::cout << "\033[2A";
-  std::cout << "\033[16C";
+  std::cout << "\033[6C";
+}
+
+bool characterConfirmation(int type, const std::string& name) {
+  std::string typeStr;
+  switch (type) {
+      case 1: typeStr = "Assassin"; break;
+      case 2: typeStr = "Berserker"; break;
+      case 3: typeStr = "Fighter"; break;
+      case 4: typeStr = "Mage"; break;
+      default: typeStr = "Necromancer"; break;
+  }
+
+  // Buat baris isi
+  std::string namaLine = "Nama : " + name;
+  std::string typeLine = "Type : " + typeStr;
+
+  // Hitung panjang maksimum isi (untuk border dinamis)
+  int contentWidth = std::max(namaLine.length(), typeLine.length());
+  int tableWidth = contentWidth + 4;  // 2 untuk border kiri/kanan, 2 untuk padding
+
+  // Fungsi buat garis horizontal
+  auto horizontal = [&](char left, char mid, char right) {
+      return left + std::string(tableWidth - 2, mid) + right;
+  };
+
+  // Fungsi untuk format baris isi
+  auto padLine = [&](const std::string& line) {
+      int padding = tableWidth - 2 - line.length();
+      return "║ " + line + std::string(padding - 1, ' ') + "║";
+  };
+
+  // Cetak tabel
+  std::cout << horizontal('╔', '═', '╗') << "\n";
+  std::string title = "Confirmation (Y/N)";
+  int padLeft = (tableWidth - 2 - title.length()) / 2;
+  int padRight = tableWidth - 2 - title.length() - padLeft;
+  std::cout << "║" << std::string(padLeft, ' ') << title << std::string(padRight, ' ') << "║\n";
+  std::cout << horizontal('╠', '═', '╣') << "\n";
+  std::cout << padLine(namaLine) << "\n";
+  std::cout << padLine(typeLine) << "\n";
+  std::cout << horizontal('╠', '═', '╣') << "\n";
+  std::cout << "║ >" << std::string(tableWidth - 4, ' ') << "║\n";
+  std::cout << horizontal('╚', '═', '╝') << "\n";
+
+  // Posisikan cursor setelah "║ >"
+  std::cout << "\033[2A";                      // Naik 2 baris
+  std::cout << "\033[4C";                      // Geser kanan ke setelah "║ >"
+
+  std::string confirm;
+  std::cin >> confirm;
+  return confirm == "y" || confirm == "Y";
+}
+
+bool pressEnterToContinue() {
+  // std::cout << "\nPress Enter to continue...";
+  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Buang karakter sisa
+  char c = std::cin.get(); // Tangkap satu karakter
+  return c == '\n'; // Hanya lanjut jika yang ditekan adalah Enter
 }
 
 string inputName() {
@@ -303,8 +362,10 @@ string inputName() {
     ╚════════════════════════════════╝
   )";
   std::cout << "\033[2A";
-  std::cout << "\033[16C";
-  
+  std::cout << "\033[6C";
+  string name;
+  std::cin >> name;
+  return name;
 }
 
 int chooseCharacter() {
@@ -322,7 +383,7 @@ int chooseCharacter() {
     ╚════════════════════════════════╝
   )";
   std::cout << "\033[2A";
-  std::cout << "\033[16C";
+  std::cout << "\033[6C";
   int characterType;
   std::cin >> characterType;
   return characterType;

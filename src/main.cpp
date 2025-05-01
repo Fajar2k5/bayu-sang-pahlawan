@@ -13,31 +13,65 @@
 #include <cstdlib>
 #include <iostream>
 #include <string>
+#include <limits>
 #include <chrono>
+#include <iomanip>
 #include <thread>
 #include "../include/ui/IOHandler.hpp"
 
 using namespace std;
 
 Character* createCharacter() {
+    showMessage(IOHandler::newCharacter);
     int characterType = chooseCharacter();
+    clearScreen();
+    showMessage(IOHandler::newCharacter);
     string name = inputName();
+    clearScreen();
+    bool confirm = characterConfirmation(characterType, name);
+    while (confirm == false) {
+        showMessage(IOHandler::newCharacter);
+        int characterType = chooseCharacter();
+        clearScreen();
+        showMessage(IOHandler::newCharacter);
+        name = inputName();
+        clearScreen();
+        showMessage(IOHandler::newCharacter);
+        confirm = characterConfirmation(characterType, name);
+    }
+    
     if (characterType == 1) {
-        return new Assassin();
+        return new Assassin(
+            name, "Assassin", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            new Inventory(), 100, 20, 1.5
+        );
     } else if (characterType == 2) {
-        return new Berserker();
+        return new Berserker(
+            name, "Berserker", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            new Inventory(), 100
+        );
     } else if (characterType == 3) {
-        return new Fighter();
+        return new Fighter(
+            name, "Fighter", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            new Inventory(), 100, 20
+        );
     } else if (characterType == 4) {
-        return new Mage();
+        return new Mage(
+            name, "Mage", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            new Inventory(), 100, 5
+        );
     } else if (characterType == 5) {
-        return new Necromancer();
+        return new Necromancer(
+            name, "Necromancer", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+            vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
+            new Inventory(), 100, vector<Mob*>(), 50
+        );
     }
     return nullptr;
-}
-
-void lore() {
-    cout << "Dunia kini dihantui oleh gate-gate muncul di Ketalen, Fajar sang Pecundang melarikan diri dan tidak mau melindungi kota. Kini tersisa Bayu seorang diri berusaha melindungi warga Rohingya. Bayu harus mencegah terjadinya dungeon break agar kota tidak dipenuhi seisi monster. Oleh karena itu, Bayu harus memasuki satu persatu dungeon yang muncul serta menghabisi seluruh musuh di dalamnya. Kisah bayu sang pahlawan dimulai di sini!" << endl;
 }
 
 int main() {
@@ -52,7 +86,7 @@ int main() {
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
 
-    lore();
+    showMessage(IOHandler::lore);
     printWelcome();
 
     clearScreen();
@@ -65,25 +99,30 @@ int main() {
         clearScreen();
 
         switch (command) {
-            case 1:
+            case 1: {
                 showMessage(IOHandler::lore);
                 showMessage(IOHandler::musuh);
                 printWelcome();
-                cin.ignore();
-                clearScreen();
-                showMessage(IOHandler::newCharacter);
-                break;
-            case 2:
+                if (pressEnterToContinue()) {
+                    clearScreen();
+                    Character* character = createCharacter();
+                    break;
+                }
+            }
+            case 2: {
                 showMessage("You have chosen to load a saved game.");
                 break;
-            case 3:
-                showMessage(IOHandler::exitScreen);
+            }
+            case 3: {
+                showMessage("You have chosen to exit the game.");
                 std::this_thread::sleep_for(std::chrono::seconds(3));
                 return 0;
-            default:
+            }
+            default: {
                 showMessage(IOHandler::title);
                 showMessage("Invalid command. Please try again.\n");
                 continue;
+            }
         }
 
         std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. ???????"};
