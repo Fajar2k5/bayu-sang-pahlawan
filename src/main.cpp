@@ -4,6 +4,7 @@
 #include "items/ItemFactory.hpp"
 #include "shop/Shop.hpp"
 #include "unit/mob/mobfactory.hpp"
+#include "unit/character/character.hpp"
 #include "unit/character/assassin.hpp"
 #include "unit/character/berserker.hpp"
 #include "unit/character/fighter.hpp"
@@ -22,56 +23,81 @@
 using namespace std;
 
 Character* createCharacter() {
-    showMessage(IOHandler::newCharacter);
+    IOHandler::showMessage(IOHandler::newCharacter);
     int characterType = chooseCharacter();
     clearScreen();
-    showMessage(IOHandler::newCharacter);
+    IOHandler::showMessage(IOHandler::newCharacter);
     string name = inputName();
     clearScreen();
-    bool confirm = characterConfirmation(characterType, name);
-    while (confirm == false) {
-        showMessage(IOHandler::newCharacter);
-        int characterType = chooseCharacter();
-        clearScreen();
-        showMessage(IOHandler::newCharacter);
-        name = inputName();
-        clearScreen();
-        showMessage(IOHandler::newCharacter);
-        confirm = characterConfirmation(characterType, name);
-    }
-    
+
+    Character* character = nullptr;
+
     if (characterType == 1) {
-        return new Assassin(
+        character = new Assassin(
             name, "Assassin", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
             vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
             new Inventory(), 100, 20, 1.5
         );
     } else if (characterType == 2) {
-        return new Berserker(
+        character = new Berserker(
             name, "Berserker", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
             vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
             new Inventory(), 100
         );
     } else if (characterType == 3) {
-        return new Fighter(
+        character = new Fighter(
             name, "Fighter", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
             vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
             new Inventory(), 100, 20
         );
     } else if (characterType == 4) {
-        return new Mage(
+        character = new Mage(
             name, "Mage", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
             vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
             new Inventory(), 100, 5
         );
     } else if (characterType == 5) {
-        return new Necromancer(
+        character = new Necromancer(
             name, "Necromancer", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
             vector<Skill*>(), vector<Effect*>(), 0, 0, 0,
             new Inventory(), 100, vector<Mob*>(), 50
         );
     }
-    return nullptr;
+
+    bool confirm = IOHandler::characterConfirmation(character);
+
+    while (!confirm) {
+        delete character; // cleanup sebelum buat baru
+        character = nullptr;
+
+        IOHandler::showMessage(IOHandler::newCharacter);
+        characterType = chooseCharacter();
+        clearScreen();
+        IOHandler::showMessage(IOHandler::newCharacter);
+        name = inputName();
+        clearScreen();
+
+        if (characterType == 1) {
+            character = new Assassin(name, "Assassin", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, 20, 1.5);
+        } else if (characterType == 2) {
+            character = new Berserker(name, "Berserker", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100);
+        } else if (characterType == 3) {
+            character = new Fighter(name, "Fighter", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, 20);
+        } else if (characterType == 4) {
+            character = new Mage(name, "Mage", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, 5);
+        } else if (characterType == 5) {
+            character = new Necromancer(name, "Necromancer", 1, 100, 40, 5, 2, 0, 30, 10, 10, 10,
+                vector<Skill*>(), vector<Effect*>(), 0, 0, 0, new Inventory(), 100, vector<Mob*>(), 50);
+        }
+
+        confirm = IOHandler::characterConfirmation(character);
+    }
+
+    return character;
 }
 
 int main() {
@@ -86,11 +112,11 @@ int main() {
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
 
-    showMessage(IOHandler::lore);
+    IOHandler::showMessage(IOHandler::lore);
     printWelcome();
 
     clearScreen();
-    showMessage(IOHandler::title);
+    IOHandler::showMessage(IOHandler::title);
 
     int command;
     while (true) {
@@ -100,8 +126,8 @@ int main() {
 
         switch (command) {
             case 1: {
-                showMessage(IOHandler::lore);
-                showMessage(IOHandler::musuh);
+                IOHandler::showMessage(IOHandler::lore);
+                IOHandler::showMessage(IOHandler::musuh);
                 printWelcome();
                 if (pressEnterToContinue()) {
                     clearScreen();
@@ -110,17 +136,17 @@ int main() {
                 }
             }
             case 2: {
-                showMessage("You have chosen to load a saved game.");
+                IOHandler::showMessage("You have chosen to load a saved game.");
                 break;
             }
             case 3: {
-                showMessage("You have chosen to exit the game.");
+                IOHandler::showMessage(IOHandler::exitScreen);
                 std::this_thread::sleep_for(std::chrono::seconds(3));
                 return 0;
             }
             default: {
-                showMessage(IOHandler::title);
-                showMessage("Invalid command. Please try again.\n");
+                IOHandler::showMessage(IOHandler::title);
+                IOHandler::showMessage("Invalid command. Please try again.\n");
                 continue;
             }
         }

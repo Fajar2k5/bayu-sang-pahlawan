@@ -3,8 +3,9 @@
 #include <string>
 #include <iostream>
 #include <limits>
-
+#include <algorithm>
 #include <vector>
+#include "../unit/character/character.hpp"
 
 #pragma once
 #include <iomanip>
@@ -177,7 +178,144 @@ class IOHandler {
         static const std::string lore;
         static const std::string exitScreen;
         static const std::string battleBanner;
+        static const std::string fighter;
+        static const std::string berserker;
+        static const std::string assassin;
+        static const std::string mage;
+        static const std::string necromancer;
+        static void showMessage(const std::string& msg);
+        static void showMenu();
+        static void clearScreen();
+        static void printWelcome();
+        static void printCharacterCreation();
+        static bool characterConfirmation(Character* character);
 };
+
+const std::string IOHandler::fighter = R"ART(
+    ░                                   
+   ░█          ░                        
+   ▒█         ░█░                       
+   ▒█         ▓█▒                       
+   ▒█       ███████                     
+   ░█      ░███████░                    
+   ░▓       ██░█▒██                     
+  █ ▓       ██▒▒▓██                     
+ ░▓ ▓     ▒▓▒▒░▒▒▒▒▓░                   
+ ▓░ ▓    ▒▒▓██████▓▒▓██████▓░           
+    ▓   ▓███████▓▓████████████▓         
+    ▓   ██▓████░███████▓▓███████        
+    ▓  ▓██ ███▓█████░▓████▓░█████       
+   ██████▓ ███░████░████████ ████░      
+    ▓░     ███░████░████████ ████░      
+    ▓     ░███▓█████░██████░█████       
+    ▓     ▓████░██████▒▒░▒██████▒█      
+    ▓     ██████▒▓█████████████▒██▒     
+    ▓     ░░▒▒▒▓▒▒░▒████████▓▓█████▒    
+    ▓     ████▒█▓███▒███████████████░   
+    ▓     ████░█▓███▓████████████████   
+    ▓     ████░█▒████▓████████████████  
+    ▓    ░████▒▓░████       ██████████▓ 
+    ▓    ░███▓   ████░                  
+    ▓     ███░   ▒██▓                   )ART";
+
+const std::string IOHandler::berserker = R"ART(
+        ▓█                    ██        
+        ▓██                  ▓██        
+        ░██                  ██▒        
+         ██        ██        ██▒        
+        ▒██      ░████░      ███        
+        ▒██      ▒████▒      ██▓        
+         ██     ████████     ██         
+         ██░▒▓░██▓█░▓███░░▓░░▓█         
+         ██▓█████░████░█████▒██░        
+         ██▓█░ ████░ ████░▒████░        
+        ░████░  ▒██████░  ░████░        
+        ▓█▓  ██▓        ███  ▓█▓        
+       ███ ░██▓███▓▓▓▓███▓██░ ███       
+      ▓████▓█░ ▓███░░███▓ ▒█▓████▓      
+     ██▒▒█████▓ ███░ ███ ▒█████▒▒██     
+      █████ ███████▒▒███████ █████      
+        ▒     ████████████▒    ▒        
+        ▒      ▓█████████      ▒        
+                 ██████░                
+                  ▒██▓                  
+                    ░                   )ART";
+
+const std::string IOHandler::mage = R"ART(
+        ░░                              
+ ░░   ▒░░▒▓░                            
+░░░░ ░█░░░░░     ░▒▒▒░    ░░            
+  ░░▒▓░▓▒░░    ░▒█▒░░▓██░  ░░▒░         
+   ░▓▓░▒█░░░  ░▓▓░    ░██░              
+  ░░░▒█▒  ░░  ▓▒░░▓░   ▒▓░              
+ ░▓▒░░█░     ▒███████▒░ ▓░              
+     ░█░░░░░ ░█▒██████▓░░▓     ░▒░      
+     ░█░  ░ ░░██░░███░░░▓▓░░    ▒       
+     ░█░   ░█░▓░░▒▒█░░▓▒▒▓▒█      ░░    
+     ░█░  ░▓▓█▒░░▒▓░░░░▒░▓▓█░   ░▒░     
+    ░██▓▒▒█░ ▓▓▓▓░░░░░▒███▒░█░    ░▓▒░  
+    ░██▓█░░▓░█▒ ▒▒░▒▒▒ ░▓▓▒ ░▓░   ░▒▓░  
+     ░███░▓░▓█░ ▒▒  ░▒  ▒▒▓░████▒▒██░   
+     ░███░▓░░█░ ▒▒  ░▒  ░▒█░▓░░ █▒▒██▓  
+     ░███░▓░▒▓  ▒▒ ░▓░░░ ░█░░ ░░███▒░░  
+     ░███░░█▓▒  ▒▒░▒  ░░ ░█▒  ▓░██▓░    
+     ░█▓██▓░▓░░░▒▓▒░  ▒░  ▓▓█░▓░██▒     
+     ░█░    █░░░      ▒▒░░▒▒░▒█▒█▓      
+     ░█░   ░█░▒░░░    ▓▒░░░▓  ░▒░░      
+     ░█░   ▓▓░▓░▒░    ▓░░░░█░           
+     ░█░  ░█░▒▓░█░    ▓░░▒ ▓▓░          
+     ░█░  ░▓░▓▒▒▓░░   ▓░░▓ ░█░          
+     ░█░  ▓░░█░█▒░▒   ▓░░█░ ▓▒          
+     ░█░ ▓▓░▓▒▒█ ░▓   ▓▒ ▒▓░░█░         
+     ░█░░█░▒█░█░ ▒▓   ▒▓ ░█░ ▒█░        
+     ░█░█▓▓█░█▓░░█▒   ░█░ ░█▒▓█▒        
+      ▒░  ░░▓████████████▓▒░           )ART";
+
+
+ const std::string IOHandler::necromancer = R"ART(
+███████████████████████████████▓▒▒▒▒████
+█████████████▓▒░░░▒▓████████▓░▓█████▓░▓█
+██████████░ ▓██  ████▒ ▓████▒▓█▓███▓██ █
+████████░▒███████████░░▓ ▓██▒░ █░░░▓░░░█
+███████ █████▓░░▓██████░░▒░█▒▓██░ ░▓█▓░█
+██████ ████▒░▓█░░░▓█████▓▓▒▒█▒░▓ ░░▒░▒██
+█████▓▒███▓▒░░▓████░ ▒████▓░██▓ ▓▓▓░▒███
+█████▒▒██ ░▓██████████ ░ █▓░████ █▒▒████
+█████▒▒█░▒▒▒██████████ █ █▓░████ █▒▒████
+█████▒▒█░▒▓▒█████████▓░█ █▓░████ █▒▒████
+█████▒▒█░▓█▒▒███████▓░██ █▓░████ █▒▒████
+█████░▓█░▓██▓░▒███▓ ▒███ ██▒▓███ █▒▒████
+███▒░███░▓███░▓█▓█▓▒████ ███▒ ██ █▒▒████
+██▒▓████░▓███░▓████▒████ █████ █ █▒▒████
+██ ▒██▒░░▓███░ ▒▒▒░░████ ▓░███ ▒ █▒▒████
+██░▒░▒██ ▓███░▓████▒████ ▒█▓░▒ ▓ █▒▒████
+███░▓███░▓███░▓████▒████ ████░▒█ █▒▒████
+███▒ ░██░▓███░▓████▒████ ██▓  ██ █▒▒████
+████▒░░ ░▒███░▓████▒████ ▒ ░░███ █▒▒████
+███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓█████▒▒▒█████)ART";
+
+const std::string IOHandler::assassin = R"ART(
+                 ▒██▓░                  
+   ░█          ████████▓                
+     █        ██████████▒      ▓█░      
+     █▓▒     ░███▓███████     ░█░       
+     █  █░   ▓██▓████████    ░██▒       
+     ▒▒  ░▓  ▒█▓█████████   ░▓█▒        
+      █░   ▓▒ █ ▒▓███▓ ▒█  ███          
+       █     ▓█▒███████▒▓▒▓██░          
+       ░█  ██ ▓████████▓▒░█▒            
+         ░████▒░███████ ████▓           
+         ███████░░███ ███████░          
+         ███▓█████░█▓████▒███▓          
+        ░███░███░░███ ███▒████          
+        ▒▒▒▓ ▓ ▓███████░▒░▒▓▓▓          
+        ████░▒▓▓▓▓▓▓█▓▓▓▓░████▓         
+        ████░████████████▒████▓         
+        ████▒████████████▓████▓         
+        ████▓█████▒ ██████████▒         
+         ▒▒░▒█████░ ██████ ▒▓▓██░       
+            ▓█████  ▒█████       ░▒         
+)ART";
 
 const std::string IOHandler::battleBanner = R"ART( ███████████             █████     █████    ████          
 ░░███░░░░░███           ░░███     ░░███    ░░███          
@@ -191,7 +329,7 @@ const std::string IOHandler::battleBanner = R"ART( █████████�
                                                           
 )ART";
 
-void showMessage(const std::string& msg) {
+void IOHandler::showMessage(const std::string& msg) {
     std::cout << msg << std::endl;
 }
 
@@ -295,51 +433,51 @@ void showMenu() {
   std::cout << "\033[6C";
 }
 
-bool characterConfirmation(int type, const std::string& name) {
-  std::string typeStr;
-  switch (type) {
-      case 1: typeStr = "Assassin"; break;
-      case 2: typeStr = "Berserker"; break;
-      case 3: typeStr = "Fighter"; break;
-      case 4: typeStr = "Mage"; break;
-      default: typeStr = "Necromancer"; break;
+bool IOHandler::characterConfirmation(Character* character) {
+  std::string name = character->getName();
+  std::string type = character->getUnitType(); // Assuming getTypeID() returns an integer representing the type
+  std::string style;
+  if (type == "Assassin") {
+      style = IOHandler::assassin;
+  } else if (type == "Berserker") {
+      style = IOHandler::berserker;
+  } else if (type == "Fighter") {
+      style = IOHandler::fighter;
+  } else if (type == "Mage") {
+      style = IOHandler::mage;
+  } else {
+      style = IOHandler::necromancer;
   }
+  int level = character->getLevel();
+  int hp = character->getMaxHealth().calculateValue();
+  int mana = character->getMaxMana().calculateValue();
+  int strength = character->getStats().getStrength().calculateValue();
+  int agility = character->getStats().getAgility().calculateValue();
+  int intelligence = character->getStats().getIntelligence().calculateValue();
 
-  // Buat baris isi
-  std::string namaLine = "Nama : " + name;
-  std::string typeLine = "Type : " + typeStr;
-
-  // Hitung panjang maksimum isi (untuk border dinamis)
-  int contentWidth = std::max(namaLine.length(), typeLine.length());
-  int tableWidth = contentWidth + 4;  // 2 untuk border kiri/kanan, 2 untuk padding
-
-  // Fungsi buat garis horizontal
-  auto horizontal = [&](char left, char mid, char right) {
-      return left + std::string(tableWidth - 2, mid) + right;
-  };
-
-  // Fungsi untuk format baris isi
-  auto padLine = [&](const std::string& line) {
-      int padding = tableWidth - 2 - line.length();
-      return "║ " + line + std::string(padding - 1, ' ') + "║";
-  };
-
-  // Cetak tabel
-  std::cout << horizontal('╔', '═', '╗') << "\n";
   std::string title = "Confirmation (Y/N)";
-  int padLeft = (tableWidth - 2 - title.length()) / 2;
-  int padRight = tableWidth - 2 - title.length() - padLeft;
-  std::cout << "║" << std::string(padLeft, ' ') << title << std::string(padRight, ' ') << "║\n";
-  std::cout << horizontal('╠', '═', '╣') << "\n";
-  std::cout << padLine(namaLine) << "\n";
-  std::cout << padLine(typeLine) << "\n";
-  std::cout << horizontal('╠', '═', '╣') << "\n";
-  std::cout << "║ >" << std::string(tableWidth - 4, ' ') << "║\n";
-  std::cout << horizontal('╚', '═', '╝') << "\n";
+  std::string namaLine = "Nama : " + name;
+  std::string typeLine = "Type : " + type;
+  std::string levelLine = "Level : " + std::to_string(level);
+  std::string hpLine = "HP : " + std::to_string(hp);
+  std::string manaLine = "Mana : " + std::to_string(mana);
+  std::string strengthLine = "Strength : " + std::to_string(strength);
+  std::string agilityLine = "Agility : " + std::to_string(agility);
+  std::string intelligenceLine = "Intelligence : " + std::to_string(intelligence);
+  
+  showMessage(style);
 
-  // Posisikan cursor setelah "║ >"
-  std::cout << "\033[2A";                      // Naik 2 baris
-  std::cout << "\033[4C";                      // Geser kanan ke setelah "║ >"
+  cout << "═══════════════════════════════════════" << endl;
+  cout << namaLine << endl;
+  cout << typeLine << endl;
+  cout << levelLine << endl;
+  cout << hpLine << endl;
+  cout << manaLine << endl;
+  cout << strengthLine << endl;
+  cout << agilityLine << endl;
+  cout << intelligenceLine << endl;
+  cout << "═══════════════════════════════════════" << endl;
+  std::cout << "Are you sure? (Y/N): ";
 
   std::string confirm;
   std::cin >> confirm;
@@ -388,6 +526,8 @@ int chooseCharacter() {
   std::cin >> characterType;
   return characterType;
 }
+
+
 
 void clearScreen() {
   #ifdef _WIN32
