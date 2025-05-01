@@ -2,19 +2,193 @@
 #define IOHANDLER_HPP
 #include <string>
 #include <iostream>
+
+#include <vector>
+
+#pragma once
+#include <iomanip>
+
+// Contoh penggung
+// #include "menu.hpp"
+// #include <iostream>
+
+// int main() {
+//     std::vector<std::string> options = {"Start", "Load", "Settings", "Quit"};
+//     int choice = cli_menu::runMenu(options, "Main Menu");
+//     std::cout << "You chose: " << options[choice] << "\n";
+//     return 0;
+// }
+
+#ifdef _WIN32
+    #include <conio.h>
+    #include <windows.h>
+#else
+    #include <termios.h>
+    #include <unistd.h>
+#endif
+
+namespace cli_menu {
+
+#ifdef _WIN32
+HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+void setColor(bool selected) {
+    if (selected)
+        SetConsoleTextAttribute(hConsole, BACKGROUND_BLUE | FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
+    else
+        SetConsoleTextAttribute(hConsole, FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+}
+void resetColor() {
+    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+}
+#else
+void setBufferedInput(bool enable) {
+    static struct termios oldt, newt;
+    if (!enable) {
+        tcgetattr(STDIN_FILENO, &oldt);
+        newt = oldt;
+        newt.c_lflag &= ~(ICANON | ECHO);
+        tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+    } else {
+        tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+    }
+}
+void setColor(bool selected) {
+    if (selected)
+        std::cout << "\033[7m\033[36m";  // inverted + cyan
+    else
+        std::cout << "\033[32m";        // green
+}
+void resetColor() {
+    std::cout << "\033[0m";
+}
+#endif
+
+std::string repeat(const std::string& str, int count) {
+    std::string result;
+    for (int i = 0; i < count; ++i) {
+        result += str;
+    }
+    return result;
+}
+
+int getMaxOptionWidth(const std::vector<std::string>& options) {
+    int maxLen = 0;
+    for (const auto& opt : options)
+        if (opt.length() > maxLen) maxLen = opt.length();
+    return maxLen;
+}
+
+void printMenu(const std::string& title, const std::vector<std::string>& options, int selected) {
+#ifdef _WIN32
+    system("cls");
+#else
+    std::cout << "\033[2J\033[H";
+#endif
+
+    int width = getMaxOptionWidth(options) + 6;
+    int titlePad = (width - title.length()) / 2;
+    std::string top = "╔" + repeat("═", width) + "╗";
+    std::string bottom = "╚" + repeat("═", width) + "╝";
+
+    std::cout << top << "\n";
+    std::cout << "║" << repeat(" ", titlePad) << title << repeat(" ", width - titlePad - title.length()) << "║\n";
+    std::cout << "╠" + repeat("═", width) + "╣\n";
+
+    for (int i = 0; i < options.size(); ++i) {
+        std::string line = "  " + options[i];
+        line += repeat(" ", width - 2 - options[i].length());
+
+        std::cout << "║ ";
+        setColor(i == selected);
+        std::cout << (i == selected ? ">" : " ") << " " << options[i]
+                  << repeat(" ", width - 4 - options[i].length()) << " ";
+        resetColor();
+        std::cout << "║\n";
+    }
+
+    std::cout << bottom << "\n";
+}
+
+char getInput() {
+#ifdef _WIN32
+    return _getch();
+#else
+    char ch;
+    read(STDIN_FILENO, &ch, 1);
+    return ch;
+#endif
+}
+
+int runMenu(const std::vector<std::string>& options, const std::string& title = "Menu") {
+    int selected = 0;
+
+#ifndef _WIN32
+    setBufferedInput(false);
+#endif
+
+    while (true) {
+        printMenu(title, options, selected);
+        char ch = getInput();
+
+#ifdef _WIN32
+        if (ch == -32) {
+            char arrow = _getch();
+            if (arrow == 72) selected = (selected - 1 + options.size()) % options.size(); // Up
+            if (arrow == 80) selected = (selected + 1) % options.size(); // Down
+        } else if (ch == 13) {
+            break; // Enter
+        }
+#else
+        if (ch == '\033') {
+            char seq[2];
+            read(STDIN_FILENO, &seq[0], 1);
+            read(STDIN_FILENO, &seq[1], 1);
+            if (seq[0] == '[') {
+                if (seq[1] == 'A') selected = (selected - 1 + options.size()) % options.size(); // Up
+                if (seq[1] == 'B') selected = (selected + 1) % options.size(); // Down
+            }
+        } else if (ch == '\n') {
+            break;
+        }
+#endif
+    }
+
+#ifndef _WIN32
+    setBufferedInput(true);
+    std::cout << "\033[2J\033[H";
+#else
+    system("cls");
+    resetColor();
+#endif
+
+    return selected;
+}
+
+}
 using namespace std;
 
 class IOHandler {
     public:
-        virtual std::string getPlayerInput() = 0;
-        virtual void showMessage(const std::string& msg) = 0;
-        virtual ~IOHandler() = default;
         static const std::string musuh;
         static const std::string title;
         static const std::string newCharacter;
         static const std::string lore;
         static const std::string exitScreen;
+        static const std::string battleBanner;
 };
+
+const std::string IOHandler::battleBanner = R"ART( ███████████             █████     █████    ████          
+░░███░░░░░███           ░░███     ░░███    ░░███          
+ ░███    ░███  ██████   ███████   ███████   ░███   ██████ 
+ ░██████████  ░░░░░███ ░░░███░   ░░░███░    ░███  ███░░███
+ ░███░░░░░███  ███████   ░███      ░███     ░███ ░███████ 
+ ░███    ░███ ███░░███   ░███ ███  ░███ ███ ░███ ░███░░░  
+ ███████████ ░░████████  ░░█████   ░░█████  █████░░██████ 
+░░░░░░░░░░░   ░░░░░░░░    ░░░░░     ░░░░░  ░░░░░  ░░░░░░  
+                                                          
+                                                          
+)ART";
 
 void showMessage(const std::string& msg) {
     std::cout << msg << std::endl;
@@ -67,7 +241,7 @@ const std::string IOHandler::title = R"(
 ╚═════╝ ╚═╝  ╚═╝   ╚═╝    ╚═════╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
 )";
 
-const std::string IOHandler::title = R"( 
+const std::string IOHandler::newCharacter = R"( 
  ██████╗██████╗ ███████╗ █████╗ ████████╗███████╗    ███╗   ██╗███████╗██╗    ██╗     ██████╗██╗  ██╗ █████╗ ██████╗  █████╗  ██████╗████████╗███████╗██████╗ 
 ██╔════╝██╔══██╗██╔════╝██╔══██╗╚══██╔══╝██╔════╝    ████╗  ██║██╔════╝██║    ██║    ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔══██╗██╔════╝╚══██╔══╝██╔════╝██╔══██╗
 ██║     ██████╔╝█████╗  ███████║   ██║   █████╗      ██╔██╗ ██║█████╗  ██║ █╗ ██║    ██║     ███████║███████║██████╔╝███████║██║        ██║   █████╗  ██████╔╝

@@ -15,10 +15,11 @@
 #include <string>
 #include <chrono>
 #include <thread>
+#include "../include/ui/IOHandler.hpp"
+
 using namespace std;
 
 Character* createCharacter() {
-    int characterType;
     int characterType = chooseCharacter();
     string name = inputName();
     if (characterType == 1) {
@@ -35,6 +36,10 @@ Character* createCharacter() {
     return nullptr;
 }
 
+void lore() {
+    cout << "Dunia kini dihantui oleh gate-gate muncul di Ketalen, Fajar sang Pecundang melarikan diri dan tidak mau melindungi kota. Kini tersisa Bayu seorang diri berusaha melindungi warga Rohingya. Bayu harus mencegah terjadinya dungeon break agar kota tidak dipenuhi seisi monster. Oleh karena itu, Bayu harus memasuki satu persatu dungeon yang muncul serta menghabisi seluruh musuh di dalamnya. Kisah bayu sang pahlawan dimulai di sini!" << endl;
+}
+
 int main() {
     EffectFactory::registerEffectFromFile("data/effects.txt");
     SkillRegistry::registerSkillFromFile("data/skills.txt");
@@ -46,6 +51,9 @@ int main() {
 
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
+
+    lore();
+    printWelcome();
 
     clearScreen();
     showMessage(IOHandler::title);
@@ -77,6 +85,10 @@ int main() {
                 showMessage("Invalid command. Please try again.\n");
                 continue;
         }
+
+        std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. ???????"};
+        int choice = cli_menu::runMenu(options, "Main Menu");
+        std::cout << "You chose: " << options[choice] << "\n";
 
         break; // jika case valid (1/2), keluar loop
     }
