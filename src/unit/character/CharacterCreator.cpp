@@ -1,10 +1,10 @@
-#include "../../include/unit/character/CharacterCreator.hpp"
+#include "../../../include/unit/character/CharacterCreator.hpp"
 
 unique_ptr<Character> createCharacterFromFile(const string& filePath) {
     FileReader reader(filePath);
 
     string name, characterType;
-    int level, maxHealth, maxMana, healthRegen, manaRegen, healthRegen, manaRegen, attackDamage, str, dex, intel, exp, mastery, gold, expToLevelUp;
+    int level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, str, dex, intel, exp, mastery, gold, expToLevelUp;
     float defense;
     while (true) {
         bool valid = reader.getNextQuotedString(name);
