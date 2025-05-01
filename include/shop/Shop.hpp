@@ -14,6 +14,7 @@
 #include "../config/FileReader.hpp"
 #include "../items/ItemFactory.hpp"
 #include "ShopException.hpp"
+#include "../config/ConfigExceptions.hpp"
 
 class Shop {
 private:
@@ -42,6 +43,7 @@ public:
     int calculatePrice(const Item& item) const; 
     void loadShop();
     void addStock(Item* item, int amount);
+    int calculateStats(int baseDamage, string rarity) const;
     
 };
 

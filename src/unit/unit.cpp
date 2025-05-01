@@ -105,27 +105,27 @@ int Unit::getCurrentMana() {
     return this->currentMana;
 }
 
-Attribute<int> Unit::getMaxHealth() {
+Attribute<int>& Unit::getMaxHealth() {
     return this->maxHealth;
 }
 
-Attribute<int> Unit::getHealthRegen() {
+Attribute<int>& Unit::getHealthRegen() {
     return this->healthRegen;
 }
 
-Attribute<int> Unit::getMaxMana() {
+Attribute<int>& Unit::getMaxMana() {
     return this->maxMana;
 }
 
-Attribute<int> Unit::getManaRegen() {
+Attribute<int>& Unit::getManaRegen() {
     return this->manaRegen;
 }
 
-Attribute<float> Unit::getDefense() {
+Attribute<float>& Unit::getDefense() {
     return this->defense;
 }
 
-Attribute<int> Unit::getattackDamage()  {
+Attribute<int>& Unit::getattackDamage()  {
     return this->attackDamage;
 }
 

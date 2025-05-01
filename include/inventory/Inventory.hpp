@@ -43,9 +43,14 @@ class Inventory {
         void displayBackpack() const;
         void displayEquipment() const;
         void setCharacter(Character* character) { this->character = character; }  // Setter untuk karakter
+        Item* searchItem(const std::string& itemID, string rarity) const;  // Mencari item berdasarkan ID
+        void getItemInfo(const std::string& itemID) const;  // Menampilkan informasi item berdasarkan ID
+        Item* getItemFromRowCol(int row, int col) const;  // Menampilkan item berdasarkan baris dan kolom
         
         void loadInventory();  // Load inventory dari file
         void loadEquipment();  // Load equipment dari file
         void setInventoryElement(int row, int col, Item* item, int amount);
+        Item* getUnequippedItemFromEquipment(string equipmentType) const;
+        int getItemAmount(int row, int col) const;
 };
 #endif

@@ -6,7 +6,12 @@ Armor::Armor(const std::string& id, const std::string& name, const std::string& 
 }
 
 // Item object copying
-Armor::Armor(const Armor& other) : Item(other) {}
+Armor::Armor(const Armor& other) : Item(other) {
+    this->armorType = other.armorType;
+    this->base_defense = other.base_defense;
+    this->perishable = other.perishable;
+    this->durability = other.durability;
+}
 Armor& Armor::operator=(const Armor& other) {
     if (this != &other) {
         this->itemID = other.itemID;

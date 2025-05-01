@@ -1,5 +1,4 @@
 #include "../../include/shop/Shop.hpp"
-#include "../../include/config/ConfigExceptions.hpp"
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
@@ -56,26 +55,7 @@ void Shop::loadFromFile(const std::string& filePath) {
 }
 
 void Shop::restock() {
-    // // for (const auto& pair : Item::itemDatabase){
-    //     // Item* item = pair.second;
-    //     // to be continued 
-    // weaponStocks.clear();
-    // armorStocks.clear();
-    // potionStocks.clear();
-    // pendantStocks.clear();
-
-    // // tes
-    // weaponStocks[new Weapon("SWO","Sword", 'C',200)] = 5;
-    // weaponStocks[new Weapon("BOW","Bow", 'B',100)] = 3;
-    // weaponStocks[new Weapon("DAG","Dagger", 'A',500)] = 2;
-
-    // armorStocks[new Armor("HMT","Helmet", 'C',0,0,{},"Head")] = 65;
-    // armorStocks[new Armor("CPT","Chestplate", 'B',0,0,{},"Chest")] = 3;
-
-    // potionStocks[new Potion("HPO","Health Potion", 'C',0)] = 10;
-    // potionStocks[new Potion("MPO","Mana Potion", 'C',0)] = 8;
-
-    // pendantStocks[new Pendant("AOS","Amulet of Strength", 'A',0)] = 2;
+    loadFromFile("data/shop.txt");
 }
 
 
@@ -93,6 +73,16 @@ int Shop::calculatePrice(const Item& item) const {
 
     return basePrice * rarityFactor;
 }
+int Shop::calculateStats(int baseStat, string rarity) const {
+    int rarityFactor = 1;
+    if (rarity == "D") rarityFactor = 1.2;
+    else if (rarity == "C") rarityFactor = 1.5;
+    else if (rarity == "B") rarityFactor = 2;
+    else if (rarity == "A") rarityFactor = 3;
+    else if (rarity == "S") rarityFactor = 6;
+
+    return baseStat * rarityFactor;
+}
 
 void Shop::buyItem(Character& player,string itemID, string rarity,Inventory& playerInventory, int amount) {
     Item* item = nullptr;
@@ -102,11 +92,36 @@ void Shop::buyItem(Character& player,string itemID, string rarity,Inventory& pla
             break;
         }
     }
+    if (item == nullptr) {
+        for (const auto& pair : armorStocks) {
+            if (pair.first->getId() == itemID && pair.first->getRarity() == rarity) {
+                item = pair.first;
+                break;
+            }
+        }
+    }
+    if (item == nullptr) {
+        for (const auto& pair : potionStocks) {
+            if (pair.first->getId() == itemID && pair.first->getRarity() == rarity) {
+                item = pair.first;
+                break;
+            }
+        }
+    }
+    if (item == nullptr) {
+        for (const auto& pair : pendantStocks) {
+            if (pair.first->getId() == itemID && pair.first->getRarity() == rarity) {
+                item = pair.first;
+                break;
+            }
+        }
+    }
     if (item != nullptr) {
         int price = calculatePrice(*item) * amount;
     }
     else {
-        throw InvalidItemException(itemID);
+        std::cout << "masuk sini\n";
+        throw InvalidItemException("Item not found in shop.");
     }
 
     std::map<Item*, int>* stockMap = nullptr;
@@ -149,7 +164,7 @@ void Shop::sellItem(Character& player,string itemID, Inventory& playerInventory,
         }
     }
     if (item == nullptr) {
-        throw InvalidItemException(itemID);
+        throw InvalidItemException("Item not found in inventory.");
     }
     int price = calculatePrice(*item);
     int sellPrice = static_cast<int>(price * 0.7) * amount;
@@ -167,123 +182,93 @@ void Shop::sellItem(Character& player,string itemID, Inventory& playerInventory,
     // playerInventory.addGold(sellPrice);
     std::cout << "Sold " << amount << "x " << item->getName() << " for " << sellPrice << " gold." << std::endl;
 
-    // Tambahkan ke stok toko (gausah ditambah cik)
-    // if (const Weapon* w = dynamic_cast<const Weapon*>(&item)) {
-    //     // Find matching weapon in stockmap
-    //     for (auto& [itemPtr, stock] : weaponStocks) {
-    //         if (itemPtr->getId() == w->getId()) {
-    //             weaponStocks[itemPtr] += amount;
-    //             break;
-    //         }
-    //     }
-    // } else if (const Armor* a = dynamic_cast<const Armor*>(&item)) {
-    //     for (auto& [itemPtr, stock] : armorStocks) {
-    //         if (itemPtr->getId() == a->getId()) {
-    //             armorStocks[itemPtr] += amount;
-    //             break;
-    //         }
-    //     }
-    // } else if (const Potion* p = dynamic_cast<const Potion*>(&item)) {
-    //     for (auto& [itemPtr, stock] : potionStocks) {
-    //         if (itemPtr->getId() == p->getId()) {
-    //             potionStocks[itemPtr] += amount;
-    //             break;
-    //         }
-    //     }
-    // } else if (const Pendant* pd = dynamic_cast<const Pendant*>(&item)) {
-    //     for (auto& [itemPtr, stock] : pendantStocks) {
-    //         if (itemPtr->getId() == pd->getId()) {
-    //             pendantStocks[itemPtr] += amount;
-    //             break;
-    //         }
-    //     }
-    // }
+   
 }
 
 
 void Shop::display(const std::string& type) const {
     int boxWidth = 36;
+    int index = 1;
+
+    auto printItemBox = [&](Item* item, const std::vector<std::pair<std::string, std::string>>& attributes, int stock) {
+        // Tampilkan nomor di tengah atas
+        std::string numberTag = "[" + std::to_string(index) + "]";
+        int totalPadding = boxWidth - numberTag.size();
+        int leftPadding = totalPadding / 2;
+        int rightPadding = totalPadding - leftPadding;
+        std::cout << std::string(leftPadding, ' ') << numberTag << std::string(rightPadding, ' ') << "\n";
+
+        // Garis atas box
+        std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
+
+        auto printLine = [&](const std::string& label, const std::string& value) {
+            std::string content = "| " + label + ": " + value;
+            int padding = boxWidth - 1 - content.length(); // 1 untuk '|'
+            if (padding < 0) padding = 0;
+            std::cout << content << std::string(padding, ' ') << "|\n";
+        };
+
+        // Isi box
+        for (const auto& [label, value] : attributes) {
+            printLine(label, value);
+        }
+
+        printLine("Stock", std::to_string(stock));
+        std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
+
+        index++;
+    };
+
     if (type == "Weapon") {
         for (const auto& [weaponPtr, qty] : weaponStocks) {
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
-        
-            auto printLine = [&](const std::string& label, const std::string& value) {
-                std::string content = "| " + label + ": " + value;
-                int padding = boxWidth - 1 - content.length(); // 1 untuk '|'
-                if (padding < 0) padding = 0;
-                std::cout << content << std::string(padding, ' ') << "|\n";
+            Weapon* weapon = dynamic_cast<Weapon*>(weaponPtr);
+            std::vector<std::pair<std::string, std::string>> attrs = {
+                {"Name   ", weaponPtr->getName()},
+                {"Item ID", weaponPtr->getId()},
+                {"Rarity ", weaponPtr->getRarity()},
+                {"Damage ", std::to_string(calculateStats(weapon->getBaseDamage(), weaponPtr->getRarity()))},
+                {"Price  ", std::to_string(calculatePrice(*weaponPtr)) + " gold"}
             };
-        
-            printLine("Name    ", weaponPtr->getName());
-            printLine("Item ID ", weaponPtr->getId());
-            printLine("Rarity  ",  weaponPtr->getRarity());
-            printLine("Price   ", std::to_string(calculatePrice(*weaponPtr)) + " gold");
-            printLine("Stock   ", std::to_string(qty));
-        
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
+            printItemBox(weaponPtr, attrs, qty);
         }
     } else if (type == "Armor") {
         for (const auto& [armorPtr, qty] : armorStocks) {
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
-        
-            auto printLine = [&](const std::string& label, const std::string& value) {
-                std::string content = "| " + label + ": " + value;
-                int padding = boxWidth - 1 - content.length(); // 1 untuk '|'
-                if (padding < 0) padding = 0;
-                std::cout << content << std::string(padding, ' ') << "|\n";
+            Armor* armor = dynamic_cast<Armor*>(armorPtr);
+            std::vector<std::pair<std::string, std::string>> attrs = {
+                {"Name   ", armorPtr->getName()},
+                {"Item ID", armorPtr->getId()},
+                {"Rarity ", armorPtr->getRarity()},
+                {"Defense", std::to_string(calculateStats(armor->getBaseDefense(), armorPtr->getRarity()))},
+                {"Price  ", std::to_string(calculatePrice(*armorPtr)) + " gold"}
             };
-        
-            printLine("Name    ", armorPtr->getName());
-            printLine("Item ID ", armorPtr->getId());
-            printLine("Rarity  ", armorPtr->getRarity());
-            printLine("Price   ", std::to_string(calculatePrice(*armorPtr)) + " gold");
-            printLine("Stock   ", std::to_string(qty));
-
-        
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
+            printItemBox(armorPtr, attrs, qty);
         }
     } else if (type == "Potion") {
         for (const auto& [potionPtr, qty] : potionStocks) {
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
-        
-            auto printLine = [&](const std::string& label, const std::string& value) {
-                std::string content = "| " + label + ": " + value;
-                int padding = boxWidth - 1 - content.length(); // 1 untuk '|'
-                if (padding < 0) padding = 0;
-                std::cout << content << std::string(padding, ' ') << "|\n";
+            std::vector<std::pair<std::string, std::string>> attrs = {
+                {"Name   ", potionPtr->getName()},
+                {"Item ID", potionPtr->getId()},
+                {"Rarity ", potionPtr->getRarity()},
+                {"Price  ", std::to_string(calculatePrice(*potionPtr)) + " gold"}
             };
-        
-            printLine("Name    ", potionPtr->getName());
-            printLine("Item ID ", potionPtr->getId());
-            printLine("Rarity  ", potionPtr->getRarity());
-            printLine("Price   ", std::to_string(calculatePrice(*potionPtr)) + " gold");
-            printLine("Stock   ", std::to_string(qty));
-        
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
+            printItemBox(potionPtr, attrs, qty);
         }
     } else if (type == "Pendant") {
         for (const auto& [pendantPtr, qty] : pendantStocks) {
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
-        
-            auto printLine = [&](const std::string& label, const std::string& value) {
-                std::string content = "| " + label + ": " + value;
-                int padding = boxWidth - 1 - content.length(); // 1 untuk '|'
-                if (padding < 0) padding = 0;
-                std::cout << content << std::string(padding, ' ') << "|\n";
+            std::vector<std::pair<std::string, std::string>> attrs = {
+                {"Name   ", pendantPtr->getName()},
+                {"Item ID", pendantPtr->getId()},
+                {"Rarity ", pendantPtr->getRarity()},
+                {"Price  ", std::to_string(calculatePrice(*pendantPtr)) + " gold"}
             };
-        
-            printLine("Name    ", pendantPtr->getName());
-            printLine("Item ID ", pendantPtr->getId());
-            printLine("Rarity  ", pendantPtr->getRarity());
-            printLine("Price   ", std::to_string(calculatePrice(*pendantPtr)) + " gold");
-            printLine("Stock   ", std::to_string(qty));
-        
-            std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
+            printItemBox(pendantPtr, attrs, qty);
         }
     } else {
         std::cout << "Unknown type!" << std::endl;
     }
 }
+
+
 void Shop::addStock(Item* item, int amount) {
     if (dynamic_cast<Weapon*>(item)) {
         for (auto& [itemPtr, stock] : weaponStocks) {

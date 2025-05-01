@@ -77,7 +77,7 @@ void Inventory::add(Item* item, int amount) {
     int remaining = amount;
 
     for (auto& slot : backpack) {
-        if (slot.first != nullptr && slot.first->getId() == item->getId()) {
+        if (slot.first != nullptr && slot.first->getId() == item->getId() && slot.first->getRarity() == item->getRarity()) {
             int space = 64 - slot.second;
             if (space > 0) {
                 int toAdd = std::min(space, remaining);
@@ -106,7 +106,7 @@ void Inventory::remove(Item* item, int amount) {
 
     // Temukan semua slot yang cocok dan hitung total
     for (auto& pair : backpack) {
-        if (pair.first != nullptr && pair.first->getId() == item->getId()) {
+        if (pair.first != nullptr && pair.first->getId() == item->getId()&& pair.first->getRarity() == item->getRarity()) {
             matchingSlots.push_back(&pair);
             totalAvailable += pair.second;
         }
@@ -151,6 +151,9 @@ void Inventory::remove(Item* item, int amount) {
 // Menambahkan item ke perlengkapan (equip) pemain
 void Inventory::equip(Item* item) {
     if (dynamic_cast<Weapon*>(item)) {
+        if (weapon != nullptr) {
+            unequip(weapon); // Jika sudah ada senjata, unequip dulu
+        }
         weapon = dynamic_cast<Weapon*>(item);
         character->getattackDamage().addBonus("weapon", weapon->getBaseDamage());
         for (const auto& effect : weapon->getEffects()) {
@@ -159,21 +162,34 @@ void Inventory::equip(Item* item) {
         std::cout << "Equipped " << item->getName() << " as weapon.\n";
     } else if (dynamic_cast<Armor*>(item)) {
         Armor* armorItem = dynamic_cast<Armor*>(item);
+        std::cout<<"Armor type: " << armorItem->getArmorType() << std::endl;
         character->getDefense().addBonus(armorItem->getArmorType(), armorItem->getBaseDefense());
         for (const auto& effect : armorItem->getEffects()) {
             character->addEffect(effect); // Tambahkan semua efek dari armor
         }
-        if (armorItem->getArmorType() == "Head") {
+        if (armorItem->getArmorType() == "Helmet") {
+            if (headArmor != nullptr) {
+                unequip(headArmor); // Jika sudah ada armor kepala, unequip dulu
+            }
             headArmor = armorItem;
             std::cout << "Equipped " << item->getName() << " as head armor.\n";
-        } else if (armorItem->getArmorType() == "Chest") {
+        } else if (armorItem->getArmorType() == "Chestplate") {
+            if (chestArmor != nullptr) {
+                unequip(chestArmor); // Jika sudah ada armor tubuh, unequip dulu
+            }
             chestArmor = armorItem;
             std::cout << "Equipped " << item->getName() << " as chest armor.\n";
-        } else if (armorItem->getArmorType() == "Leg") {
+        } else if (armorItem->getArmorType() == "Legging") {
+            if (legArmor != nullptr) {
+                unequip(legArmor); // Jika sudah ada armor kaki, unequip dulu
+            }
             legArmor = armorItem;
             std::cout << "Equipped " << item->getName() << " as leg armor.\n";
         }
     } else if (dynamic_cast<Pendant*>(item)) {
+        if (pendant != nullptr) {
+            unequip(pendant); // Jika sudah ada pendant, unequip dulu
+        }
         pendant = dynamic_cast<Pendant*>(item);
         for (const auto& effect : pendant->getEffects()) {
             character->addEffect(effect); // Tambahkan semua efek dari pendant
@@ -279,17 +295,17 @@ void Inventory::displayEquipment() const {
     else std::cout << "-";
     std::cout << "\n";
 
-    std::cout << "Armor (Kepala) : ";
+    std::cout << "Helmet         : ";
     if (headArmor) std::cout << headArmor->getName();
     else std::cout << "-";
     std::cout << "\n";
 
-    std::cout << "Armor (Badan)  : ";
+    std::cout << "Chestplate     : ";
     if (chestArmor) std::cout << chestArmor->getName();
     else std::cout << "-";
     std::cout << "\n";
 
-    std::cout << "Armor (Kaki)   : ";
+    std::cout << "Leggings       : ";
     if (legArmor) std::cout << legArmor->getName();
     else std::cout << "-";
     std::cout << "\n";
@@ -304,4 +320,50 @@ void  Inventory::setInventoryElement(int row, int col, Item* item, int amount) {
         throw InventoryException("Invalid row or column index.");
     }
     backpack[row * 8 + col] = {item, amount};
+}
+Item* Inventory::searchItem(const std::string& itemID, string rarity) const {
+    for (const auto& pair : backpack) {
+        if (pair.first != nullptr && pair.first->getId() == itemID && pair.first->getRarity() == rarity) {
+            return pair.first;
+        }
+    }
+    return nullptr;
+}
+void Inventory::getItemInfo(const std::string& itemID) const {
+    for (const auto& pair : backpack) {
+        if (pair.first != nullptr && pair.first->getId() == itemID) {
+            cout << "Item ID: " << pair.first->getId() << "\n";
+            cout << "Name: " << pair.first->getName() << "\n";
+            cout << "Rarity: " << pair.first->getRarity() << "\n";
+            return;
+        }
+    }
+    throw InventoryItemNotFoundException(itemID);
+}
+Item* Inventory::getItemFromRowCol(int row, int col) const {
+    if (row < 0 || row >= 4 || col < 0 || col >= 8) {
+        return nullptr; // Invalid row or column
+    }
+    return backpack[row * 8 + col].first;
+}
+Item* Inventory::getUnequippedItemFromEquipment(string equipmentType) const {
+    if (equipmentType == "Weapon") {
+        return weapon;
+    } else if (equipmentType == "Armor") {
+        return headArmor;
+    } else if (equipmentType == "Leg") {
+        return legArmor;
+    } else if (equipmentType == "Chest") {
+        return chestArmor;
+    } 
+    else if (equipmentType == "Pendant") {
+        return pendant;
+    }
+    return nullptr;
+}
+int Inventory::getItemAmount(int row, int col) const {
+    if (row < 0 || row >= 4 || col < 0 || col >= 8) {
+        throw InventoryException("Invalid row or column index.");
+    }
+    return backpack[row * 8 + col].second;
 }

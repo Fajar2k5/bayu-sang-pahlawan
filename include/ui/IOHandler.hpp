@@ -756,5 +756,26 @@ void clearScreen() {
       system("clear"); // Unix/Linux/macOS
   #endif
   }
-
+int shopMenu () {
+    std::cout << R"(
+        ╔════════════════════════════════╗
+        ║             SHOP               ║
+        ╠════════════════════════════════╣
+        ║  1. Weapon                     ║
+        ║  2. Armor                      ║
+        ║  3. Potion                     ║
+        ║  4. Pendant                    ║
+        ║  5. Sell Item                  ║
+        ║  6. Return                     ║
+        ╠════════════════════════════════╣
+        ║ >                              ║
+        ╚════════════════════════════════╝
+      )";
+      std::cout << "\033[2A";
+      std::cout << "\033[6C";
+      int shopChoice;
+      std::cin >> shopChoice;
+      std::cout << "\n\n";
+      return shopChoice;
+}
 #endif
