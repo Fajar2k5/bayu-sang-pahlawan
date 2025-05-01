@@ -93,12 +93,19 @@ int Shop::calculatePrice(const Item& item) const {
     return basePrice * rarityFactor;
 }
 
-void Shop::buyItem(Character& player,Item* item, Inventory& playerInventory, int amount) {
-    int price = calculatePrice(*item) * amount;
-
-    if (player.getGold() < price) {
-        std::cout << "Not enough gold to buy " << amount << "x " << item->getName() << "." << std::endl;
-        return;
+void Shop::buyItem(Character& player,string itemID, string rarity,Inventory& playerInventory, int amount) {
+    Item* item = nullptr;
+    for (const auto& pair : weaponStocks) {
+        if (pair.first->getId() == itemID && pair.first->getRarity() == rarity) {
+            item = pair.first;
+            break;
+        }
+    }
+    if (item != nullptr) {
+        int price = calculatePrice(*item) * amount;
+    }
+    else {
+        throw InvalidItemException(itemID);
     }
 
     std::map<Item*, int>* stockMap = nullptr;
@@ -111,7 +118,14 @@ void Shop::buyItem(Character& player,Item* item, Inventory& playerInventory, int
     if (stockMap) {
         auto it = stockMap->find(item);
         if (it != stockMap->end() && it->second >= amount) {
+            if (amount > stockMap->at(item)) {
+                throw InsufficientStockException(item->getName(), amount);
+            }
             (*stockMap)[item] -= amount;
+            int price = calculatePrice(*item) * amount;
+            if (player.getGold() < price) {
+                throw InsufficientGoldException();
+            }
             player.removeGold(price);
             playerInventory.add(item, amount);
             std::cout << "Bought " << std::min(amount,64) << "x " << item->getName() << " for " << price << " gold." << std::endl;
@@ -125,22 +139,32 @@ void Shop::buyItem(Character& player,Item* item, Inventory& playerInventory, int
 
 
 
-void Shop::sellItem(Character& player,const Item& item, Inventory& playerInventory, int amount) {
-    int price = calculatePrice(item);
+void Shop::sellItem(Character& player,string itemID, Inventory& playerInventory, int amount) {
+    Item* item = nullptr;
+    for (const auto& pair : playerInventory.backpack) {
+        if (pair.first != nullptr && pair.first->getId() == itemID) {
+            item = pair.first;
+            break;
+        }
+    }
+    if (item == nullptr) {
+        throw InvalidItemException(itemID);
+    }
+    int price = calculatePrice(*item);
     int sellPrice = static_cast<int>(price * 0.7) * amount;
 
 
     // Cek apakah player punya cukup item
-    if (!playerInventory.checkExist(const_cast<Item*>(&item), amount)) {
-        std::cout << "You don't have enough of " << item.getName() << " to sell.\n";
+    if (!playerInventory.checkExist((item), amount)) {
+        std::cout << "You don't have enough of " << item->getName() << " to sell.\n";
         return;
     }
     player.addGold(sellPrice);
 
-    playerInventory.remove(const_cast<Item*>(&item), amount);
+    playerInventory.remove((item), amount);
     // add gold di character
     // playerInventory.addGold(sellPrice);
-    std::cout << "Sold " << amount << "x " << item.getName() << " for " << sellPrice << " gold." << std::endl;
+    std::cout << "Sold " << amount << "x " << item->getName() << " for " << sellPrice << " gold." << std::endl;
 
     // Tambahkan ke stok toko (gausah ditambah cik)
     // if (const Weapon* w = dynamic_cast<const Weapon*>(&item)) {
@@ -189,10 +213,11 @@ void Shop::display(const std::string& type) const {
                 std::cout << content << std::string(padding, ' ') << "|\n";
             };
         
-            printLine("Name  ", weaponPtr->getName());
-            printLine("Rarity",  weaponPtr->getRarity());
-            printLine("Price ", std::to_string(calculatePrice(*weaponPtr)) + " gold");
-            printLine("Stock ", std::to_string(qty));
+            printLine("Name    ", weaponPtr->getName());
+            printLine("Item ID ", weaponPtr->getId());
+            printLine("Rarity  ",  weaponPtr->getRarity());
+            printLine("Price   ", std::to_string(calculatePrice(*weaponPtr)) + " gold");
+            printLine("Stock   ", std::to_string(qty));
         
             std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
         }
@@ -207,10 +232,12 @@ void Shop::display(const std::string& type) const {
                 std::cout << content << std::string(padding, ' ') << "|\n";
             };
         
-            printLine("Name  ", armorPtr->getName());
-            printLine("Rarity", armorPtr->getRarity());
-            printLine("Price ", std::to_string(calculatePrice(*armorPtr)) + " gold");
-            printLine("Stock ", std::to_string(qty));
+            printLine("Name    ", armorPtr->getName());
+            printLine("Item ID ", armorPtr->getId());
+            printLine("Rarity  ", armorPtr->getRarity());
+            printLine("Price   ", std::to_string(calculatePrice(*armorPtr)) + " gold");
+            printLine("Stock   ", std::to_string(qty));
+
         
             std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
         }
@@ -225,10 +252,11 @@ void Shop::display(const std::string& type) const {
                 std::cout << content << std::string(padding, ' ') << "|\n";
             };
         
-            printLine("Name  ", potionPtr->getName());
-            printLine("Rarity", potionPtr->getRarity());
-            printLine("Price ", std::to_string(calculatePrice(*potionPtr)) + " gold");
-            printLine("Stock ", std::to_string(qty));
+            printLine("Name    ", potionPtr->getName());
+            printLine("Item ID ", potionPtr->getId());
+            printLine("Rarity  ", potionPtr->getRarity());
+            printLine("Price   ", std::to_string(calculatePrice(*potionPtr)) + " gold");
+            printLine("Stock   ", std::to_string(qty));
         
             std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
         }
@@ -243,10 +271,11 @@ void Shop::display(const std::string& type) const {
                 std::cout << content << std::string(padding, ' ') << "|\n";
             };
         
-            printLine("Name  ", pendantPtr->getName());
-            printLine("Rarity", pendantPtr->getRarity());
-            printLine("Price ", std::to_string(calculatePrice(*pendantPtr)) + " gold");
-            printLine("Stock ", std::to_string(qty));
+            printLine("Name    ", pendantPtr->getName());
+            printLine("Item ID ", pendantPtr->getId());
+            printLine("Rarity  ", pendantPtr->getRarity());
+            printLine("Price   ", std::to_string(calculatePrice(*pendantPtr)) + " gold");
+            printLine("Stock   ", std::to_string(qty));
         
             std::cout << "+" << std::string(boxWidth - 2, '-') << "+\n";
         }
