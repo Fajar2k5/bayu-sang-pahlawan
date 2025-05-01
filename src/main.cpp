@@ -546,11 +546,12 @@ int main() {
                         if (row == "back") {
                             break;
                         }
+                        
+                        int rowInt = std::stoi(row);
                         std::cin >> col;
                         if (col == "back") {
                             break;
                         }
-                        int rowInt = std::stoi(row);
                         int colInt = std::stoi(col);
                         if (rowInt < 0 || rowInt >= 4 || colInt < 0 || colInt >= 8) {
                             throw InventoryException("Invalid row or column index.");
@@ -567,21 +568,24 @@ int main() {
                     } catch (const InventoryException& e) {
                         std::cout << e.what() << std::endl;
                     } 
-                    pressEnterToContinue();
+                    // pressEnterToContinue();
                 } else if (choice == 1) {
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to equip (or type 'back' to return): ";
                         std::string row, col;
                         std::cin >> row;
+                        std::cin >> row;
+                        std::cin >> row;
                         if (row == "back") {
                             break;
                         }
+                        
+                        int rowInt = std::stoi(row);
                         std::cin >> col;
                         if (col == "back") {
                             break;
                         }
-                        int rowInt = std::stoi(row);
                         int colInt = std::stoi(col);
                         if (rowInt < 0 || rowInt >= 4 || colInt < 0 || colInt >= 8) {
                             throw InventoryException("Invalid row or column index.");
@@ -599,7 +603,7 @@ int main() {
                     } catch (const InventoryException& e) {
                         std::cout << e.what() << std::endl;
                     } 
-                    pressEnterToContinue();
+                    // pressEnterToContinue();
                 } else if (choice == 2) {
                     character->getInventory().displayEquipment();
                     std::cout << "Enter the type of item you want to remove (Weapon, Helmet, Chestplate, Leggings, Pendant) or type 'back' to return: ";
@@ -624,7 +628,7 @@ int main() {
                     } catch (const std::invalid_argument&) {
                         std::cout << "Invalid input. Please enter a valid item type.\n";
                     }
-                    pressEnterToContinue();
+                    // pressEnterToContinue();
                 } else if (choice == 3) {
                     character->getInventory().displayBackpack();
                     try {
@@ -634,11 +638,12 @@ int main() {
                         if (row == "back") {
                             break;
                         }
+                        
+                        int rowInt = std::stoi(row);
                         std::cin >> col;
                         if (col == "back") {
                             break;
                         }
-                        int rowInt = std::stoi(row);
                         int colInt = std::stoi(col);
                         if (rowInt < 0 || rowInt >= 4 || colInt < 0 || colInt >= 8) {
                             throw InventoryException("Invalid row or column index.");
@@ -667,14 +672,14 @@ int main() {
                     } catch (const InventoryException& e) {
                         std::cout << e.what() << std::endl;
                     }
-                    pressEnterToContinue();
+                    // pressEnterToContinue();
                 } else if (choice == 4) {
                     break;
 
                 } else {
                     std::cout << "Invalid choice. Please try again.\n";
                 }
-                pressEnterToContinue();
+                // pressEnterToContinue();
             }
          
             }
