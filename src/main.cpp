@@ -22,6 +22,14 @@
 
 using namespace std;
 
+void printAnimated(const std::string& text, int delayMs = 50) {
+    for (char c : text) {
+        std::cout << c << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+    }
+    std::cout << std::endl;
+}
+
 Character* createCharacter() {
     IOHandler::showMessage(IOHandler::newCharacter);
     int characterType = chooseCharacter();
@@ -116,6 +124,8 @@ int main() {
     IOHandler::showMessage(IOHandler::title);
 
     int command;
+    int choice;
+
     while (true) {
         showMenu();
         cin >> command;
@@ -149,10 +159,24 @@ int main() {
         }
 
         std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. ???????"};
-        int choice = cli_menu::runMenu(options, "Main Menu");
+        choice = cli_menu::runMenu(options, "Main Menu");
         std::cout << "You chose: " << options[choice] << "\n";
+        if (choice == 5)
+        {
+            IOHandler::showMessage(IOHandler::berkah);
+            std::string code = inputCodeCheat();
+            // if (code == "Bayu Sang Pahlawan") {
+            // cout << "apalah";
+            clearScreen();
+            printAnimated(IOHandler::bayuSangPahlawan, 1);
+            clearScreen();
+            IOHandler::showMessage(IOHandler::berkah);
+            printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
+            printAnimated("Anda mendapatkan berkah dari Pahlawan Bayu, Sekarang Anda kebal dari serangan musuh", 20); cout << std::endl;
+        }
 
         break; // jika case valid (1/2), keluar loop
     }
+    
     return 0;
 }
