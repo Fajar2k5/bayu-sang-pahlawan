@@ -3,13 +3,44 @@
 #include <string>
 #include <iostream>
 #include <limits>
+#include <queue>
 #include <algorithm>
+#include "../unit/unit.hpp"
+
 #include <vector>
 #include "../unit/character/character.hpp"
 
 #pragma once
 #include <iomanip>
 using namespace std;
+
+class IOHandler {
+    public:
+        static const std::string bayuSangPahlawan;
+        static const std::string musuh;
+        static const std::string title;
+        static const std::string berkah;
+        static const std::string newCharacter;
+        static const std::string skill;
+        static const std::string lore;
+        static const std::string exitScreen;
+        static const std::string battleBanner;
+        static const std::string fighter;
+        static const std::string berserker;
+        static const std::string assassin;
+        static const std::string mage;
+        static const std::string necromancer;
+        static const std::string dungeonBanner;
+        static void showMessage(const std::string& msg);
+        static void showSkillMenu();
+        static void showMenu();
+        static void clearScreen();
+        static void printWelcome();
+        static void printCharacterCreation();
+        static bool characterConfirmation(Character* character);
+};
+
+
 // Contoh penggung
 // #include "menu.hpp"
 // #include <iostream>
@@ -30,6 +61,8 @@ using namespace std;
 #endif
 
 namespace cli_menu {
+
+static std::string err_msg;
 
 #ifdef _WIN32
 HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -81,27 +114,40 @@ int getMaxOptionWidth(const std::vector<std::string>& options) {
     return maxLen;
 }
 
-void printMenu(const std::string& title, const std::vector<std::string>& options, int selected) {
-#ifdef _WIN32
-    system("cls");
-#else
-    std::cout << "\033[2J\033[H";
-#endif
+int getMax2(int a, int b) {
+    return (a > b) ? a : b;
+}  
 
-    int width = getMaxOptionWidth(options) + 6;
+std::vector<Unit*> unitQueToVector(std::queue<Unit*>& q) {
+    std::vector<Unit*> vec;
+    while (!q.empty()) {
+        vec.push_back(q.front());
+        q.pop();
+    }
+    return vec;
+}
+
+void printMenu(const std::string& title, const std::vector<std::string>& options, int selected, const std::string& banner = "") {
+
+    if (!banner.empty()) {
+        std::cout << banner << "\n";
+    }
+
+    int width = getMax2(getMaxOptionWidth(options), title.length()) + 6;
     int titlePad = (width - title.length()) / 2;
     std::string top = "╔" + repeat("═", width) + "╗";
     std::string bottom = "╚" + repeat("═", width) + "╝";
 
-    std::cout << top << "\n";
-    std::cout << "║" << repeat(" ", titlePad) << title << repeat(" ", width - titlePad - title.length()) << "║\n";
-    std::cout << "╠" + repeat("═", width) + "╣\n";
+    std::cout << "\n\n";
+    std::cout << "    " << top << "\n";
+    std::cout << "    " << "║" << repeat(" ", titlePad) << title << repeat(" ", width - titlePad - title.length()) << "║\n";
+    std::cout << "    " << "╠" + repeat("═", width) + "╣\n";
 
     for (int i = 0; i < options.size(); ++i) {
         std::string line = "  " + options[i];
         line += repeat(" ", width - 2 - options[i].length());
 
-        std::cout << "║ ";
+        std::cout << "    " << "║ ";
         setColor(i == selected);
         std::cout << (i == selected ? ">" : " ") << " " << options[i]
                   << repeat(" ", width - 4 - options[i].length()) << " ";
@@ -109,7 +155,11 @@ void printMenu(const std::string& title, const std::vector<std::string>& options
         std::cout << "║\n";
     }
 
-    std::cout << bottom << "\n";
+    std::cout << "    " << bottom << "\n";
+    if (err_msg != "") {
+        std::cout << "System: ";    
+        std::cout << err_msg << "\n";
+    }
 }
 
 char getInput() {
@@ -122,15 +172,88 @@ char getInput() {
 #endif
 }
 
-int runMenu(const std::vector<std::string>& options, const std::string& title = "Menu") {
+std::vector<std::string> battleOptions = {
+    "1. Attack",
+    "2. Use Item",
+    "3. Use Skill",
+    "4. Skip Turn",
+    "5. Run Away"
+};
+
+int runBattleMenu(const std::string& name = "") {
     int selected = 0;
+    string displayName;
+    if (name == "") {
+        displayName = "Player";
+    } else {
+        displayName = name;
+    }
 
 #ifndef _WIN32
     setBufferedInput(false);
 #endif
 
     while (true) {
-        printMenu(title, options, selected);
+            // Clear the screen
+        #ifdef _WIN32
+        system("cls");
+        #else
+        std::cout << "\033[2J\033[H";
+        #endif
+        cout << IOHandler::battleBanner << endl;
+        cout << IOHandler::musuh << endl;
+        printMenu(displayName + "'s Turn", battleOptions, selected);
+        char ch = getInput();
+
+#ifdef _WIN32
+        if (ch == -32) {
+            char arrow = _getch();
+            if (arrow == 72) selected = (selected - 1 + battleOptions.size()) % battleOptions.size(); // Up
+            if (arrow == 80) selected = (selected + 1) % battleOptions.size(); // Down
+        } else if (ch == 13) {
+            break; // Enter
+        }
+#else
+        if (ch == '\033') {
+            char seq[2];
+            read(STDIN_FILENO, &seq[0], 1);
+            read(STDIN_FILENO, &seq[1], 1);
+            if (seq[0] == '[') {
+                if (seq[1] == 'A') selected = (selected - 1 + battleOptions.size()) % battleOptions.size(); // Up
+                if (seq[1] == 'B') selected = (selected + 1) % battleOptions.size(); // Down
+            }
+        } else if (ch == '\n') {
+            err_msg = "";
+            break;
+        }
+#endif
+    }
+
+#ifndef _WIN32
+    setBufferedInput(true);
+    std::cout << "\033[2J\033[H";
+#else
+    system("cls");
+    resetColor();
+#endif
+    err_msg = "";
+    return selected;
+}
+
+int runMenu(const std::vector<std::string>& options, const std::string& title = "Dungeon Menu", const std::string& banner = "") {
+    int selected = 0;
+
+#ifndef _WIN32
+    setBufferedInput(false);
+#endif
+
+    while (true) {    // Clear the screen
+        #ifdef _WIN32
+            system("cls");
+        #else
+            std::cout << "\033[2J\033[H";
+        #endif
+        printMenu(title, options, selected, banner);
         char ch = getInput();
 
 #ifdef _WIN32
@@ -151,6 +274,7 @@ int runMenu(const std::vector<std::string>& options, const std::string& title = 
                 if (seq[1] == 'B') selected = (selected + 1) % options.size(); // Down
             }
         } else if (ch == '\n') {
+            err_msg = "";
             break;
         }
 #endif
@@ -163,37 +287,12 @@ int runMenu(const std::vector<std::string>& options, const std::string& title = 
     system("cls");
     resetColor();
 #endif
-
+    err_msg = "";
     return selected;
 }
 
 }
 using namespace std;
-
-class IOHandler {
-    public:
-        static const std::string bayuSangPahlawan;
-        static const std::string musuh;
-        static const std::string title;
-        static const std::string berkah;
-        static const std::string newCharacter;
-        static const std::string skill;
-        static const std::string lore;
-        static const std::string exitScreen;
-        static const std::string battleBanner;
-        static const std::string fighter;
-        static const std::string berserker;
-        static const std::string assassin;
-        static const std::string mage;
-        static const std::string necromancer;
-        static void showMessage(const std::string& msg);
-        static void showMenu();
-        static void showSkillMenu();
-        static void clearScreen();
-        static void printWelcome();
-        static void printCharacterCreation();
-        static bool characterConfirmation(Character* character);
-};
 
 const std::string IOHandler::fighter = R"ART(
     ░                                   
@@ -320,6 +419,17 @@ const std::string IOHandler::assassin = R"ART(
          ▒▒░▒█████░ ██████ ▒▓▓██░       
             ▓█████  ▒█████       ░▒         
 )ART";
+const std::string IOHandler::dungeonBanner = R"ART( ██████████                                                              
+░░███░░░░███                                                             
+ ░███   ░░███ █████ ████ ████████    ███████  ██████   ██████  ████████  
+ ░███    ░███░░███ ░███ ░░███░░███  ███░░███ ███░░███ ███░░███░░███░░███ 
+ ░███    ░███ ░███ ░███  ░███ ░███ ░███ ░███░███████ ░███ ░███ ░███ ░███ 
+ ░███    ███  ░███ ░███  ░███ ░███ ░███ ░███░███░░░  ░███ ░███ ░███ ░███ 
+ ██████████   ░░████████ ████ █████░░███████░░██████ ░░██████  ████ █████
+░░░░░░░░░░     ░░░░░░░░ ░░░░ ░░░░░  ░░░░░███ ░░░░░░   ░░░░░░  ░░░░ ░░░░░ 
+                                    ███ ░███                             
+                                   ░░██████                              
+                                    ░░░░░░                               )ART";
 
 const std::string IOHandler::battleBanner = R"ART( ███████████             █████     █████    ████          
 ░░███░░░░░███           ░░███     ░░███    ░░███          
@@ -337,15 +447,7 @@ void IOHandler::showMessage(const std::string& msg) {
     std::cout << msg << std::endl;
 }
 
-const std::string IOHandler::musuh = R"ART(    ░    ░  ░       ░    ░             ░                          ░     ░       ░
-               ░     ░       ░         ░         ░ ░    ░     ░ ░      ░         
-                              ░     ░                 ░          ░               
- ░                ░                         ░      ░  ░ ░     ░       ░          
-░        ░░      ░░                    ░          ░       ░ ░ ░       ░          
-   ░                 ░                 ░         ░                              ░
-  ░        ░              ░      ░             ░               ░                 
-      ░      ░ ░               ░           ░   ░                                 
-  ░                  ░                                  ░                        
+const std::string IOHandler::musuh = R"ART(                       
   ░        ░                       ░   ░ ░░ ░                           ░░ ░░    
                   ░                    ░▒░        ░        ░ ░    ░              
       ░          ░░   ░       ░░░░░▒▒▒▒▒▓▒▒▒░░        ░      ░  ░      ░         

@@ -20,7 +20,7 @@ class Chamber {
         queue<Unit*> enemies;
         queue<Unit*> initialAllies;
         queue<Unit*> initialEnemies;
-        Battle battle;
+        Battle* battle;
     public:
         // Constructor
         Chamber(int id, const string& rank, double diffScaling, int minMobLevel, int maxMobLevel, queue<Unit*>& allies, queue<Unit*>& enemies);
@@ -53,6 +53,10 @@ class Chamber {
         bool checkBattleStatus();
         int checkCurrentWinOrLose();
         void resetChamberBattle();
+        int getCurrentTurn();
+        void setCurrentTurn(int turn);
+        Battle* getBattle();
+        void setBattle(Battle* battle);
     };
 
 #endif

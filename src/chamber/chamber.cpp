@@ -3,7 +3,7 @@
 
 // Operasi 4 sekawan
 Chamber::Chamber(int id, const string& rank, double diffScaling, int minMobLevel, int maxMobLevel, queue<Unit*>& allies, queue<Unit*>& enemies)
-    : id(id), rank(rank), diffScaling(diffScaling), minMobLevel(minMobLevel), maxMobLevel(maxMobLevel), battle(enemies, allies, PLAYER_TURN)
+    : id(id), rank(rank), diffScaling(diffScaling), minMobLevel(minMobLevel), maxMobLevel(maxMobLevel)
 {
     if (allies.empty()) throw ChamberLogicException("Allies list cannot be empty.");
     if (enemies.empty()) throw ChamberLogicException("Enemies list cannot be empty.");
@@ -26,7 +26,7 @@ Chamber::Chamber(int id, const string& rank, double diffScaling, int minMobLevel
         enemiesCopy.pop();
     }
 
-    battle = Battle(this->enemies, this->allies, PLAYER_TURN);
+    battle = new Battle(this->enemies, this->allies, PLAYER_TURN);
     cout << "Chamber initialized." << endl;
 }
     
@@ -80,7 +80,7 @@ void Chamber::resetChamberBattle() {
         enemies.push(tempEnemies.front()->clone());
         tempEnemies.pop();
     }
-    battle = Battle(enemies, allies, PLAYER_TURN);
+    battle = new Battle(enemies, allies, PLAYER_TURN);
     cout << "Chamber battle reset." << endl;
 }
 
@@ -187,14 +187,29 @@ void Chamber::removeEnemy(Unit* enemy) {
     cout << "Chamber enemy removed." << endl;
 }
 bool Chamber::checkBattleStatus() {
-    return battle.isBattleOver();
+    return battle->isBattleOver();
 }
 int Chamber::checkCurrentWinOrLose() {
-    if (battle.isAlliesEmpty()) {
+    if (battle->isAlliesEmpty()) {
         return WIN_BATTLE;
-    } else if (battle.isEnemiesEmpty()) {
+    } else if (battle->isEnemiesEmpty()) {
         return LOSE_BATTLE;
     } else {
         return BATTLE_RUN_AWAY;
     }
+}
+int Chamber::getCurrentTurn() {
+    return battle->getTurn();
+}
+void Chamber::setCurrentTurn(int turn) {
+    battle->setTurn(turn);
+    cout << "Chamber current turn set." << endl;
+}
+Battle* Chamber::getBattle() {
+    return battle;
+}
+void Chamber::setBattle(Battle* battle) {
+    if (!battle) throw ChamberNullPointerException("Battle pointer is null.");
+    this->battle = battle;
+    cout << "Chamber battle set." << endl;
 }

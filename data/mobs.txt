@@ -1,2 +1,2 @@
 "Skeleton" Basic 10 10 1 1 5 8 8 8 3 1 1 -
-"Dragon" Basic 200 100 10 10 20 20 20 20 20 50 20 dragon -
+"Dragon" Boss 200 100 10 10 20 20 20 20 20 50 20 dragon -
