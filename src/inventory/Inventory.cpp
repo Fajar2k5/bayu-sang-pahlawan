@@ -1,8 +1,25 @@
 #include "../../include/inventory/Inventory.hpp"
+#include "../../include/config/ConfigExceptions.hpp"
 #include <iostream>
 #include <algorithm>
 #include <iomanip>
 using namespace std;
+
+void Inventory::loadBackpackFromFile(const std::string& filePath) {
+    FileReader reader(filePath);
+
+    string itemId, rank;
+    int row, col, amount;
+    while (true) {
+        bool valid = reader.getNextInt(row);
+        valid &= reader.getNextInt(col);
+        valid &= reader.getNextItem(itemId);
+        valid &= reader.getNextItem(rank);
+        valid &= reader.getNextInt(amount);
+        if (!valid) throw ConfigInvalidException(filePath);
+        setInventoryElement(row - 1, col - 1, ItemFactory::createItem(itemId, rank).release(), amount);
+    }
+}
 
 void Inventory::loadEquipmentFromFile(const std::string& filePath) {
     FileReader reader(filePath);
@@ -12,7 +29,7 @@ void Inventory::loadEquipmentFromFile(const std::string& filePath) {
         bool valid = reader.getNextItem(slot);
         valid &= reader.getNextItem(itemId);
         valid &= reader.getNextItem(rank);
-        if (!valid) break;
+        if (!valid) throw ConfigInvalidException(filePath);
         if (slot == "WEAPON") {
             Item* equipment = new Weapon(ItemFactory::createWeapon(itemId, rank));
             equip(equipment);
@@ -254,10 +271,6 @@ void Inventory::displayBackpack() const {
 
     std::cout << "\nTotal slot kosong: " << emptyCount << "\n";
 }
-
-
-
-
 
 // Menampilkan perlengkapan yang dipakai pemain
 void Inventory::displayEquipment() const {

@@ -28,6 +28,7 @@ class Inventory {
         Inventory(Character* caller): character(caller), backpack(32, {nullptr, 0}) {}
         Inventory(): backpack(32,{nullptr, 0}){};
 
+        void loadBackpackFromFile(const std::string& filePath);
         void loadEquipmentFromFile(const std::string& filePath);
 
         bool checkExist(Item* item, int amount) const;
