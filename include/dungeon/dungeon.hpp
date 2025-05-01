@@ -53,6 +53,40 @@ using namespace std;
 #define A_MAX_MOB_LEVEL 75
 #define S_MAX_MOB_LEVEL 100
 
+
+// ITULOH
+#define E_EXP_REWARD 100
+#define D_EXP_REWARD 100
+#define C_EXP_REWARD 100
+#define B_EXP_REWARD 100
+#define A_EXP_REWARD 100
+#define S_EXP_REWARD 100
+#define SPECIAL_EXP_REWARD 100
+
+#define E_GOLD_REWARD 100
+#define D_GOLD_REWARD 100
+#define C_GOLD_REWARD 100
+#define B_GOLD_REWARD 100
+#define A_GOLD_REWARD 100
+#define S_GOLD_REWARD 100
+#define SPECIAL_GOLD_REWARD 100
+
+#define E_GOLD_PENALTY 100
+#define D_GOLD_PENALTY 100
+#define C_GOLD_PENALTY 100
+#define B_GOLD_PENALTY 100
+#define A_GOLD_PENALTY 100
+#define S_GOLD_PENALTY 100
+#define SPECIAL_GOLD_PENALTY 100
+
+#define E_EXP_PENALTY 100
+#define D_EXP_PENALTY 100
+#define C_EXP_PENALTY 100
+#define B_EXP_PENALTY 100
+#define A_EXP_PENALTY 100
+#define S_EXP_PENALTY 100
+#define SPECIAL_EXP_PENALTY 100
+
 class Dungeon {
     private:
         string rank;

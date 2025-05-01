@@ -5,7 +5,7 @@ Battle::Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn = PLAYER_TU
     : turn(turn), enemies(enemies), allies(allies) {
         enemyTurns = enemies;
         queue<Unit*> allyTurns;
-        cout << "Battle initialized." << endl;
+        
         if (allies.empty()) {
             throw BattleLogicException("Battle must have at least one ally.");
         }
@@ -36,6 +36,7 @@ Battle::Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn = PLAYER_TU
             enemies.pop();
         }
         enemies = temp2;
+        cout << "Battle initialized." << endl;
     }
 
 Battle::~Battle() {
@@ -526,5 +527,18 @@ void Battle::advanceEnemyInQueue(Unit* mob, int steps) {
     } else {
         cout << "Enemy not found." << endl;
         throw BattleLogicException("Enemy not found.");
+    }
+}
+void Battle::sortEnemiesByAgility() {
+    vector<Unit*> enemyVector;
+    while (!enemies.empty()) {
+        enemyVector.push_back(enemies.front());
+        enemies.pop();
+    }
+    sort(enemyVector.begin(), enemyVector.end(), [](Unit* a, Unit* b) {
+        return a->getStats().getAgility().calculateValue() > b->getStats().getAgility().calculateValue();
+    });
+    for (Unit* enemy : enemyVector) {
+        enemies.push(enemy);
     }
 }

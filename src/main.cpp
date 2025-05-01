@@ -10,7 +10,9 @@
 #include "unit/character/fighter.hpp"
 #include "unit/character/mage.hpp"
 #include "unit/character/necromancer.hpp"
+#include "cheat/cheat.hpp" // Apakah Error include cpp
 #include "ui/IOHandler.hpp"
+#include "../include/dungeon/dungeon.hpp"
 #include <cstdlib>
 #include <iostream>
 #include <string>
@@ -19,8 +21,48 @@
 #include <iomanip>
 #include <thread>
 #include "../include/ui/IOHandler.hpp"
+#include <queue>
+
+// Locations ID
+#define MAIN_MENU 0
+#define DUNGEON 1
+#define SHOP 2
+#define INVENTORY 3
+#define SKILL 4
+#define CHEAT 5
+
 
 using namespace std;
+
+void printAnimated(const std::string& text, int delayMs = 20) {
+    for (char c : text) {
+        std::cout << c << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+    }
+    std::cout << std::endl;
+}
+
+bool isStringEqual(const std::string& str1, const std::string& str2) {
+    if (str1.length() != str2.length()) {
+        return false;
+    }
+
+    for (size_t i = 0; i < str1.length(); ++i) {
+        if (str1[i] != str2[i]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void printCheatSuccess() {
+    clearScreen();
+    printAnimated(IOHandler::bayuSangPahlawan, 1);
+    clearScreen();
+    IOHandler::showMessage(IOHandler::berkah);
+    printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
+}
 
 Character* createCharacter() {
     IOHandler::showMessage(IOHandler::newCharacter);
@@ -112,6 +154,14 @@ Character* createCharacter() {
 }
 
 int main() {
+    int location;
+    int dungGoldReward;
+    int dungExpReward;
+    int dungGoldPenalty;
+    int dungExpPenalty;
+    int dungEntryCost;
+    int dungMinPlayerLvl;
+    string dungRank;
     EffectFactory::registerEffectFromFile("data/effects.txt");
     SkillRegistry::registerSkillFromFile("data/skills.txt");
     SkillTree tree = SkillTree::growTreeFromFile("data/tree.txt");
@@ -123,14 +173,21 @@ int main() {
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
 
+    queue<Unit*> player;
+    std::vector<std::string> dungeonOptions = {"1. Enter Dungeon", "2. Return"};
+    int dungeonChoice;
+
     IOHandler::showMessage(IOHandler::lore);
     printWelcome();
 
     clearScreen();
     IOHandler::showMessage(IOHandler::title);
+    Unit* clonedPlayer;
 
     int command;
     Character* character = nullptr;
+    int choice;
+
     while (true) {
         showMenu();
         cin >> command;
@@ -138,14 +195,25 @@ int main() {
 
         switch (command) {
             case 1: {
-                IOHandler::showMessage(IOHandler::lore);
-                IOHandler::showMessage(IOHandler::musuh);
+                printAnimated(IOHandler::lore, 20);
+                std::this_thread::sleep_for(std::chrono::seconds(3));
+                IOHandler::showMessage(IOHandler::musuh); cout << std::endl;
+                cout << "> Press Enter to continue" << endl;
+                if (pressEnterToContinue()) {
+                    clearScreen();
+                }
                 printWelcome();
                 if (pressEnterToContinue()) {
                     clearScreen();
                     character = createCharacter();
-                    break;
+                    clonedPlayer = createCharacter()->clone();
+                player.push(clonedPlayer);
+                if (clonedPlayer == nullptr) {
+                    cli_menu::err_msg = "Failed to create character.";
                 }
+                break;
+                }
+                break;
             }
             case 2: {
                 IOHandler::showMessage("You have chosen to load a saved game.");
@@ -162,20 +230,146 @@ int main() {
                 continue;
             }
         }
-        while (true){
-        std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. ???????"};
-        int choice = cli_menu::runMenu(options, "Main Menu");
-        std::cout << "You chose: " << options[choice] << "\n";
-        if (choice == 4) {
-            break;
+
+
+        // std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+        // choice = cli_menu::runMenu(options, "Main Menu");
+        // std::cout << "You chose: " << options[choice] << "\n";
+        while (true) {
+            IOHandler::showMessage(IOHandler::title);
+            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+            choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);
+            std::cout << "You chose: " << options[choice] << "\n";
+        if (choice == 5) {
+            IOHandler::showMessage(IOHandler::exitScreen);
+            std::this_thread::sleep_for(std::chrono::seconds(3));
+            return 0;
         }
-        character->addGold(200000);
-        switch (choice) {
-        case 0:
-            // Dungeon
-            break;
-        case 1:
-            while (true) {
+        else if (choice == 6)
+        {
+            IOHandler::showMessage(IOHandler::berkah);
+            string code = "apalah";
+            vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE"};
+            while (!isStringEqual(code, "back")) {
+                std::string code = inputCodeCheat();
+                if (isStringEqual(code, "back")) {
+                    clearScreen();
+                    IOHandler::showMessage(IOHandler::title);
+                    std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+                    choice = cli_menu::runMenu(options, "Main Menu");
+                    break;
+                }
+                for (int i=0; i<cheatOptions.size(); i++) {
+                    if (isStringEqual(code, cheatOptions.at(i))) {
+                        cheatOutCombat(*dynamic_cast<Character*>(clonedPlayer), code);
+                        printCheatSuccess();
+                        if (isStringEqual(code, "ADD_GOLD")) {
+                            std::cout << "Added 1000 gold to player.\n";
+                        } else if (isStringEqual(code, "HESOYAM")) {
+
+                        } else if (isStringEqual(code, "BAYUSANGPAHLAWAN")) {
+                            std::cout << "God mode activated for player.\n";
+                        } else {
+                            std::cout << "God mode deactivated for player.\n";
+                        }
+                        break;
+                    }
+                    clearScreen();
+                    IOHandler::showMessage("Perkataan yang Anda masukkan salah!");
+                    cout << code; cout << " : \"Bayu Sang Pahlawan Tidak Pernah Mengatakan Hal Seperti Itu\"" << endl;
+                }
+            }
+        } else if (choice == 0) {
+                cout << IOHandler::dungeonBanner << endl;
+                dungeonChoice = cli_menu::runMenu(dungeonOptions, "Main Menu", IOHandler::dungeonBanner);
+                std::cout << "You chose: " << dungeonOptions[dungeonChoice] << "\n";
+                if (dungeonChoice == 0) {
+                    // Enter Dungeon
+                    cout << "Entering dungeon..." << endl;
+                    options = {"1. Rank S", "2. Rank A", "3. Rank B", "4. Rank C", "5. Rank D", "6. Rank E", "7. Special Dungeon", "8. Return"};
+                    choice = cli_menu::runMenu(options, "Pick Dungeon Rank to Enter", IOHandler::dungeonBanner);
+                    if (choice == 0) {
+                        location = DUNGEON;
+                        dungRank = "S";
+                        dungGoldReward = S_GOLD_REWARD;
+                        dungExpReward = S_EXP_REWARD;
+                        dungGoldPenalty = S_GOLD_PENALTY;
+                        dungExpPenalty = S_EXP_PENALTY;
+                        dungEntryCost = S_ENTRY_COST;
+                        dungMinPlayerLvl = S_MIN_LEVEL;
+                        // Enter S Rank Dungeon
+                    } else if (choice == 1) {
+                        location = DUNGEON;
+                        dungRank = "A";
+                        dungGoldReward = A_GOLD_REWARD;
+                        dungExpReward = A_EXP_REWARD;
+                        dungGoldPenalty = A_GOLD_PENALTY;
+                        dungExpPenalty = A_EXP_PENALTY;
+                        dungEntryCost = A_ENTRY_COST;
+                        dungMinPlayerLvl = A_MIN_LEVEL;
+                        // Enter A Rank Dungeon
+                    } else if (choice == 2) {
+                        location = DUNGEON;
+                        dungRank = "B";
+                        dungGoldReward = B_GOLD_REWARD;
+                        dungExpReward = B_EXP_REWARD;
+                        dungGoldPenalty = B_GOLD_PENALTY;
+                        dungExpPenalty = B_EXP_PENALTY;
+                        dungEntryCost = B_ENTRY_COST;
+                        dungMinPlayerLvl = B_MIN_LEVEL;
+                        // Enter B Rank Dungeon
+                    } else if (choice == 3) {
+                        location = DUNGEON;
+                        dungRank = "C";
+                        dungGoldReward = C_GOLD_REWARD;
+                        dungExpReward = C_EXP_REWARD;
+                        dungGoldPenalty = C_GOLD_PENALTY;
+                        dungExpPenalty = C_EXP_PENALTY;
+                        dungEntryCost = C_ENTRY_COST;
+                        dungMinPlayerLvl = C_MIN_LEVEL;
+                        // Enter C Rank Dungeon
+                    } else if (choice == 4) {
+                        location = DUNGEON;
+                        dungRank = "D";
+                        dungGoldReward = D_GOLD_REWARD;
+                        dungExpReward = D_EXP_REWARD;
+                        dungGoldPenalty = D_GOLD_PENALTY;
+                        dungExpPenalty = D_EXP_PENALTY;
+                        dungEntryCost = D_ENTRY_COST;
+                        dungMinPlayerLvl = D_MIN_LEVEL;
+                        // Enter D Rank Dungeon
+                    } else if (choice == 5) {
+                        location = DUNGEON;
+                        dungRank = "E";
+                        dungGoldReward = E_GOLD_REWARD;
+                        dungExpReward = E_EXP_REWARD;
+                        dungGoldPenalty = E_GOLD_PENALTY;
+                        dungExpPenalty = E_EXP_PENALTY;
+                        dungEntryCost = E_ENTRY_COST;
+                        dungMinPlayerLvl = E_MIN_LEVEL;
+                        // Enter E Rank Dungeon
+                    } else if (choice == 6) {
+                        location = DUNGEON;
+                        dungRank = "Special";
+                        dungGoldReward = SPECIAL_GOLD_REWARD;
+                        dungExpReward = SPECIAL_EXP_REWARD;
+                        dungGoldPenalty = SPECIAL_GOLD_PENALTY;
+                        dungExpPenalty = SPECIAL_EXP_PENALTY;
+                        dungEntryCost = 0;
+                        dungMinPlayerLvl = 0;
+                        // Enter Special Dungeon
+                    } else if (choice == 7) {
+                        break;
+                    }
+                    
+                } else if (dungeonChoice == 1) {
+                    // Return
+                    break;
+                }
+                // break;
+            }
+            else if (choice == 1) {
+                while (true) {
             std::vector<std::string> options = {"Weapon", "Armor", "Potion", "Pendant", "Sell Item", "Return"};
              int choice = cli_menu::runMenu(options, "Shop");
             if (choice == 0) {
@@ -338,10 +532,9 @@ int main() {
                 std::cout << "Invalid choice. Please try again.\n";
             }
         }
-        break;
-        case 2:                                 
-        {   
-            while (true) {
+            }
+            else if (choice == 2) {
+                while (true) {
                 std::vector<std::string> options = {"Description", "Equip", "Remove", "Move" ,"Back"};
                 int choice = cli_menu::runMenu(options, "Inventory");
                 if (choice == 0) {
@@ -474,16 +667,74 @@ int main() {
                 } else {
                     std::cout << "Invalid choice. Please try again.\n";
                 }
+                pressEnterToContinue();
             }
-            pressEnterToContinue();
+         
+            }
+            else if (choice == 3) {
+                // Skill
+            }
+            else if (choice == 4) {
+                // Exit
+            }
+            else if (choice == 5) {
+                // ???????
+            }
+            else {
+                cli_menu::err_msg = "Invalid choice. Please try again.";
+            }
+                
+            while (location == DUNGEON) {
+                
+                if (player.front()->getLevel() < dungMinPlayerLvl) {
+                    cli_menu::err_msg = "You are not strong enough to enter this dungeon.";
+                    break;
+                }
+                Character* character = dynamic_cast<Character*>(player.front());
+                if (!character) {
+                    throw DungeonLogicException("Failed to cast player to character.");
+                    break;
+                }
+                if (character->getGold() < dungEntryCost) {
+                    cli_menu::err_msg = "You do not have enough gold to enter this dungeon.";
+                    break;
+                }
+                Dungeon* dung = new Dungeon(dungRank, dungGoldReward, dungExpReward,
+                dungGoldPenalty, dungExpPenalty, player);
 
+                character->removeGold(dungEntryCost);
+                cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
+                while (!(dung->checkDungeonFinished())) {
+                    int action;
+                    while (!(dung->getCurrentChamber().checkBattleStatus())) {
+                        if (dung->getCurrentChamber().getCurrentTurn() == PLAYER_TURN) {
+                            action = cli_menu::runBattleMenu(character->getName());
+                            if (action == 0) {
+                                // Attack
+                                
+                            } else if (action == 1) {
+                                // Use Item
+                                
+                            } else if (action == 2) {
+                                // Use Skill
+                                
+                            } else if (action == 3) {
+                                // Skip Turn
+                                
+                            } else if (action == 4) {
+                                // Run Away
+                                
+                            }
+                        }
+                    }
+                }
+            }
+
+        // break; // jika case valid (1/2), keluar loop
         }
-        
-        default:
-            break;
-        }
-    }
-    }
     
+    }
+
     return 0;
 }
+

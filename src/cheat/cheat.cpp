@@ -8,7 +8,7 @@
 #include <string>
 #include <sstream>
 
-void cheat(Dungeon& dungeon,Character& player,string cheatCode) {
+void cheatOutCombat(Character& player,string cheatCode) {
     stringstream ss(cheatCode);
     string command;
     ss >> command;
@@ -16,12 +16,6 @@ void cheat(Dungeon& dungeon,Character& player,string cheatCode) {
         int amount = 1000;
         if (ss >> amount){}
         player.addGold(amount);
-        std::cout << "Added " << amount << " gold to player.\n";
-    } else if (command == "ADD_HP") {
-        int amount;
-        if (ss >> amount){}
-        player.heal(amount);
-        std::cout << "Added " << amount << " exp to player.\n";
     } else if (command == "HESOYAM") {
         Weapon* weapon = new Weapon("GSW","Sword of Destiny", "S", {}, 500);
         Armor* headArmor = new Armor("GHE","Helmet of Destiny", "S", {}, "Head", 500);
@@ -35,17 +29,26 @@ void cheat(Dungeon& dungeon,Character& player,string cheatCode) {
         player.getInventory().add(pendant, 1);
         player.addGold(1000);
         player.heal(player.getMaxHealth().calculateValue());
-    } else if (command == "DEBUFF") {
-        // player.activeEffects.clear(); // perlu nambahin getter active effect di unit
-        std::cout << "All debuffs removed from player.\n";
     } else if (command == "BAYUSANGPAHLAWAN"){
         player.reset();
         // player.godMode=true; // perlu nambahin atribut dan setter godmode di unit
-        std::cout << "God mode activated for player.\n";
     } else if (command == "NO_GOD_MODE"){
         // player.godMode=false; // perlu nambahin atribut dan setter godmode di unit
-        std::cout << "God mode deactivated for player.\n";
-    } else if (command == "FINISH_DUNGEON") {
+    }
+}
+void cheatInCombat(Dungeon& dungeon,Character& player,string cheatCode) {
+    stringstream ss(cheatCode);
+    string command;
+    ss >> command;
+    if (command == "ADD_HP") {
+        int amount;
+        if (ss >> amount){}
+        player.heal(amount);
+        std::cout << "Added " << amount << " HP to player.\n";
+    }  else if (command == "DEBUFF") {
+        // player.activeEffects.clear(); // perlu nambahin getter active effect di unit
+        std::cout << "All debuffs removed from player.\n";
+    }  else if (command == "FINISH_DUNGEON") {
         while (!dungeon.checkDungeonFinished()) {
             dungeon.nextChamber();
         }

@@ -62,6 +62,7 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
     int levelUp;
     queue<Unit*> enemies;
     for (int i = 0; i < chamberCount; ++i) {
+        cout << "Creating chamber " << i << "..." << endl;
         for (int j = 0; j < N; ++j) {
             if (rank == "Special") {
                 levelUp = i;
@@ -69,6 +70,7 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
                 int levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
             }
             if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
+                cout << "Creating boss..." << endl;
                 srand(time(0));
                 Mob* boss = new BossMob(MobFactory::createRandomBossMob());
                 boss->levelUp(levelUp);
@@ -76,16 +78,20 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
                 boss->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
                 boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
+                cout << "Boss created." << endl;
             }
+            cout << "Creating mob..." << endl;
             Mob* mob = new BasicMob(MobFactory::createRandomBasicMob());
             mob->levelUp(levelUp);
             mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
             enemies.push(mob);
+            cout << "Mob created." << endl;
         }
         Chamber chamber(i, rank, diffScaling, minMobLevel, maxMobLevel, allies, enemies);
         chambers.push(chamber);
+        cout << "Chamber " << i << " created." << endl;
     }
     cout << "Dungeon created." << endl;
 }

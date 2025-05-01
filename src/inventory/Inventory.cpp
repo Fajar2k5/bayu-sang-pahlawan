@@ -100,8 +100,6 @@ void Inventory::add(Item* item, int amount) {
 
 }
 
-
-
 void Inventory::remove(Item* item, int amount) {
     std::vector<std::pair<Item*, int>*> matchingSlots;
     int totalAvailable = 0;
