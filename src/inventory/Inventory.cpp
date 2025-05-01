@@ -54,66 +54,100 @@ bool Inventory::checkGold(Character& player,int amount) const {
 }
 
 // Menambah item ke dalam inventory
+#include <stdexcept> // Untuk std::runtime_error
+
 void Inventory::add(Item* item, int amount) {
-    // Cek apakah item dengan ID yang sama sudah ada di backpack
+    int remaining = amount;
+
     for (auto& slot : backpack) {
         if (slot.first != nullptr && slot.first->getId() == item->getId()) {
-            if (slot.second + amount > 64) {
-                slot.second = 64; // Batasi jumlah maksimum item dalam satu slot
-                std::cout << "Cannot add more than 64 of the same item.\n";
-                return;
+            int space = 64 - slot.second;
+            if (space > 0) {
+                int toAdd = std::min(space, remaining);
+                slot.second += toAdd;
+                remaining -= toAdd;
+                std::cout << "Added " << toAdd << " " << item->getName() << " to existing slot.\n";
+                if (remaining == 0) return;
             }
-            slot.second += amount;
-            std::cout << "Added " << min(amount,64) << " " << item->getName() << " to existing slot.\n";
-            return;
         }
     }
-
-    // Jika item belum ada, cari slot kosong
-    int realAmount = amount;
     for (auto& slot : backpack) {
         if (slot.first == nullptr) {
-            if (amount > 64) {
-                realAmount = 64; // Batasi jumlah maksimum item dalam satu slot
-                std::cout << "Cannot add more than 64 of the same item.\n";
-            }
-            slot = {item, realAmount};
-            std::cout << "Added " << realAmount << " " << item->getName() << " to new slot.\n";
-            return;
+            int toAdd = std::min(64, remaining);
+            slot = {item, toAdd};
+            remaining -= toAdd;
+            std::cout << "Added " << toAdd << " " << item->getName() << " to new slot.\n";
+            if (remaining == 0) return;
         }
     }
 
-    std::cout << "Backpack is full. Could not add item.\n";
 }
 
-// Menghapus item dari inventory
+
+
 void Inventory::remove(Item* item, int amount) {
+    std::vector<std::pair<Item*, int>*> matchingSlots;
+    int totalAvailable = 0;
+
+    // Temukan semua slot yang cocok dan hitung total
     for (auto& pair : backpack) {
-        if (pair.first == item) {
-            if (pair.second >= amount) {
-                pair.second -= amount;
-                std::cout << "Removed " << amount << " " << item->getName() << " from backpack.\n";
-                if (pair.second == 0) {
-                    // Jika jumlah item habis, hapus dari backpack
-                    backpack.erase(std::remove(backpack.begin(), backpack.end(), pair), backpack.end());
-                }
-                return;
-            } else {
-                std::cout << "Not enough " << item->getName() << " to remove.\n";
-                return;
-            }
+        if (pair.first != nullptr && pair.first->getId() == item->getId()) {
+            matchingSlots.push_back(&pair);
+            totalAvailable += pair.second;
         }
     }
-    std::cout << item->getName() << " not found in backpack.\n";
+
+    if (matchingSlots.empty()) {
+        throw InventoryItemNotFoundException(item->getName());
+    }
+
+    if (totalAvailable < amount) {
+        throw InventoryFullException();
+    }
+
+    std::sort(matchingSlots.begin(), matchingSlots.end(),
+        [](const std::pair<Item*, int>* a, const std::pair<Item*, int>* b) {
+            return a->second < b->second;
+        });
+
+    int remaining = amount;
+    for (auto* slot : matchingSlots) {
+        if (slot->second >= remaining) {
+            slot->second -= remaining;
+            remaining = 0;
+            break;
+        } else {
+            remaining -= slot->second;
+            slot->second = 0;
+        }
+    }
+
+    for (auto& pair : backpack) {
+        if (pair.second == 0) {
+            pair.first = nullptr;
+        }
+    }
+
+    std::cout << "Removed " << amount << " " << item->getName() << " from backpack.\n";
 }
+
+
 
 // Menambahkan item ke perlengkapan (equip) pemain
 void Inventory::equip(Item* item) {
     if (dynamic_cast<Weapon*>(item)) {
         weapon = dynamic_cast<Weapon*>(item);
+        character->getattackDamage().addBonus("weapon", weapon->getBaseDamage());
+        for (const auto& effect : weapon->getEffects()) {
+            character->addEffect(effect); // Tambahkan semua efek dari senjata
+        }
         std::cout << "Equipped " << item->getName() << " as weapon.\n";
     } else if (dynamic_cast<Armor*>(item)) {
         Armor* armorItem = dynamic_cast<Armor*>(item);
+        character->getDefense().addBonus(armorItem->getArmorType(), armorItem->getBaseDefense());
+        for (const auto& effect : armorItem->getEffects()) {
+            character->addEffect(effect); // Tambahkan semua efek dari armor
+        }
         if (armorItem->getArmorType() == "Head") {
             headArmor = armorItem;
             std::cout << "Equipped " << item->getName() << " as head armor.\n";
@@ -126,18 +160,29 @@ void Inventory::equip(Item* item) {
         }
     } else if (dynamic_cast<Pendant*>(item)) {
         pendant = dynamic_cast<Pendant*>(item);
+        for (const auto& effect : pendant->getEffects()) {
+            character->addEffect(effect); // Tambahkan semua efek dari pendant
+        }
         std::cout << "Equipped " << item->getName() << " as pendant.\n";
     } else {
-        std::cout << "Item cannot be equipped.\n";
+        throw InvalidEquipException(item->getName());
     }
     remove(item, 1); // Hapus item dari backpack setelah equip
 }
 void Inventory::unequip(Item* item) {
     if (dynamic_cast<Weapon*>(item)) {
+        character->getattackDamage().removeBonus("weapon");
+        for (const auto& effect : weapon->getEffects()) {
+            character->removeEffect(effect); // Hapus semua efek dari senjata
+        }
         weapon = nullptr;
         std::cout << "Unequipped weapon.\n";
     } else if (dynamic_cast<Armor*>(item)) {
         Armor* armorItem = dynamic_cast<Armor*>(item);
+        character->getDefense().removeBonus(armorItem->getArmorType());
+        for (const auto& effect : armorItem->getEffects()) {
+            character->removeEffect(effect);
+        }
         if (armorItem->getArmorType() == "Head") {
             headArmor = nullptr;
             std::cout << "Unequipped head armor.\n";
@@ -149,10 +194,13 @@ void Inventory::unequip(Item* item) {
             std::cout << "Unequipped leg armor.\n";
         }
     } else if (dynamic_cast<Pendant*>(item)) {
+        for (const auto& effect : pendant->getEffects()) {
+            character->removeEffect(effect); // Hapus semua efek dari pendant
+        }
         pendant = nullptr;
         std::cout << "Unequipped pendant.\n";
     } else {
-        std::cout << "Item cannot be unequipped.\n";
+        throw InvalidEquipException(item->getName());
     }
     add(item, 1); // Kembalikan item ke backpack setelah unequip
 }
@@ -239,4 +287,10 @@ void Inventory::displayEquipment() const {
     if (pendant) std::cout << pendant->getName();
     else std::cout << "-";
     std::cout << "\n";
+}
+void  Inventory::setInventoryElement(int row, int col, Item* item, int amount) {
+    if (row < 0 || row >= 4  || col < 0 || col >= 8) {
+        throw InventoryException("Invalid row or column index.");
+    }
+    backpack[row * 8 + col] = {item, amount};
 }
