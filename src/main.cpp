@@ -112,9 +112,6 @@ int main() {
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
 
-    IOHandler::showMessage(IOHandler::lore);
-    printWelcome();
-
     clearScreen();
     IOHandler::showMessage(IOHandler::title);
 
@@ -132,8 +129,8 @@ int main() {
                 if (pressEnterToContinue()) {
                     clearScreen();
                     Character* character = createCharacter();
-                    break;
                 }
+                break;
             }
             case 2: {
                 IOHandler::showMessage("You have chosen to load a saved game.");

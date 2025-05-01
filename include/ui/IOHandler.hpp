@@ -175,6 +175,7 @@ class IOHandler {
         static const std::string musuh;
         static const std::string title;
         static const std::string newCharacter;
+        static const std::string skill;
         static const std::string lore;
         static const std::string exitScreen;
         static const std::string battleBanner;
@@ -185,6 +186,7 @@ class IOHandler {
         static const std::string necromancer;
         static void showMessage(const std::string& msg);
         static void showMenu();
+        static void showSkillMenu();
         static void clearScreen();
         static void printWelcome();
         static void printCharacterCreation();
@@ -389,6 +391,15 @@ const std::string IOHandler::newCharacter = R"(
  ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝    ╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝      ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
 )";
 
+const std::string IOHandler::skill = R"(
+███████╗██╗  ██╗██╗██╗     ██╗     
+██╔════╝██║ ██╔╝██║██║     ██║     
+███████╗█████╔╝ ██║██║     ██║     
+╚════██║██╔═██╗ ██║██║     ██║     
+███████║██║  ██╗██║███████╗███████╗
+╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝
+)";
+
 const std::string IOHandler::lore = R"(Dunia kini dihantui oleh gate-gate yang muncul di Ketalen, 
 Fajar sang Pecundang melarikan diri dan tidak mau melindungi kota. 
 Kini tersisa Bayu seorang diri berusaha melindungi warga Rohingya. 
@@ -435,7 +446,7 @@ void showMenu() {
 
 bool IOHandler::characterConfirmation(Character* character) {
   std::string name = character->getName();
-  std::string type = character->getUnitType(); // Assuming getTypeID() returns an integer representing the type
+  std::string type = character->getCharacterType(); // Assuming getTypeID() returns an integer representing the type
   std::string style;
   if (type == "Assassin") {
       style = IOHandler::assassin;
@@ -482,6 +493,15 @@ bool IOHandler::characterConfirmation(Character* character) {
   std::string confirm;
   std::cin >> confirm;
   return confirm == "y" || confirm == "Y";
+}
+
+void IOHandler::showSkillMenu() {
+    while (true) {
+        std::vector<std::string> options = {"1. View Skill Tree", "2. ", "3. Inventory & Equip", "4. Skill", "5. Exit", "6. ???????"};
+        int choice = cli_menu::runMenu(options, "Main Menu");
+        std::cout << "You chose: " << options[choice] << "\n";
+
+    }
 }
 
 bool pressEnterToContinue() {
