@@ -59,21 +59,26 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
     }
     doubleDungeon = (rand() % 2 == 0);
     int N = 5 * (doubleDungeon ? 2 : 1);
+    int levelUp;
     queue<Unit*> enemies;
     for (int i = 0; i < chamberCount; ++i) {
         for (int j = 0; j < N; ++j) {
-            int randomLev = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+            if (rank == "Special") {
+                levelUp = i;
+            } else {
+                int levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+            }
             if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
                 srand(time(0));
                 Mob* boss = new BossMob(MobFactory::createRandomBossMob());
-                boss->levelUp(randomLev);
+                boss->levelUp(levelUp);
                 boss->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
                 boss->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
                 boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
             }
             Mob* mob = new BasicMob(MobFactory::createRandomBasicMob());
-            mob->levelUp(randomLev);
+            mob->levelUp(levelUp);
             mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
@@ -124,25 +129,26 @@ Dungeon& Dungeon::operator=(const Dungeon& other) {
 void Dungeon::resetDungeonChambers() {
     doubleDungeon = (rand() % 2 == 0);
     int N = 5 * (doubleDungeon ? 2 : 1);
+    int levelUp;
     queue<Unit*> enemies;
-    while (!chambers.empty()) {
-        delete &(chambers.front());
-        chambers.pop();
-    }
     for (int i = 0; i < chamberCount; ++i) {
         for (int j = 0; j < N; ++j) {
-            int randomLev = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+            if (rank == "Special") {
+                levelUp = i;
+            } else {
+                int levelUp = (rand() % (maxMobLevel-minMobLevel-1)) + minMobLevel;
+            }
             if (i == chamberCount-1 && j == N-1 && rank != "E" && rank != "D") {
                 srand(time(0));
                 Mob* boss = new BossMob(MobFactory::createRandomBossMob());
-                boss->levelUp(randomLev);
+                boss->levelUp(levelUp);
                 boss->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
                 boss->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
                 boss->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
                 enemies.push(boss);
             }
             Mob* mob = new BasicMob(MobFactory::createRandomBasicMob());
-            mob->levelUp(randomLev);
+            mob->levelUp(levelUp);
             mob->getStats().getStrength().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getAgility().addMultiplier("Dungeon", diffScaling);
             mob->getStats().getIntelligence().addMultiplier("Dungeon", diffScaling);
