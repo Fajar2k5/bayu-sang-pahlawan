@@ -2,6 +2,7 @@
 #define IOHANDLER_HPP
 #include <string>
 #include <iostream>
+using namespace std;
 
 class IOHandler {
     public:
@@ -9,7 +10,15 @@ class IOHandler {
         virtual void showMessage(const std::string& msg) = 0;
         virtual ~IOHandler() = default;
         static const std::string musuh;
+        static const std::string title;
+        static const std::string newCharacter;
+        static const std::string lore;
+        static const std::string exitScreen;
 };
+
+void showMessage(const std::string& msg) {
+    std::cout << msg << std::endl;
+}
 
 const std::string IOHandler::musuh = R"ART(    ░    ░  ░       ░    ░             ░                          ░     ░       ░
                ░     ░       ░         ░         ░ ░    ░     ░ ░      ░         
@@ -46,5 +55,111 @@ const std::string IOHandler::musuh = R"ART(    ░    ░  ░       ░    ░ 
     ░ ░       ░  ░      ░░▒▒▒▒▒▒░               ░░▒▒▒▒▒▒░░                   ░   
                  ░    ░  ░░▒▒▓▓▓▓▓▒▒▒░░▒▒▒░░▒▒▒▒▓▓▓▓▓▒▒▒░      ░         ░       
       ░   ░                ░▒▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▒▒▒▒░░         ░ ░             )ART";
+
+
+
+const std::string IOHandler::title = R"( 
+██████╗  █████╗ ██╗   ██╗██╗   ██╗    ███████╗ █████╗ ███╗   ██╗ ██████╗     ██████╗  █████╗ ██╗  ██╗██╗      █████╗ ██╗    ██╗ █████╗ ███╗   ██╗
+██╔══██╗██╔══██╗╚██╗ ██╔╝██║   ██║    ██╔════╝██╔══██╗████╗  ██║██╔════╝     ██╔══██╗██╔══██╗██║  ██║██║     ██╔══██╗██║    ██║██╔══██╗████╗  ██║
+██████╔╝███████║ ╚████╔╝ ██║   ██║    ███████╗███████║██╔██╗ ██║██║  ███╗    ██████╔╝███████║███████║██║     ███████║██║ █╗ ██║███████║██╔██╗ ██║
+██╔══██╗██╔══██║  ╚██╔╝  ██║   ██║    ╚════██║██╔══██║██║╚██╗██║██║   ██║    ██╔═══╝ ██╔══██║██╔══██║██║     ██╔══██║██║███╗██║██╔══██║██║╚██╗██║
+██████╔╝██║  ██║   ██║   ╚██████╔╝    ███████║██║  ██║██║ ╚████║╚██████╔╝    ██║     ██║  ██║██║  ██║███████╗██║  ██║╚███╔███╔╝██║  ██║██║ ╚████║
+╚═════╝ ╚═╝  ╚═╝   ╚═╝    ╚═════╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
+)";
+
+const std::string IOHandler::title = R"( 
+ ██████╗██████╗ ███████╗ █████╗ ████████╗███████╗    ███╗   ██╗███████╗██╗    ██╗     ██████╗██╗  ██╗ █████╗ ██████╗  █████╗  ██████╗████████╗███████╗██████╗ 
+██╔════╝██╔══██╗██╔════╝██╔══██╗╚══██╔══╝██╔════╝    ████╗  ██║██╔════╝██║    ██║    ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔══██╗██╔════╝╚══██╔══╝██╔════╝██╔══██╗
+██║     ██████╔╝█████╗  ███████║   ██║   █████╗      ██╔██╗ ██║█████╗  ██║ █╗ ██║    ██║     ███████║███████║██████╔╝███████║██║        ██║   █████╗  ██████╔╝
+██║     ██╔══██╗██╔══╝  ██╔══██║   ██║   ██╔══╝      ██║╚██╗██║██╔══╝  ██║███╗██║    ██║     ██╔══██║██╔══██║██╔══██╗██╔══██║██║        ██║   ██╔══╝  ██╔══██╗
+╚██████╗██║  ██║███████╗██║  ██║   ██║   ███████╗    ██║ ╚████║███████╗╚███╔███╔╝    ╚██████╗██║  ██║██║  ██║██║  ██║██║  ██║╚██████╗   ██║   ███████╗██║  ██║
+ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝    ╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝      ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
+)";
+
+const std::string IOHandler::lore = R"(Dunia kini dihantui oleh gate-gate yang muncul di Ketalen, 
+Fajar sang Pecundang melarikan diri dan tidak mau melindungi kota. 
+Kini tersisa Bayu seorang diri berusaha melindungi warga Rohingya. 
+Bayu harus mencegah terjadinya dungeon break agar kota tidak dipenuhi seisi monster. 
+Oleh karena itu, Bayu harus memasuki satu per satu dungeon yang muncul serta menghabisi seluruh musuh di dalamnya. 
+Kisah Bayu sang Pahlawan dimulai di sini!)";
+
+const std::string IOHandler::exitScreen = R"(
+  ________                        ______                       
+ /  _____/_____    _____   ____   \_____  \___  __ ___________ 
+/   \  ___\__  \  /     \_/ __ \   /   |   \  \/ // __ \_  __ \
+\    \_\  \/ __ \|  Y Y  \  ___/  /    |    \   /\  ___/|  | \/
+ \______  (____  /__|_|  /\___  > \_______  /\_/  \___  >__|   
+        \/     \/      \/     \/          \/          \/       
+
+               Thank you for playing Bayu Sang Pahlawan!
+                      See you again, Hero...
+)";
+
+void printWelcome() {
+cout << "╦╔═╦╔═╗╔═╗╦ ╦  ╔╗ ╔═╗╦ ╦╦ ╦  ╔═╗╔═╗╔╗╔╔═╗  ╔═╗╔═╗╦ ╦╦  ╔═╗╦ ╦╔═╗╔╗╔" << endl;
+cout << "╠╩╗║╚═╗╠═╣╠═╣  ╠╩╗╠═╣╚╦╝║ ║  ╚═╗╠═╣║║║║ ╦  ╠═╝╠═╣╠═╣║  ╠═╣║║║╠═╣║║║" << endl;
+cout << "╩ ╩╩╚═╝╩ ╩╩ ╩  ╚═╝╩ ╩ ╩ ╚═╝  ╚═╝╩ ╩╝╚╝╚═╝  ╩  ╩ ╩╩ ╩╩═╝╩ ╩╚╩╝╩ ╩╝╚╝" << endl;
+cout << ">========================================<" << endl;
+cout << "Press any key to start the game" << endl;
+cout << ">========================================<" << endl;
+}
+
+void showMenu() {
+  std::cout << R"(
+    ╔════════════════════════════════╗
+    ║             ACTION             ║
+    ╠════════════════════════════════╣
+    ║  1. New Game                   ║
+    ║  2. Load Game                  ║
+    ║  3. Exit                       ║
+    ╠════════════════════════════════╣
+    ║ >                              ║
+    ╚════════════════════════════════╝
+  )";
+  std::cout << "\033[2A";
+  std::cout << "\033[16C";
+}
+
+string inputName() {
+  std::cout << R"(
+    ╔════════════════════════════════╗
+    ║     Input Character Name       ║
+    ╠════════════════════════════════╣
+    ║ >                              ║
+    ╚════════════════════════════════╝
+  )";
+  std::cout << "\033[2A";
+  std::cout << "\033[16C";
+  
+}
+
+int chooseCharacter() {
+  std::cout << R"(
+    ╔════════════════════════════════╗
+    ║       Choose Your Role         ║
+    ╠════════════════════════════════╣
+    ║  1. Assassin                   ║
+    ║  2. Berserker                  ║
+    ║  3. Fighter                    ║
+    ║  4. Mage                       ║
+    ║  5. Necromancer                ║
+    ╠════════════════════════════════╣
+    ║ >                              ║
+    ╚════════════════════════════════╝
+  )";
+  std::cout << "\033[2A";
+  std::cout << "\033[16C";
+  int characterType;
+  std::cin >> characterType;
+  return characterType;
+}
+
+void clearScreen() {
+  #ifdef _WIN32
+      system("cls");  // Windows
+  #else
+      system("clear"); // Unix/Linux/macOS
+  #endif
+  }
 
 #endif
