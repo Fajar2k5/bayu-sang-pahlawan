@@ -6,7 +6,6 @@
 
 Unit::Unit() {
     this->name = "";
-    this->type = "";
     this->level = 1;
     this->currentHealth = 100;
     this->currentMana = 40;
@@ -19,11 +18,10 @@ Unit::Unit() {
     this->defense = Attribute<float>(20);
 }
 
-Unit::Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects)
+Unit::Unit(string name, int level, int maxHealth, int maxMana, int healthRegen,
+    int manaRegen, int attackDamage, float defense, int str, int agi, int intel, vector<Skill*> skills)
 {
     this->name = name;
-    this->type = type;
     this->level = level;
     this->maxHealth = Attribute<int>(maxHealth);
     this->maxMana = Attribute<int>(maxMana);
@@ -33,7 +31,7 @@ Unit::Unit(string name, string type, int level, int maxHealth, int maxMana, int 
     this->manaRegen = Attribute<int>(manaRegen);
     this->attackDamage = Attribute<int>(5*str);
     this->defense = Attribute<float>(defense);
-    this->stats = Stats(str, dex, intel);
+    this->stats = Stats(str, agi, intel);
     for (auto it = skills.begin(); it != skills.end(); ++it)
     {
         this->skills.push_back(*it);
@@ -46,7 +44,6 @@ Unit::Unit(string name, string type, int level, int maxHealth, int maxMana, int 
 
 Unit::Unit(const Unit& other) {
     this->name = other.name;
-    this->type = other.type;
     this->level = other.level;
     this->currentHealth = other.currentHealth;
     this->currentMana = other.currentMana;
@@ -73,7 +70,6 @@ Unit::~Unit() {
 
 Unit& Unit::operator=(const Unit& other) {
     this->name = other.name;
-    this->type = other.type;
     this->level = other.level;
     this->currentHealth = other.currentHealth;
     this->currentMana = other.currentMana;
@@ -95,10 +91,6 @@ string Unit::getName() {
 
 void Unit::setName(string newName) {
     this->name = newName;
-}
-
-string Unit::getUnitType() {
-    return this->type;
 }
 
 int Unit::getLevel() {
@@ -220,7 +212,7 @@ void Unit::reset() {
 
 void Unit::display() {
     cout << "Name: " << this->name << endl;
-    cout << "Type: " << this->type << endl;
+    cout << "Type: " << this->getUnitType() << endl;
     cout << "Level: " << this->level << endl;
     cout << "Current Health: " << this->currentHealth << endl;
     cout << "Current Mana: " << this->currentMana << endl;

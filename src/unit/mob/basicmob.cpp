@@ -17,10 +17,10 @@ BasicMob::BasicMob() : Mob() {
     this->attackDamage = Attribute<int>(stats.getStrength().calculateValue() + stats.getAgility().calculateValue() + stats.getIntelligence().calculateValue());
 }
 
-BasicMob::BasicMob(std::string name, std::string type, int level, int maxHealth, int maxMana, int healthRegen,
-    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
-    string mobType, char rank, int healValue, int expDrop) : Mob(name, type, level, maxHealth, maxMana, healthRegen,
-    manaRegen, attackDamage, defense, str, dex, intel, skills, activeEffects, mobType, rank, healValue, expDrop) {
+BasicMob::BasicMob(std::string name, int level, int maxHealth, int maxMana, int healthRegen,
+    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills,
+    char rank, int healValue, int expDrop) : Mob(name, level, maxHealth, maxMana, healthRegen,
+    manaRegen, attackDamage, defense, str, dex, intel, skills, rank, healValue, expDrop) {
 }
 
 BasicMob::~BasicMob() {
@@ -28,6 +28,10 @@ BasicMob::~BasicMob() {
 
 BasicMob::BasicMob(const BasicMob& other) : Mob(other) {
     this->mobType = other.mobType;
+}
+
+string BasicMob::getMobType() {
+    return "Basic";
 }
 
 void BasicMob::decideMove(Unit& enemy) {

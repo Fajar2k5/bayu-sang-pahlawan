@@ -9,14 +9,13 @@ Necromancer::Necromancer() : Character()
     this->summonChance = 50;
 }
 
-Necromancer::Necromancer(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-    int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
-    int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, vector<Mob*> summons, double summonChance) : Character(name, type, level, maxHealth,
-                                                                                                                                     maxMana, healthRegen, manaRegen, attackDamage, defense,
-                                                                                                                                     str, dex, intel, skills, activeEffects,
+Necromancer::Necromancer(string name, int level, int maxHealth, int maxMana, int healthRegen,
+    int manaRegen, float defense, int str, int dex, int intel, vector<Skill*> skills,
+    int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, vector<Mob*> summons, double summonChance) : Character(name, level, maxHealth,
+                                                                                                                                     maxMana, healthRegen, manaRegen, 0, defense,
+                                                                                                                                     str, dex, intel, skills,
                                                                                                                                      exp, mastery, gold, inventory, expToLevelUp)
 {
-    this->type = "Character";
     this->summons = summons;
     this->summonChance = summonChance;
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
@@ -24,12 +23,17 @@ Necromancer::Necromancer(string name, string type, int level, int maxHealth, int
 
 Necromancer::~Necromancer()
 {
+
 }
 
 Necromancer::Necromancer(const Necromancer &other) : Character(other)
 {
     this->summons = other.summons;
     this->summonChance = other.summonChance;
+}
+
+string Necromancer::getCharacterType() {
+    return "Necromancer";
 }
 
 vector<Mob *> Necromancer::getSummons()

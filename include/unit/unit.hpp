@@ -8,7 +8,6 @@
 #include "stats.hpp"
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
-#include <string>
 // #include "../dungeon/dungeon.hpp"
 using namespace std;
 
@@ -20,7 +19,6 @@ class Unit
 {
 protected:
     string name;
-    string type;
     int level;
     int currentHealth;
     int currentMana;
@@ -36,14 +34,14 @@ protected:
     bool godMode = false;
 public:
     Unit();
-    Unit(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects);
+    Unit(string name, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int agi, int intel, vector<Skill*> skills);
     ~Unit();
     Unit(const Unit& other);
     Unit& operator=(const Unit& other);
     string getName();
     void setName(string newName);
-    string getUnitType();
+    virtual string getUnitType() = 0;
     int getLevel();
     int getCurrentHealth();
     int getCurrentMana();

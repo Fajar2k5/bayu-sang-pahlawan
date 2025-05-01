@@ -10,11 +10,11 @@ Mob::Mob() : Unit() {
     this->expDrop = 0;
 }
 
-Mob::Mob(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-     int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
-     string mobType, char rank, int healValue, int expDrop) : 
-     Unit(name, type, level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage,
-        defense, str, dex, intel, skills, activeEffects) {
+Mob::Mob(string name, int level, int maxHealth, int maxMana, int healthRegen,
+     int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills,
+     char rank, int healValue, int expDrop) : 
+     Unit(name, level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage,
+        defense, str, dex, intel, skills) {
     this->mobType = mobType;
     this->rank = rank;
     this->healValue = healValue;
@@ -31,8 +31,8 @@ Mob::Mob(const Mob& other) : Unit(other) {
     this->expDrop = other.expDrop;
 }
 
-string Mob::getMobType() {
-    return this->mobType;
+string Mob::getUnitType() {
+    return "Mob";
 }
 
 char Mob::getRank() {

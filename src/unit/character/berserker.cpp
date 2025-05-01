@@ -9,11 +9,11 @@ Berserker::Berserker() : Character() {
     this->rageMultiplier = 1.5;
 }
 
-Berserker::Berserker(string name, string type, int level,  int maxHealth, int maxMana, int healthRegen,
-                     int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+Berserker::Berserker(string name, int level,  int maxHealth, int maxMana, int healthRegen,
+                     int manaRegen, float defense, int str, int dex, int intel, vector<Skill*> skills,
                                      int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp)
-                    : Character(name, type, level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense,
-                                str, dex, intel, skills, activeEffects, exp, mastery, gold, inventory, expToLevelUp) {
+                    : Character(name, level, maxHealth, maxMana, healthRegen, manaRegen, 0, defense,
+                                str, dex, intel, skills,  exp, mastery, gold, inventory, expToLevelUp) {
     this->baseRageMultiplier = 1.5;
     this->rageMultiplier = 1.5;
     this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
@@ -24,6 +24,10 @@ Berserker::~Berserker() {
 
 Berserker::Berserker(const Berserker& other) : Character(other) {
     this->rageMultiplier = other.rageMultiplier;
+}
+
+string Berserker::getCharacterType() {
+    return "Berserker";
 }
 
 float Berserker::getRageMultiplier() {

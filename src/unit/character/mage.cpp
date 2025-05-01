@@ -9,14 +9,15 @@ Mage::Mage() : Character()
     this->extraMana = 5;
 }
 
-Mage::Mage(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-           int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
-           int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, int extraMana) : Character(name, type, level, maxHealth,
-                                                                                            maxMana, healthRegen, manaRegen, attackDamage, defense,
-                                                                                            str, dex, intel, skills, activeEffects,
+Mage::Mage(string name, int level, int maxHealth, int maxMana, int healthRegen,
+           int manaRegen, float defense, int str, int dex, int intel, vector<Skill*> skills, 
+           int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, int extraMana) : Character(name, level, maxHealth,
+                                                                                            maxMana, healthRegen, manaRegen, 0, defense,
+                                                                                            str, dex, intel, skills,
                                                                                             exp, mastery, gold, inventory, expToLevelUp)
 {
     this->extraMana = extraMana;
+    this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
 }
 
 Mage::~Mage()
@@ -26,6 +27,10 @@ Mage::~Mage()
 Mage::Mage(const Mage &other) : Character(other)
 {
     this->extraMana = other.extraMana;
+}
+
+string Mage::getCharacterType() {
+    return "Mage";
 }
 
 int Mage::getExtraMana()

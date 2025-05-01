@@ -34,7 +34,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
             }
 
             if (!valid) break;
-            return make_unique<Assassin>(name, "Character", level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, skills, vector<Effect*>(), exp, mastery, gold, new Inventory(), expToLevelUp, criticalChance, criticalMultiplier);
+            return make_unique<Assassin>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, criticalChance, criticalMultiplier);
         } else if (characterType == "Berserker") {
             vector<string> skillIds = reader.getNextStringList();
             vector<Skill*> skills;
@@ -43,7 +43,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
             }
 
             if (!valid) break;
-            return make_unique<Berserker>(name, "Character", level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, skills, vector<Effect*>(), exp, mastery, gold, new Inventory(), expToLevelUp);
+            return make_unique<Berserker>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp);
         } else if (characterType == "Fighter") {
             float blockChance;
             valid &= reader.getNextFloat(blockChance);
@@ -54,7 +54,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
             }
 
             if (!valid) break;
-            return make_unique<Fighter>(name, "Character", level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, skills, vector<Effect*>(), exp, mastery, gold, new Inventory(), expToLevelUp, blockChance);
+            return make_unique<Fighter>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, blockChance);
         } else if (characterType == "Mage") {
             int extraMana;
             valid &= reader.getNextInt(extraMana);
@@ -65,7 +65,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
             }
 
             if (!valid) break;
-            return make_unique<Mage>(name, "Character", level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, skills, vector<Effect*>(), exp, mastery, gold, new Inventory(), expToLevelUp, extraMana);
+            return make_unique<Mage>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, extraMana);
         } else if (characterType == "Necromancer") {
             double summonChance;
             valid &= reader.getNextDouble(summonChance);
@@ -76,7 +76,7 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
             }
 
             if (!valid) break;
-            return make_unique<Necromancer>(name, "Character", level, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, skills, vector<Effect*>(), exp, mastery, gold, new Inventory(), expToLevelUp, vector<Mob*>(), summonChance);
+            return make_unique<Necromancer>(name, level, maxHealth, maxMana, healthRegen, manaRegen, defense, str, dex, intel, skills, exp, mastery, gold, new Inventory(), expToLevelUp, vector<Mob*>(), summonChance);
         }
     }
 }
