@@ -14,13 +14,17 @@ void Inventory::loadEquipmentFromFile(const std::string& filePath) {
         valid &= reader.getNextItem(rank);
         if (!valid) break;
         if (slot == "WEAPON") {
-            equip(&ItemFactory::createArmor(itemId, rank));
+            Item* equipment = new Weapon(ItemFactory::createWeapon(itemId, rank));
+            equip(equipment);
         } else if (slot == "ARMOR_BODY") {
-            equip(&ItemFactory::createArmor(itemId, rank));
+            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+            equip(equipment);
         } else if (slot == "ARMOR_FOOT") {
-            equip(legArmor = &ItemFactory::createArmor(itemId, rank));
+            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+            equip(equipment);
         } else if (slot == "PENDANT") {
-            equip(&ItemFactory::createPendant(itemId, rank));
+            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+            equip(equipment);
         }
     }
 }
