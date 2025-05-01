@@ -45,12 +45,12 @@ public:
     int getLevel();
     int getCurrentHealth();
     int getCurrentMana();
-    Attribute<int> getMaxHealth();
-    Attribute<int> getHealthRegen();
-    Attribute<int> getMaxMana();
-    Attribute<int> getManaRegen();
-    Attribute<float> getDefense();
-    Attribute<int> getattackDamage();
+    Attribute<int>& getMaxHealth();
+    Attribute<int>& getHealthRegen();
+    Attribute<int>& getMaxMana();
+    Attribute<int>& getManaRegen();
+    Attribute<float>& getDefense();
+    Attribute<int>& getattackDamage();
     vector<Skill*> getSkills();
     Stats getStats();
     virtual void attack(Unit& enemy);
