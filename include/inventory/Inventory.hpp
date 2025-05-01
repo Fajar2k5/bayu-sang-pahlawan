@@ -8,6 +8,8 @@
 #include "../items/Potion.hpp"
 #include "../items/Pendant.hpp"
 #include "../unit/character/character.hpp"
+#include "../config/FileReader.hpp"
+#include "../items/ItemFactory.hpp"
 #include "InventoryException.hpp"
 
 class Inventory {
@@ -22,6 +24,8 @@ class Inventory {
     public:
         std::vector<std::pair<Item*, int>> backpack;
         Inventory() {backpack.push_back({nullptr, 0});}
+
+        void loadEquipmentFromFile(const std::string& filePath);
 
         bool checkExist(Item* item, int amount) const;
         bool checkFit(Item* item, int amount) const;

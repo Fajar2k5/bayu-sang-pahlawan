@@ -4,6 +4,27 @@
 #include <iomanip>
 using namespace std;
 
+void Inventory::loadEquipmentFromFile(const std::string& filePath) {
+    FileReader reader(filePath);
+
+    string slot, itemId, rank;
+    while (true) {
+        bool valid = reader.getNextItem(slot);
+        valid &= reader.getNextItem(itemId);
+        valid &= reader.getNextItem(rank);
+        if (!valid) break;
+        if (slot == "WEAPON") {
+            equip(&ItemFactory::createArmor(itemId, rank));
+        } else if (slot == "ARMOR_BODY") {
+            equip(&ItemFactory::createArmor(itemId, rank));
+        } else if (slot == "ARMOR_FOOT") {
+            equip(legArmor = &ItemFactory::createArmor(itemId, rank));
+        } else if (slot == "PENDANT") {
+            equip(&ItemFactory::createPendant(itemId, rank));
+        }
+    }
+}
+
 // Cek apakah item sudah ada di inventory dengan jumlah tertentu
 bool Inventory::checkExist(Item* item, int amount) const {
     for (const auto& pair : backpack) {
@@ -60,7 +81,6 @@ void Inventory::add(Item* item, int amount) {
 
     std::cout << "Backpack is full. Could not add item.\n";
 }
-
 
 // Menghapus item dari inventory
 void Inventory::remove(Item* item, int amount) {
