@@ -45,5 +45,6 @@ class Inventory {
         
         void loadInventory();  // Load inventory dari file
         void loadEquipment();  // Load equipment dari file
+        void setInventoryElement(int row, int col, Item* item, int amount);
 };
 #endif
