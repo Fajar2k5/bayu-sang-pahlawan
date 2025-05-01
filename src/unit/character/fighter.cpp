@@ -9,11 +9,11 @@ Fighter::Fighter() : Character()
     this->blockChance = 10;
 }
 
-Fighter::Fighter(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-                 int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
-                 int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float blockChance) : Character(name, type, level, maxHealth,
-                                                                                                      maxMana, healthRegen, manaRegen, attackDamage, defense,
-                                                                                                      str, dex, intel, skills, activeEffects,
+Fighter::Fighter(string name, int level, int maxHealth, int maxMana, int healthRegen,
+                 int manaRegen, float defense, int str, int dex, int intel, vector<Skill*> skills,
+                 int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float blockChance) : Character(name, level, maxHealth,
+                                                                                                      maxMana, healthRegen, manaRegen, 0, defense,
+                                                                                                      str, dex, intel, skills,
                                                                                                       exp, mastery, gold, inventory, expToLevelUp)
 {
     this->blockChance = blockChance;
@@ -27,6 +27,10 @@ Fighter::Fighter(const Fighter& other) : Character(other)
 
 Fighter::~Fighter() {
     
+}
+
+string Fighter::getCharacterType() {
+    return "Fighter";
 }
 
 float Fighter::getBlockChance()

@@ -43,9 +43,9 @@ void MobFactory::registerMobsFromFile(const std::string& filePath) {
         }
         if (!valid) break;
         if (mobType == "Basic") {
-            registerBasicMob(name, BasicMob(name, "Mob", 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), vector<Effect*>(), "Basic", 'E', healValue, expDrop));
+            registerBasicMob(name, BasicMob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop));
         } else if (mobType == "Boss") {
-            registerBossMob(name, BossMob(name, "Mob", 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), vector<Effect*>(), "Boss", 'E', healValue, expDrop));
+            registerBossMob(name, BossMob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop));
         }
 
         if (!reader.getNextLine()) break;

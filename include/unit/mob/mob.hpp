@@ -22,12 +22,13 @@ protected:
     vector<double> skillChance;
 public:
     Mob(/* args */);
-    Mob(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
-        string mobType, char rank, int healValue, int expDrop);
+    Mob(string name, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills,
+        char rank, int healValue, int expDrop);
     ~Mob();
     Mob(const Mob& other);
-    string getMobType();
+    string getUnitType() override;
+    virtual string getMobType() = 0;
     char getRank();
     void setRank(char newRank);
     int getHealValue();

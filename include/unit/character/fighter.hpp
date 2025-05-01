@@ -15,11 +15,12 @@ private :
 
 public :
     Fighter();
-    Fighter(string name, string type, int level, int maxHealth, int maxMana, int healthRegen,
-        int manaRegen, int attackDamage, float defense, int str, int dex, int intel, vector<Skill*> skills, vector<Effect*> activeEffects,
+    Fighter(string name, int level, int maxHealth, int maxMana, int healthRegen,
+        int manaRegen, float defense, int str, int dex, int intel, vector<Skill*> skills,
         int exp, int mastery, int gold, Inventory *inventory, int expToLevelUp, float blockChance);
     Fighter(const Fighter& other);
     ~Fighter();
+    string getCharacterType() override;
     float getBlockChance();
     bool blockAttack();
     void takeDamage(int enemyDamage);
