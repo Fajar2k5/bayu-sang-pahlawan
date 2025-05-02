@@ -57,6 +57,8 @@ bool Inventory::checkExist(Item* item, int amount) const {
 }
 
 bool Inventory::checkExistAny(Item* item) const {
+    if (item == nullptr) return false;
+    if (backpack.empty()) return false;
     for (const auto& pair : backpack) {
         if (pair.first->getId() == item->getId() && pair.first->getRarity() == item->getRarity()) {
             return true;

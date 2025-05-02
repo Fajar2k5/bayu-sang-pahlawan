@@ -2,3 +2,6 @@ drag_helmet "Dragon Helmet" Armor S Helmet 30 -
 drag_sword "Dragon Sword" Weapon A 20 fire -
 fire_pot "Fire Potion" Potion A -
 fire_pendant "Fire Pendant" Pendant S -
+bayu_helmet "Bayu's Helmet" Armor S Helmet 99 -
+bayu_leggings "Bayu's Kolor" Armor S Legging 99 -
+bayu_chestplate "Bayu's Kutang" Armor S Chestplate 99 -

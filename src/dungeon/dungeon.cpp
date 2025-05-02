@@ -270,7 +270,7 @@ void Dungeon::addChamber(Chamber* chamber) {
     cout << "Chamber added to dungeon." << endl;
 }
 bool Dungeon::checkDungeonFinished() {
-    if (chambers.empty()) {
+    if (chamberLeft == 0) {
         return true;
     }
     return false;
@@ -314,4 +314,8 @@ Chamber* Dungeon::getCurrentChamber() {
     } 
     cout << "No current chamber available.";
     throw ChamberLogicException("No current chamber available.");
+}
+void Dungeon::setChamberLeft(int chamberLeft) {
+    this->chamberLeft = chamberLeft;
+    cout << "Dungeon chamber left set." << endl;
 }

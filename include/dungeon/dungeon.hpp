@@ -157,6 +157,7 @@ class Dungeon {
         Chamber* getCurrentChamber();
         void resetDungeonChambers();
         int getChamberLeft();
+        void setChamberLeft(int chamberLeft);
 };
 
 #endif

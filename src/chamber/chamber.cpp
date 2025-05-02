@@ -9,24 +9,24 @@ Chamber::Chamber(int id, const string& rank, double diffScaling, int minMobLevel
     if (enemies.empty()) throw ChamberLogicException("Enemies list cannot be empty.");
 
     queue<Unit*> alliesCopy = allies;
-    while (!alliesCopy.empty()) {
-        if (!alliesCopy.front()) throw ChamberNullPointerException("Null pointer found in allies.");
-        Unit* cloned = alliesCopy.front()->clone();
-        this->allies.push(cloned);
-        initialAllies.push(cloned->clone());
-        alliesCopy.pop();
-    }
+    // while (!alliesCopy.empty()) {
+    //     if (!alliesCopy.front()) throw ChamberNullPointerException("Null pointer found in allies.");
+    //     Unit* cloned = alliesCopy.front()->clone();
+    //     this->allies.push(cloned);
+    //     initialAllies.push(cloned->clone());
+    //     alliesCopy.pop();
+    // }
 
     queue<Unit*> enemiesCopy = enemies;
-    while (!enemiesCopy.empty()) {
-        if (!enemiesCopy.front()) throw ChamberNullPointerException("Null pointer found in enemies.");
-        Unit* cloned = enemiesCopy.front()->clone();
-        this->enemies.push(cloned);
-        initialEnemies.push(cloned->clone());
-        enemiesCopy.pop();
-    }
+    // while (!enemiesCopy.empty()) {
+    //     if (!enemiesCopy.front()) throw ChamberNullPointerException("Null pointer found in enemies.");
+    //     Unit* cloned = enemiesCopy.front()->clone();
+    //     this->enemies.push(cloned);
+    //     initialEnemies.push(cloned->clone());
+    //     enemiesCopy.pop();
+    // }
 
-    battle = new Battle(this->enemies, this->allies, PLAYER_TURN);
+    battle = new Battle(enemiesCopy, alliesCopy, PLAYER_TURN);
     cout << "Chamber initialized." << endl;
 }
     
@@ -59,28 +59,28 @@ Chamber& Chamber::operator=(const Chamber& other) {
     return *this;
 }
 void Chamber::resetChamberBattle() {
-    while (!allies.empty()) {
-        delete allies.front();
-        allies.pop();
-    }
+    // while (!allies.empty()) {
+    //     delete allies.front();
+    //     allies.pop();
+    // }
     
     queue<Unit*> tempAllies = initialAllies;
-    while (!tempAllies.empty()) {
-        allies.push(tempAllies.front()->clone());
-        tempAllies.pop();
-    }
+    // while (!tempAllies.empty()) {
+    //     allies.push(tempAllies.front()->clone());
+    //     tempAllies.pop();
+    // }
     
-    while (!enemies.empty()) {
-        delete enemies.front();
-        enemies.pop();
-    }
+    // while (!enemies.empty()) {
+    //     delete enemies.front();
+    //     enemies.pop();
+    // }
     
     queue<Unit*> tempEnemies = initialEnemies;
-    while (!tempEnemies.empty()) {
-        enemies.push(tempEnemies.front()->clone());
-        tempEnemies.pop();
-    }
-    battle = new Battle(enemies, allies, PLAYER_TURN);
+    // while (!tempEnemies.empty()) {
+    //     enemies.push(tempEnemies.front()->clone());
+    //     tempEnemies.pop();
+    // }
+    battle = new Battle(tempEnemies, tempAllies, PLAYER_TURN);
     cout << "Chamber battle reset." << endl;
 }
 

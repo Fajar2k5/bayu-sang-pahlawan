@@ -71,6 +71,7 @@ public:
     friend void cheatOutCombat(Character& c, std::string input);
     friend void cheatInCombat(Dungeon& d, Character& c, std::string input);
     virtual Unit* clone() const = 0;
+    void setGodMode(bool godMode) { this->godMode = godMode; }
 };
 
 #endif

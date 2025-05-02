@@ -193,7 +193,8 @@ std::vector<std::string> battleOptions = {
     "2. Use Potion",
     "3. Use Skill",
     "4. Skip Turn",
-    "5. Run Away"
+    "5. Run Away",
+    "6. M?yst#r10us_**"
 };
 
 int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr) {
@@ -748,7 +749,7 @@ string inputCodeCheat() {
     std::cout << "\033[2A";
     std::cout << "\033[6C";
     string name;
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    // std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::getline(std::cin, name);
     return name;
   }

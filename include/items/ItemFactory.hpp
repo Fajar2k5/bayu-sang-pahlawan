@@ -30,6 +30,7 @@ public:
     static std::vector<std::string> getAllPendants();
     static std::vector<std::string> getAllPotionsNames();
     static std::vector<Potion*> getAllPotionsObjects();
+    static std::vector<Item*> getAllArmorObjects();
 
     // Register new items
     static void registerWeapon(const Weapon& weapon);

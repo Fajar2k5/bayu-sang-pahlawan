@@ -184,3 +184,10 @@ std::vector<Potion*> ItemFactory::getAllPotionsObjects() {
     }
     return potionsObjects;
 }
+std::vector<Item*> ItemFactory::getAllArmorObjects() {
+    std::vector<Item*> armorsObjects;
+    for (const auto& pair : armorRegistry) {
+        armorsObjects.push_back(pair.second.get());
+    }
+    return armorsObjects;
+}

@@ -205,9 +205,9 @@ int main() {
                 if (pressEnterToContinue()) {
                     clearScreen();
                     character = createCharacter();
-                    for (int i = 0; i < 100; i++) {
-                        character->levelUp();
-                    }
+                    // for (int i = 0; i < 100; i++) {
+                    //     character->levelUp();
+                    // }
                     player.push(character);
                     character->addGold(100000);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
@@ -728,7 +728,7 @@ int main() {
                     cout << "Benar" << endl;
                     
                     // Now it's safe to call methods on the chamber
-                    while (!(currentChamber->checkBattleStatus())) {
+                    while (!(currentChamber->checkBattleStatus()) && dung->getChamberLeft() > 0) {
                         cout << "Lanjut";
                         // Rest of your code
                         cout << "LAnjut";
@@ -746,23 +746,49 @@ int main() {
                                     enemiesPointerV.push_back(enemiesQ.front());
                                     enemiesQ.pop();
                                 }
+                                enemiesV.push_back("Cancel");
                                 int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally);
-                                Unit* target = enemiesPointerV[enemyNum];
-                                
-                                dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
-                                cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(ally->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", ally);
-                                currentChamber->nextTurn();
-                            } else if (action == 1) {
-
-                                int potid = cli_menu::runBattleMenu(ItemFactory::getAllPotionsNames(), "Pick a Potion", ally);
-                                vector<Potion*> potions = ItemFactory::getAllPotionsObjects();
-                                if (dynamic_cast<Character*>(ally)->getInventory().checkExistAny(potions[potid])) {
-                                    dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                if (enemyNum == enemiesV.size() - 1) {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the attack", ally);
                                 } else {
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have that potion", ally);
+                                    Unit* target = enemiesPointerV[enemyNum];
+                                    dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(ally->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", ally);
+                                    currentChamber->nextTurn();
                                 }
-                                currentChamber->nextTurn();
+                                
+                            } else if (action == 1) {
+                                Character* allyChar = dynamic_cast<Character*>(player.front());
+                                vector<Potion*> potions;
+                                vector<string> potionsV;
+                                for (auto potion : allyChar->getInventory().backpack) {
+                                    if (dynamic_cast<Potion*>(potion.first)) {
+                                        // cout << potion.first->getName() << endl;
+                                        potions.push_back(dynamic_cast<Potion*>(potion.first));
+                                        potionsV.push_back(potion.first->getName());
+                                    }
+                                }
+                                if (potionsV.empty()) {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any potions", ally);
+                                } else {
+                                    potionsV.push_back("Cancel");
+                                    int potid = cli_menu::runBattleMenu(potionsV, "Pick a Potion", ally);
+                                    if (potid == potionsV.size() - 1) {
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the potion use", ally);
+                                    } else {
+                                        dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                        currentChamber->nextTurn();
+                                    }
+                                }
+                                // int potid = cli_menu::runBattleMenu(ItemFactory::getAllPotionsNames(), "Pick a Potion", ally);
+                                // vector<Potion*> potions = ItemFactory::getAllPotionsObjects();
+                                // if (dynamic_cast<Character*>(ally)->getInventory().checkExistAny(potions[potid])) {
+                                //     dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
+                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                // } else {
+                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have that potion", ally);
+                                // }
 
                                 
                             } else if (action == 2) {
@@ -777,33 +803,45 @@ int main() {
                                 for (auto skill : skillsPointerV) {
                                     skillsV.push_back(skill->getName());
                                 }
-                                int skillNum = cli_menu::runBattleMenu(skillsV, "Choose Skill to Use", ally);
-                                Skill* target = skillsPointerV[skillNum];
+                                if (skillsV.empty()) {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally);
+                                    
+                                } else {
+                                    skillsV.push_back("Cancel");
+                                    int skillNum = cli_menu::runBattleMenu(skillsV, "Choose Skill to Use", ally);
+                                    if (skillNum == skillsV.size() - 1) {
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the skill use", ally);
+                                    } else {
+                                        // Use Skill
+                                        Skill* target = skillsPointerV[skillNum];
 
-                                vector<string> unitsV;
-                                vector<Unit*> unitsPointerV;
-                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getAllies())) {
-                                    unitsV.push_back(unit->getName());
+                                    vector<string> unitsV;
+                                    vector<Unit*> unitsPointerV;
+                                    for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getAllies())) {
+                                        unitsV.push_back(unit->getName());
+                                    }
+
+                                    for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getEnemies())) {
+                                        unitsV.push_back(unit->getName());
+                                    }
+
+                                    for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getAllies())) {
+                                        unitsPointerV.push_back(unit);
+                                    }
+
+                                    for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getEnemies())) {
+                                        unitsPointerV.push_back(unit);
+                                    }
+
+                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally);
+                                    
+                                    dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
+                                    currentChamber->nextTurn();
+                                    }
+                                    
                                 }
-
-                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getEnemies())) {
-                                    unitsV.push_back(unit->getName());
-                                }
-
-                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getAllies())) {
-                                    unitsPointerV.push_back(unit);
-                                }
-
-                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getEnemies())) {
-                                    unitsPointerV.push_back(unit);
-                                }
-
-                                cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally);
-                                
-                                dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
-                                cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
-                                currentChamber->nextTurn();
-                                
+                            
                             } else if (action == 3) {
                                 // Skip Turn
                                 cli_menu::runBattleMenu(cli_menu::okayStringV, "You skipped this turn", ally);
@@ -818,6 +856,64 @@ int main() {
                                     break;
                                 } else {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "Bayu bangga denganmu.", ally);
+                                }
+                            } else if (action == 5) {
+                                // M?yst#r10us_**
+                                int myster = cli_menu::runBattleMenu(cli_menu::yesNoStringV, "Jangan masuk, hanya orang sigma\nyang diperbolehkan!", ally);
+                                if (myster == 0) {
+                                    Character* chara = dynamic_cast<Character*>(player.front());
+                                    cli_menu::runMenu(cli_menu::okayStringV, "M I  S   T   E  R I", IOHandler::berkah);
+                                    string code = "apalah";
+                                    vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE", "FINISH_DUNGEON"};
+                                    bool keluar = false;
+                                    while (!isStringEqual(code, "back"/*  */)) {
+                                        std::string code = inputCodeCheat();
+                                        if (isStringEqual(code, "back")) {
+                                            cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
+                                            break;
+                                        }
+                                        if (isStringEqual(code, "ADD_GOLD")) {
+                                            character->addGold(10000);
+                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            cli_menu::runMenu(cli_menu::okayStringV, "Added 1000 gold to player.\n", IOHandler::berkah);
+                                        } else if (isStringEqual(code, "HESOYAM")) {
+                                            vector<Item*> items = ItemFactory::getAllArmorObjects();
+                                            for (auto item : items) {
+                                                if (item->getId() == "bayu_helmet") {
+                                                    character->getInventory().add(item, 1);
+                                                    character->getInventory().equip(item);
+                                                } else if (item->getId() == "bayu_chestplate") {
+                                                    character->getInventory().add(item, 1);
+                                                    character->getInventory().equip(item);
+                                                } else if (item->getId() == "bayu_leggings") {
+                                                    character->getInventory().add(item, 1);
+                                                    character->getInventory().equip(item);
+                                                }
+                                            }
+                                            character->addGold(500);
+                                            character->heal(character->getMaxHealth().calculateValue());
+                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                        } else if (isStringEqual(code, "BAYUSANGPAHLAWAN")) {
+                                            player.front()->setGodMode(true);
+                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            cli_menu::runMenu(cli_menu::okayStringV, "God mode activated for player.\nBerkah bayu menghampirimu..", IOHandler::berkah);
+                                        } else if (isStringEqual(code, "NO_GOD_MODE")) {
+                                            player.front()->setGodMode(false);
+                                            cli_menu::runMenu(cli_menu::okayStringV, "God mode deactivated for player.\nBayu telah meninggalkanmu..", IOHandler::berkah);
+                                        } else if (isStringEqual(code, "FINISH_DUNGEON")) {
+                                            dung->setChamberLeft(0);
+                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            cli_menu::runMenu(cli_menu::okayStringV, "Dungeon finished.\n", IOHandler::berkah);
+                                        } else if (isStringEqual(code, "back")) {
+                                            cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
+                                            keluar = true;
+                                            break;
+                                        } else {
+                                            cli_menu::runMenu(cli_menu::okayStringV, "Kamu bohong, Bayu Sang Pahlawan\ntidak pernah mengatakan hal seperti itu...");
+                                        }
+                                    }
+                                } else {
+                                cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
                                 }
                             }
                         }
@@ -861,7 +957,6 @@ int main() {
                     }
                     if (dung->checkLose()) {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You lost the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
-                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the dungeon!");
                         character->removeGold(dungGoldPenalty);
                         character->addExp(-dungExpReward);
                         cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
