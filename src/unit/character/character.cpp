@@ -94,5 +94,5 @@ void Character::display()
     cout << "Experience: " << this->exp << endl;
     cout << "Mastery: " << this->mastery << endl;
     cout << "Gold: " << this->gold << endl;
-    this->inventory->displayBackpack();
+    // this->inventory->displayBackpack();
 }

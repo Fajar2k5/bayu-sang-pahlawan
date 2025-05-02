@@ -56,6 +56,15 @@ bool Inventory::checkExist(Item* item, int amount) const {
     return false;
 }
 
+bool Inventory::checkExistAny(Item* item) const {
+    for (const auto& pair : backpack) {
+        if (pair.first->getId() == item->getId() && pair.first->getRarity() == item->getRarity()) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // Cek apakah item dapat masuk ke inventory berdasarkan kapasitas
 bool Inventory::checkFit(Item* item, int amount) const {
     int free = 0;

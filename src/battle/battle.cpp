@@ -196,20 +196,24 @@ int Battle::endBattle() {
     }
 }
 void Battle::nextTurn() {
+    // if (enemies.empty()) throw BattleLogicException("No enemies to attack");
+    // if (allies.empty()) throw BattleLogicException("No allies to attack");
     if (turn == PLAYER_TURN) {
+        if (!allyTurns.empty()) {
+            allyTurns.pop();
+        }
         if (allyTurns.empty()) {
             turn = ENEMY_TURN;
             allyTurns = allies;
-        } else {
-            allyTurns.pop();
         }
     }
-    if (turn == ENEMY_TURN) {
+    else if (turn == ENEMY_TURN) {
+        if (!enemyTurns.empty()) {
+            enemyTurns.pop();
+        }
         if (enemyTurns.empty()) {
             turn = PLAYER_TURN;
             enemyTurns = enemies;
-        } else {
-            enemyTurns.pop();
         }
     }
     cout << "Turn changed." << endl;
@@ -218,6 +222,10 @@ void Battle::nextTurn() {
     } else {
         cout << "Enemy's turn." << endl;
     }
+    // if (enemies.empty()) throw BattleLogicException("No enemies to attack");
+    // if (allies.empty()) throw BattleLogicException("No allies to attack");
+    // if (allyTurns.empty()) throw BattleTurnException("No ally ready to attack");
+    // if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to attack");
 }
 void Battle::currentTurnAttack(Unit* target) {
     if (!target) throw BattleNullPointerException("Target pointer is null.");
@@ -281,7 +289,7 @@ void Battle::currentTurnUsePotion(Potion* potion) {
     cout << "Current turn use potion executed." << endl;
 }
 bool Battle::isBattleOver() const {
-    return enemies.empty() || allies.empty();
+    return enemies.empty() || allies.empty() || enemyTurns.empty() || allyTurns.empty();
 }
 void Battle::currentTurnAddEffect(Effect* effect) {
     if (!effect) throw BattleNullPointerException("Effect pointer is null.");
@@ -311,71 +319,79 @@ void Battle::currentTurnUseSkillTo(Unit* target, Skill* skill) {
     if (turn == PLAYER_TURN) {
         if (allyTurns.empty()) throw BattleTurnException("No ally ready to use skill");
         if (dynamic_cast<Mob*>(target)) {
-            if (enemies.empty()) throw BattleTurnException("No enemy to use skill to");
-            queue<Unit*> enemies2 = enemies;
-            while (!enemies2.empty() && enemies2.front() != target) {
-                enemies2.pop();
-            }
-            if (enemies2.empty()) {
-                throw BattleLogicException("Target not found.");
-                cout << "Target not found." << endl;
-                return;
-            } else {
-                allyTurns.front()->useSkill(skill, *enemies2.front());
-                if (enemies2.front()->getCurrentHealth() <= 0) {
-                    removeEnemy(enemies2.front());
+            if (allyTurns.empty()) throw BattleTurnException("No ally ready to attack");
+            if (enemies.empty()) throw BattleLogicException("No enemies to attack");
+            bool found = false;
+            queue<Unit*> temp = enemies;
+            while (!temp.empty()) {
+                if (temp.front() == target) {
+                    found = true;
+                    break;
                 }
+                temp.pop();
+            }
+            if (!found) throw BattleInvalidTargetException("Target not found in enemy queue");
+
+            allyTurns.front()->useSkill(skill, *target);
+            if (target->getCurrentHealth() <= 0) {
+                removeEnemy(target);
             }
         } else if (dynamic_cast<Character*>(target)) {
-            if (allies.empty()) throw BattleTurnException("No allies to use skill to");
-            queue<Unit*> allies2 = allies;
-            while (!allies2.empty() && allies2.front() != target) {
-                allies2.pop();
-            }
-            if (allies2.empty()) {
-                throw BattleLogicException("Target not found.");
-                cout << "Target not found." << endl;
-                return;
-            } else {
-                enemyTurns.front()->useSkill(skill, *allies2.front());
-                if (allies2.front()->getCurrentHealth() <= 0) {
-                    removeAlly(allies2.front());
+            if (allyTurns.empty()) throw BattleTurnException("No ally ready");
+            if (allies.empty()) throw BattleLogicException("No allies to use skill to");
+            bool found = false;
+            queue<Unit*> temp = allies;
+            while (!temp.empty()) {
+                if (temp.front() == target) {
+                    found = true;
+                    break;
                 }
+                temp.pop();
+            }
+            if (!found) throw BattleInvalidTargetException("Target not found in allies queue");
+
+            allyTurns.front()->useSkill(skill, *target);
+            if (target->getCurrentHealth() <= 0) {
+                removeAlly(target);
             }
         }
     } else {
         if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to use skill");
         if (dynamic_cast<Mob*>(target)) {
-            if (enemies.empty()) throw BattleTurnException("No enemies to use skill to");
-            queue<Unit*> allies2 = allies;
-            while (!allies2.empty() && allies2.front() != target) {
-                allies2.pop();
-            }
-            if (allies2.empty()) {
-                throw BattleLogicException("Target not found.");
-                cout << "Target not found." << endl;
-                return;
-            } else {
-                enemyTurns.front()->useSkill(skill, *allies2.front());
-                if (allies2.front()->getCurrentHealth() <= 0) {
-                    removeAlly(allies2.front());
+            if (enemyTurns.empty()) throw BattleTurnException("No enemies ready");
+            if (enemies.empty()) throw BattleLogicException("No enemies to use skill to");
+            bool found = false;
+            queue<Unit*> temp = enemies;
+            while (!temp.empty()) {
+                if (temp.front() == target) {
+                    found = true;
+                    break;
                 }
+                temp.pop();
+            }
+            if (!found) throw BattleInvalidTargetException("Target not found in enemy queue");
+
+            enemyTurns.front()->useSkill(skill, *target);
+            if (target->getCurrentHealth() <= 0) {
+                removeEnemy(target);
             }
         } else if (dynamic_cast<Character*>(target)) {
-            if (allies.empty()) throw BattleTurnException("No ally to use skill to");
-            queue<Unit*> enemies2 = enemies;
-            while (!enemies2.empty() && enemies2.front() != target) {
-                enemies2.pop();
-            }
-            if (enemies2.empty()) {
-                throw BattleLogicException("Target not found.");
-                cout << "Target not found." << endl;
-                return;
-            } else {
-                allyTurns.front()->useSkill(skill, *enemies2.front());
-                if (enemies2.front()->getCurrentHealth() <= 0) {
-                    removeEnemy(enemies2.front());
+            if (enemyTurns.empty()) throw BattleTurnException("No enemies ready");
+            if (allies.empty()) throw BattleLogicException("No allies to use skill to");
+            bool found = false;
+            queue<Unit*> temp = allies;
+            while (!temp.empty()) {
+                if (temp.front() == target) {
+                    found = true;
+                    break;
                 }
+                temp.pop();
+            }
+            if (!found) throw BattleInvalidTargetException("Target not found in enemy queue");
+
+            enemyTurns.front()->useSkill(skill, *target);
+            if (target->getCurrentHealth() <= 0) {
+                removeAlly(target);
             }
         }
     }
@@ -540,5 +556,14 @@ void Battle::sortEnemiesByAgility() {
     });
     for (Unit* enemy : enemyVector) {
         enemies.push(enemy);
+    }
+}
+Unit* Battle::getCurrentActiveUnit() {
+    if (turn == PLAYER_TURN) {
+        if (allyTurns.empty()) throw BattleTurnException("No ally ready to attack");
+        return allyTurns.front();
+    } else {
+        if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to attack");
+        return enemyTurns.front();
     }
 }

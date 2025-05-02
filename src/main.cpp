@@ -194,7 +194,7 @@ int main() {
 
         switch (command) {
             case 1: {
-                printAnimated(IOHandler::lore, 20);
+                printAnimated(IOHandler::lore, 1);
                 std::this_thread::sleep_for(std::chrono::seconds(3));
                 IOHandler::showMessage(IOHandler::musuh); cout << std::endl;
                 cout << "> Press Enter to continue" << endl;
@@ -205,7 +205,11 @@ int main() {
                 if (pressEnterToContinue()) {
                     clearScreen();
                     character = createCharacter();
+                    for (int i = 0; i < 100; i++) {
+                        character->levelUp();
+                    }
                     player.push(character);
+                    character->addGold(100000);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
                     if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 }
@@ -232,6 +236,7 @@ int main() {
         // choice = cli_menu::runMenu(options, "Main Menu");
         // std::cout << "You chose: " << options[choice] << "\n";
         while (true) {
+            player.front()->heal(10000);
             IOHandler::showMessage(IOHandler::title);
             std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
             choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);
@@ -707,46 +712,193 @@ int main() {
                 Dungeon* dung = new Dungeon(dungRank, dungGoldReward, dungExpReward,
                 dungGoldPenalty, dungExpPenalty, player);
 
-                    character->removeGold(dungEntryCost);
-                    cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
-                    int action;
-                    while (!(dung->checkDungeonFinished())) {
-                        while (!(dung->getCurrentChamber()->checkBattleStatus())) {
-                            if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
-                                action = cli_menu::runBattleMenu(cli_menu::battleOptions, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName(), character->getCharacterType());
-                                if (action == 0) {
-                                    // Attack
-                                    vector<string> enemiesV;
-                                    vector<Unit*> enemiesPointerV;
-                                    queue<Unit*> enemiesQ = dung->getCurrentChamber()->getEnemies();
-                                    while (!enemiesQ.empty()) {
-                                        enemiesV.push_back(enemiesQ.front()->getName());
-                                        enemiesPointerV.push_back(enemiesQ.front());
-                                        enemiesQ.pop();
-                                    }
-                                    int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", character->getCharacterType());
-                                    Unit* target = enemiesPointerV[enemyNum];
-                                    dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
-                                } else if (action == 1) {
-                                    // Use Item
-                                    
-                                } else if (action == 2) {
-                                    // Use Skill
-                                    
-                                } else if (action == 3) {
-                                    // Skip Turn
-                                    
-                                } else if (action == 4) {
-                                    // Run Away
-                                    
+                character->removeGold(dungEntryCost);
+                cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
+                int action;
+                // Add null checks
+                while (!(dung->checkDungeonFinished() || dung->checkLose())) {
+                    bool ranAway = false;
+                    cout << "test;;;;";
+                    // First check if getCurrentChamber() returns a valid pointer
+                    Chamber* currentChamber = dung->getCurrentChamber();
+                    if (!currentChamber) {
+                        std::cout << "Error: Current chamber is null!" << std::endl;
+                        throw DungeonLogicException("Current chamber is null.");
+                    }
+                    cout << "Benar" << endl;
+                    
+                    // Now it's safe to call methods on the chamber
+                    while (!(currentChamber->checkBattleStatus())) {
+                        cout << "Lanjut";
+                        // Rest of your code
+                        cout << "LAnjut";
+                        if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
+                            Unit* ally = dung->getCurrentChamber()->getCurrentActiveUnit();
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName() + "'s Turn", ally);
+                            action = cli_menu::runBattleMenu(cli_menu::battleOptions, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName(), ally);
+                            if (action == 0) {
+                                // Attack
+                                vector<string> enemiesV;
+                                vector<Unit*> enemiesPointerV;
+                                queue<Unit*> enemiesQ = dung->getCurrentChamber()->getEnemies();
+                                while (!enemiesQ.empty()) {
+                                    enemiesV.push_back(enemiesQ.front()->getName());
+                                    enemiesPointerV.push_back(enemiesQ.front());
+                                    enemiesQ.pop();
+                                }
+                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally);
+                                Unit* target = enemiesPointerV[enemyNum];
+                                
+                                dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(ally->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", ally);
+                                currentChamber->nextTurn();
+                            } else if (action == 1) {
+
+                                int potid = cli_menu::runBattleMenu(ItemFactory::getAllPotionsNames(), "Pick a Potion", ally);
+                                vector<Potion*> potions = ItemFactory::getAllPotionsObjects();
+                                if (dynamic_cast<Character*>(ally)->getInventory().checkExistAny(potions[potid])) {
+                                    dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                } else {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have that potion", ally);
+                                }
+                                currentChamber->nextTurn();
+
+                                
+                            } else if (action == 2) {
+                                // Use Skill
+                                ally->addSkill(SkillRegistry::getSkill("dragon").get());
+                                ally->addSkill(SkillRegistry::getSkill("dragon2").get());
+                                ally->addSkill(SkillRegistry::getSkill("dragon3").get());
+                                ally->addSkill(SkillRegistry::getSkill("nuke").get());
+
+                                vector<string> skillsV;
+                                vector<Skill*> skillsPointerV = ally->getSkills();
+                                for (auto skill : skillsPointerV) {
+                                    skillsV.push_back(skill->getName());
+                                }
+                                int skillNum = cli_menu::runBattleMenu(skillsV, "Choose Skill to Use", ally);
+                                Skill* target = skillsPointerV[skillNum];
+
+                                vector<string> unitsV;
+                                vector<Unit*> unitsPointerV;
+                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getAllies())) {
+                                    unitsV.push_back(unit->getName());
+                                }
+
+                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getEnemies())) {
+                                    unitsV.push_back(unit->getName());
+                                }
+
+                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getAllies())) {
+                                    unitsPointerV.push_back(unit);
+                                }
+
+                                for (auto unit : cli_menu::unitQueToVector(dung->getCurrentChamber()->getEnemies())) {
+                                    unitsPointerV.push_back(unit);
+                                }
+
+                                cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally);
+                                
+                                dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
+                                currentChamber->nextTurn();
+                                
+                            } else if (action == 3) {
+                                // Skip Turn
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You skipped this turn", ally);
+                                currentChamber->nextTurn();
+                                
+                            } else if (action == 4) {
+                                // Run Away
+                                int conf = cli_menu::runBattleMenu(cli_menu::yesNoStringV, "Yakin kah?\nBayu sang pahlawan\ntidak pernah lari\ndan selalu menelusuri\nseluruh dungeon...", ally);
+                                if (conf == 0) {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the battle", ally);
+                                    ranAway = true;
+                                    break;
+                                } else {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "Bayu bangga denganmu.", ally);
                                 }
                             }
-                            dung->getCurrentChamber()->getBattle()->nextTurn();
                         }
-                    }
-                    break;
-                }
+                        else if (dung->getCurrentChamber()->getCurrentTurn() == ENEMY_TURN) {
+                            Unit* enemy = dung->getCurrentChamber()->getCurrentActiveUnit();
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, "Enemy's Turn");
+                            vector<string> alliesV;
+                            vector<Unit*> alliyPointerV;
+                            queue<Unit*> alliesQ = dung->getCurrentChamber()->getAllies();
+                            while (!alliesQ.empty()) {
+                                alliesV.push_back(alliesQ.front()->getName());
+                                alliyPointerV.push_back(alliesQ.front());
+                                alliesQ.pop();
+                            }
+                            int allyNum = rand() % alliesV.size();
+                            Unit* target = alliyPointerV[allyNum];
+                            dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
 
+                            cout << "Enemy attacked " << endl;
+                            cli_menu::runBattleMenu(cli_menu::okayStringV,  enemy->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(enemy->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", enemy);
+                            currentChamber->nextTurn();
+                        }
+                        cout << "Di sini" << endl;
+                        if (dung->getCurrentChamber()->checkBattleStatus()) {
+                            if (dung->getCurrentChamber()->checkCurrentWinOrLose() == WIN_BATTLE) {
+                                if (dung->getChamberLeft() > 1)
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You won the battle!\nAdvancing to the next chamber...");
+                                else {
+
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You won the battle!\nYou have cleared the dungeon!");
+                                    dung->nextChamber();
+                                    break;
+                                }
+                                dung->nextChamber();
+                            } else {
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You lost the battle!");
+                            }
+                        }
+                        cout << "Di situ" << endl;
+                        // currentChamber->nextTurn();
+                    }
+                    if (dung->checkLose()) {
+                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You lost the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
+                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the dungeon!");
+                        character->removeGold(dungGoldPenalty);
+                        character->addExp(-dungExpReward);
+                        cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        if (dungRank == "Special" && dung->getNewItems().size() > 0) {
+                            for (auto item : dung->getNewItems()) {
+                                character->getInventory().add(item, 1);
+                            }
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, "You found new items in the dungeon!\nThey have been added\nto your inventory");
+                        }
+                        break;
+                    }
+                    if (dung->checkDungeonFinished()) {
+                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You finished the dungeon!\nYou gained " + std::to_string(dungGoldReward) + " Gold\nand " + std::to_string(dungExpReward) + " Exp");
+                        character->addGold(dungGoldReward);
+                        character->addExp(dungExpReward);
+                        cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        if (dung->getNewItems().size() > 0) {
+                            for (auto item : dung->getNewItems()) {
+                                character->getInventory().add(item, 1);
+                            }
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, "You found new items in the dungeon!\nThey have been added\nto your inventory");
+                        }
+                        break;
+                    }
+                    if (ranAway) {
+                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
+                        character->removeGold(dungGoldPenalty);
+                        character->addExp(-dungExpReward);
+                        cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        break;
+                    }
+                }
+                
+                location = MAIN_MENU;
+                break;
+            }
+            
             // break; // jika case valid (1/2), keluar loop
         }
     

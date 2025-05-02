@@ -109,6 +109,7 @@ class Dungeon {
         // Stats initialStats;
         // probably not needed, just in case to keep track of which chamber
         int chamberIdCounter;
+        int chamberLeft;
     public:
         // Constructor
         Dungeon(const string& rank, int goldReward, int expReward,
@@ -155,6 +156,7 @@ class Dungeon {
         bool checkLose();
         Chamber* getCurrentChamber();
         void resetDungeonChambers();
+        int getChamberLeft();
 };
 
 #endif

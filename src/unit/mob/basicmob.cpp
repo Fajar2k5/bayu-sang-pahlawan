@@ -60,6 +60,7 @@ void BasicMob::decideMove(Unit& enemy) {
 }
 
 void BasicMob::display() {
+    Unit::display();
     cout << "Basic Mob" << endl;
     cout << "Name : " << this->name << endl;
     cout << "Level : " << this->level << endl;

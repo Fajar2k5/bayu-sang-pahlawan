@@ -191,9 +191,9 @@ bool Chamber::checkBattleStatus() {
 }
 int Chamber::checkCurrentWinOrLose() {
     if (battle->isAlliesEmpty()) {
-        return WIN_BATTLE;
-    } else if (battle->isEnemiesEmpty()) {
         return LOSE_BATTLE;
+    } else if (battle->isEnemiesEmpty()) {
+        return WIN_BATTLE;
     } else {
         return BATTLE_RUN_AWAY;
     }
@@ -212,4 +212,11 @@ void Chamber::setBattle(Battle* battle) {
     if (!battle) throw ChamberNullPointerException("Battle pointer is null.");
     this->battle = battle;
     cout << "Chamber battle set." << endl;
+}
+void Chamber::nextTurn() {
+    battle->nextTurn();
+    cout << "Chamber next turn." << endl;
+}
+Unit* Chamber::getCurrentActiveUnit() {
+    return battle->getCurrentActiveUnit();
 }

@@ -57,6 +57,7 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
     } else {
         throw DungeonLogicException("Invalid rank: " + rank);
     }
+    this->chamberLeft = chamberCount;
     this->allies = allies;
     // srand(time(0));
     this->doubleDungeon = (rand() % 2 == 0);
@@ -66,7 +67,7 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
     for (int i = 0; i < chamberCount; ++i) {
         enemies = queue<Unit*>();
         cout << "Creating chamber " << i << "..." << endl;
-        for (int j = 0; j < N; ++j) {
+        for (int j = 0; j < (((i < 4) && (this->rank == "Special")) ? (i+1) : N); ++j) {
             if (rank == "Special") {
                 levelUp = i;
             } else {
@@ -137,12 +138,13 @@ Dungeon& Dungeon::operator=(const Dungeon& other) {
 
 void Dungeon::resetDungeonChambers() {
     // srand(time(0));
+    this->chamberLeft = chamberCount;
     doubleDungeon = (rand() % 2 == 0);
     int N = 5 * (doubleDungeon ? 2 : 1);
     int levelUp;
     queue<Unit*> enemies;
     for (int i = 0; i < chamberCount; ++i) {
-        for (int j = 0; j < N; ++j) {
+        for (int j = 0; j < (((i < 4) && (this->rank == "Special")) ? (i+1) : N); ++j) {
             if (rank == "Special") {
                 levelUp = i;
             } else {
@@ -284,17 +286,27 @@ void Dungeon::nextChamber() {
     if (!chambers.empty()) {
         chambers.pop();
         chamberIdCounter++;
+        chamberLeft--;
     }
     cout << "Next chamber." << endl;
 }
+
+int Dungeon::getChamberLeft() {
+    return chamberLeft;
+}
+
 bool Dungeon::checkLose() {
+    if (chambers.empty()) {
+        return false;
+    }
     if (!chambers.empty()) {
         Chamber* currentChamber = chambers.front();
-        if (currentChamber->checkBattleStatus() == LOSE_BATTLE) {
+        if (currentChamber->getBattle()->getAllies().empty()) {
             return true;
         }
+        return false;
     }
-    return false;
+    return true;
 }
 Chamber* Dungeon::getCurrentChamber() {
     if (!chambers.empty()) {

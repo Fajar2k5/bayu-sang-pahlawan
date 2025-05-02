@@ -57,6 +57,8 @@ class Chamber {
         void setCurrentTurn(int turn);
         Battle* getBattle();
         void setBattle(Battle* battle);
+        void nextTurn();
+        Unit* getCurrentActiveUnit();
     };
 
 #endif

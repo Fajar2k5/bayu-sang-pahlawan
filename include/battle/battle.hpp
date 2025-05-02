@@ -71,6 +71,7 @@ class Battle {
         void removeEffectFromUnit(Unit* unit, Effect* effect);
         void advanceEnemyInQueue(Unit* mob, int steps);
         void sortEnemiesByAgility();
+        Unit* getCurrentActiveUnit();
 };
 
 #endif

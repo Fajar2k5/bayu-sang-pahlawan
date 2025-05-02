@@ -129,26 +129,39 @@ std::vector<Unit*> unitQueToVector(const std::queue<Unit*>& q) {
 }
 
 void printMenu(const std::string& title, const std::vector<std::string>& options, int selected, const std::string& banner = "") {
-
     if (!banner.empty()) {
         std::cout << banner << "\n";
     }
 
-    int width = getMax2(getMaxOptionWidth(options), title.length()) + 6;
-    int titlePad = (width - title.length()) / 2;
+    // Split title by newline into lines
+    std::vector<std::string> titleLines;
+    std::stringstream ss(title);
+    std::string line;
+    while (std::getline(ss, line)) {
+        titleLines.push_back(line);
+    }
+
+    // Determine width based on the longest title or option line
+    int maxTitleWidth = 0;
+    for (const auto& l : titleLines)
+        maxTitleWidth = std::max(maxTitleWidth, (int)l.length());
+
+    int width = getMax2(getMaxOptionWidth(options), maxTitleWidth) + 6;
+
     std::string top = "╔" + repeat("═", width) + "╗";
     std::string bottom = "╚" + repeat("═", width) + "╝";
 
     std::cout << "\n\n";
     std::cout << "    " << top << "\n";
-    std::cout << "    " << "║" << repeat(" ", titlePad) << title << repeat(" ", width - titlePad - title.length()) << "║\n";
-    std::cout << "    " << "╠" + repeat("═", width) + "╣\n";
+    for (const auto& tline : titleLines) {
+        int pad = (width - tline.length()) / 2;
+        std::cout << "    ║" << repeat(" ", pad) << tline
+                  << repeat(" ", width - pad - tline.length()) << "║\n";
+    }
+    std::cout << "    ╠" << repeat("═", width) << "╣\n";
 
     for (int i = 0; i < options.size(); ++i) {
-        std::string line = "  " + options[i];
-        line += repeat(" ", width - 2 - options[i].length());
-
-        std::cout << "    " << "║ ";
+        std::cout << "    ║ ";
         setColor(i == selected);
         std::cout << (i == selected ? ">" : " ") << " " << options[i]
                   << repeat(" ", width - 4 - options[i].length()) << " ";
@@ -157,9 +170,8 @@ void printMenu(const std::string& title, const std::vector<std::string>& options
     }
 
     std::cout << "    " << bottom << "\n";
-    if (err_msg != "") {
-        std::cout << "System: ";    
-        std::cout << err_msg << "\n";
+    if (!err_msg.empty()) {
+        std::cout << "System: " << err_msg << "\n";
     }
 }
 
@@ -173,15 +185,18 @@ char getInput() {
 #endif
 }
 
+std::vector<std::string> okayStringV = {"Okay"};
+std::vector<std::string> yesNoStringV = {"Yes", "No"};
+
 std::vector<std::string> battleOptions = {
     "1. Attack",
-    "2. Use Item",
+    "2. Use Potion",
     "3. Use Skill",
     "4. Skip Turn",
     "5. Run Away"
 };
 
-int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", string characterType = "") {
+int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr) {
     int selected = 0;
     // string displayName;
 
@@ -189,17 +204,17 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
     setBufferedInput(false);
 #endif
     string banner;
-    if (characterType == "") {
-        banner = IOHandler::battleBanner;
-    } else if (characterType == "Fighter") {
+    if (unit == nullptr || unit->getUnitType() == "Mob") {
+        banner = IOHandler::musuh;
+    } else if (dynamic_cast<Fighter*>(unit)) {
         banner = IOHandler::fighter;
-    } else if (characterType == "Berserker") {
+    } else if (dynamic_cast<Berserker*>(unit)) {
         banner = IOHandler::berserker;
-    } else if (characterType == "Assassin") {
+    } else if (dynamic_cast<Assassin*>(unit)) {
         banner = IOHandler::assassin;
-    } else if (characterType == "Mage") {
+    } else if (dynamic_cast<Mage*>(unit)) {
         banner = IOHandler::mage;
-    } else if (characterType == "Necromancer") {
+    } else if (dynamic_cast<Necromancer*>(unit)) {
         banner = IOHandler::necromancer;
     }
     while (true) {
@@ -209,8 +224,9 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
         #else
         std::cout << "\033[2J\033[H";
         #endif
+        cout << IOHandler::battleBanner << endl;
         cout << banner << endl;
-        cout << IOHandler::musuh << endl;
+        if (unit != nullptr) unit->display();
         printMenu(title, options, selected);
         char ch = getInput();
 

@@ -32,6 +32,7 @@ class Inventory {
         void loadEquipmentFromFile(const std::string& filePath);
 
         bool checkExist(Item* item, int amount) const;
+        bool checkExistAny(Item* item) const;  // Mengecek apakah item ada di inventory
         bool checkFit(Item* item, int amount) const;
         bool checkGold(Character& player,int amount) const;  // Mengecek apakah pemain memiliki cukup gold
         

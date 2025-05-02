@@ -169,3 +169,18 @@ unique_ptr<Item> ItemFactory::createItem(std::string id, std::string rarity) {
     return move(item);
 }
 
+std::vector<std::string> ItemFactory::getAllPotionsNames() {
+    std::vector<std::string> potionsNames;
+    for (const auto& pair : potionRegistry) {
+        potionsNames.push_back(pair.second.get()->getName());
+    }
+    return potionsNames;
+}
+
+std::vector<Potion*> ItemFactory::getAllPotionsObjects() {
+    std::vector<Potion*> potionsObjects;
+    for (const auto& pair : potionRegistry) {
+        potionsObjects.push_back(pair.second.get());
+    }
+    return potionsObjects;
+}
