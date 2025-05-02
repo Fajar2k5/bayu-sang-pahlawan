@@ -143,6 +143,10 @@ void Unit::attack(Unit& enemy) {
 }
 
 void Unit::takeDamage(int enemyDamage) {
+    if (godMode)
+    {
+        return;
+    }
     int damageTaken = calculateDamage(enemyDamage, this->defense.calculateValue());
     this->currentHealth -= damageTaken; 
 }
@@ -164,7 +168,7 @@ void Unit::heal(int healValue) {
 void Unit::restoreMana(int manaValue) {
     if (this->currentMana + manaValue > this->maxMana.calculateValue())
     {
-        this->currentHealth = this->maxMana.calculateValue();
+        this->currentMana = this->maxMana.calculateValue();
         return;
     }
     this->currentMana += manaValue;
@@ -188,6 +192,10 @@ void Unit::removeSkill(Skill* deleteSkill) {
 }
 
 void Unit::addEffect(Effect* newEffect) {
+    if (godMode)
+    {
+        return;
+    }
     this->activeEffects.push_back(newEffect);
 }
 
@@ -201,13 +209,22 @@ void Unit::removeEffect(Effect* deleteEffect) {
 }
 
 void Unit::nextTurn() {
-    this->heal(this->healthRegen.calculateValue());
-    this->restoreMana(this->manaRegen.calculateValue());
+    if (this->getUnitType() == "Mob" || this->getUnitType() == "BossMob" || this->getUnitType() == "BasicMob"){
+        return;
+    }
+    if (godMode)
+    {
+        this->restoreMana((this->maxMana.calculateValue() - this->currentMana));
+        return;
+    }
+    this->heal(healthRegen.calculateValue());
+    this->restoreMana(manaRegen.calculateValue());
 }
 
 void Unit::reset() {
     this->currentHealth = this->maxHealth.calculateValue();
     this->currentMana = this->maxMana.calculateValue();
+    this->activeEffects.clear();
 }
 
 void Unit::display() {

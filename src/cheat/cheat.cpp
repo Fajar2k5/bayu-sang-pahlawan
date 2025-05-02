@@ -31,9 +31,9 @@ void cheatOutCombat(Character& player,string cheatCode) {
         player.heal(player.getMaxHealth().calculateValue());
     } else if (command == "BAYUSANGPAHLAWAN"){
         player.reset();
-        // player.godMode=true; // perlu nambahin atribut dan setter godmode di unit
+        player.godMode = true;
     } else if (command == "NO_GOD_MODE"){
-        // player.godMode=false; // perlu nambahin atribut dan setter godmode di unit
+        player.godMode = false;
     }
 }
 void cheatInCombat(Dungeon& dungeon,Character& player,string cheatCode) {

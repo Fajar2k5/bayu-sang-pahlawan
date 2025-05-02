@@ -8,6 +8,7 @@
 #include "stats.hpp"
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
+#include "../cheat/cheat.hpp"
 // #include "../dungeon/dungeon.hpp"
 using namespace std;
 
@@ -67,7 +68,8 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
-    friend void cheat(Dungeon& dungeon, Character character, string kode);
+    friend void cheatOutCombat(Character& c, std::string input);
+    friend void cheatInCombat(Dungeon& d, Character& c, std::string input);
     virtual Unit* clone() const = 0;
 };
 
