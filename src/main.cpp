@@ -1057,9 +1057,9 @@ int main() {
                                         unitsPointerV.push_back(unit);
                                     }
 
-                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
+                                    int targetNum = cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
                                     
-                                    dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
+                                    dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(unitsPointerV[targetNum], target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
                                     while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
                                         // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
