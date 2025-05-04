@@ -204,7 +204,7 @@ int main() {
                     //     character->levelUp();
                     // }
                     player.push(character);
-                    character->addGold(100000);
+                    // character->addGold(100000);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
                     if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 }
@@ -233,13 +233,30 @@ int main() {
         while (true) {
             player.front()->heal(10000);
             IOHandler::showMessage(IOHandler::title);
-            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
             choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);
             std::cout << "You chose: " << options[choice] << "\n";
-        if (choice == 5) {
+        if (choice == 7) {
             IOHandler::showMessage(IOHandler::exitScreen);
             std::this_thread::sleep_for(std::chrono::seconds(3));
             return 0;
+        }
+        else if (choice == 3) {
+            IOHandler::showMessage(IOHandler::character);
+            if (character->getUnitType() == "Assassin") {
+                IOHandler::showMessage(IOHandler::assassin);
+            } else if (character->getUnitType() == "Berserker") {
+                IOHandler::showMessage(IOHandler::berserker);
+            } else if (character->getUnitType() == "Fighter") {
+                IOHandler::showMessage(IOHandler::fighter);
+            } else if (character->getUnitType() == "Mage") {
+                IOHandler::showMessage(IOHandler::mage);
+            } else if (character->getUnitType() == "Necromancer") {
+                IOHandler::showMessage(IOHandler::necromancer);
+            }
+            cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            character->display();
+            cout << "══════════════════════════════════════════════════════════════════════════" << endl;
         }
         else if (choice == 6)
         {
@@ -251,7 +268,7 @@ int main() {
                 if (isStringEqual(code, "back")) {
                     clearScreen();
                     IOHandler::showMessage(IOHandler::title);
-                    std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+                    std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
                     choice = cli_menu::runMenu(options, "Main Menu");
                     break;
                 }
@@ -676,14 +693,11 @@ int main() {
             }
          
             }
-            else if (choice == 3) {
+            else if (choice == 4) {
                 // Skill
             }
-            else if (choice == 4) {
-                // Exit
-            }
             else if (choice == 5) {
-                // ???????
+                // Save
             }
             else {
                 // cli_menu::err_msg = "Invalid choice. Please try again.";
