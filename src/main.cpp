@@ -242,21 +242,32 @@ int main() {
             return 0;
         }
         else if (choice == 3) {
+            clearScreen();
             IOHandler::showMessage(IOHandler::character);
-            if (character->getUnitType() == "Assassin") {
+            if (isStringEqual(character->getCharacterType(), "Assassin")) {
                 IOHandler::showMessage(IOHandler::assassin);
-            } else if (character->getUnitType() == "Berserker") {
+            } else if (isStringEqual(character->getCharacterType(), "Berserker")) {
                 IOHandler::showMessage(IOHandler::berserker);
-            } else if (character->getUnitType() == "Fighter") {
+            } else if (isStringEqual(character->getCharacterType(), "Fighter")) {
                 IOHandler::showMessage(IOHandler::fighter);
-            } else if (character->getUnitType() == "Mage") {
+            } else if (isStringEqual(character->getCharacterType(), "Mage")) {
                 IOHandler::showMessage(IOHandler::mage);
-            } else if (character->getUnitType() == "Necromancer") {
+            } else if (isStringEqual(character->getCharacterType(), "Necromancer")) {
                 IOHandler::showMessage(IOHandler::necromancer);
             }
             cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            cout << "===================[ STATS ]====================" << endl;
             character->display();
             cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            character->getInventory().displayEquipment();
+            cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            cout << "> Press Enter to Back" << endl;
+            if (pressEnterToContinue()) {
+                clearScreen();
+                IOHandler::showMessage(IOHandler::title);
+                std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
+            }
+
         }
         else if (choice == 6)
         {
