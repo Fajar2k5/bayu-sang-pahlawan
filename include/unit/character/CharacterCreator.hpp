@@ -13,6 +13,7 @@
 class CharacterCreator {
 public:
     static unique_ptr<Character> createCharacterFromFile(const string& filePath);
+    static void saveCharacterToFile(Character& character, const string& filePath);
 };
 
 #endif

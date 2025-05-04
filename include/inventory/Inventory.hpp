@@ -9,6 +9,7 @@
 #include "../items/Pendant.hpp"
 #include "../unit/character/character.hpp"
 #include "../config/FileReader.hpp"
+#include "../config/FileWriter.hpp"
 #include "../items/ItemFactory.hpp"
 #include "InventoryException.hpp"
 
@@ -28,6 +29,8 @@ class Inventory {
         Inventory(Character* caller): character(caller), backpack(32, {nullptr, 0}) {}
         Inventory(): backpack(32,{nullptr, 0}){};
 
+        void saveBackpackToFile(const std::string& filePath) const;
+        void saveEquipmentToFile(const std::string& filePath) const;
         void loadBackpackFromFile(const std::string& filePath);
         void loadEquipmentFromFile(const std::string& filePath);
 
@@ -48,8 +51,6 @@ class Inventory {
         void getItemInfo(const std::string& itemID) const;  // Menampilkan informasi item berdasarkan ID
         Item* getItemFromRowCol(int row, int col) const;  // Menampilkan item berdasarkan baris dan kolom
         
-        void loadInventory();  // Load inventory dari file
-        void loadEquipment();  // Load equipment dari file
         void setInventoryElement(int row, int col, Item* item, int amount);
         Item* getUnequippedItemFromEquipment(string equipmentType) const;
         int getItemAmount(int row, int col) const;

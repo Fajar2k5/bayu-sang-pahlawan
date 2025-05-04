@@ -32,6 +32,7 @@ public:
     int getMastery();
     int getGold();
     Inventory& getInventory();
+    int getExpToLevelUp();
     virtual SkillTree getSkillTree() = 0;
     virtual void setSkillTree(SkillTree skillTree) = 0;
     void addExp(int expObtained);
