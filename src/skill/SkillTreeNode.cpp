@@ -16,6 +16,15 @@ void SkillTreeNode::setParent(shared_ptr<SkillTreeNode> parent) { this->parent =
 vector<shared_ptr<SkillTreeNode>> SkillTreeNode::getChildren() const { return this->children; }
 void SkillTreeNode::addChild(shared_ptr<SkillTreeNode> child) { this->children.push_back(child); }
 
+bool SkillTreeNode::hasSkillList(const vector<Skill*>& skillList) {
+    for (Skill* skill : skillList) {
+        if (this->skill->getId() == skill->getId()) return true;
+    }
+    for (shared_ptr<SkillTreeNode> child : this->children) {
+        if (child->hasSkillList(skillList)) return true;
+    }
+    return false;
+}
 shared_ptr<SkillTreeNode> SkillTreeNode::findNodeWithSkill(const string& skillId) {
     if (this->skill->getId() == skillId) return this->self;
     for (shared_ptr<SkillTreeNode> child : this->children) {

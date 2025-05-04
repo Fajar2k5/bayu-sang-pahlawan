@@ -19,6 +19,8 @@ public:
     shared_ptr<SkillTreeNode> getRoot();
     void setRoot(shared_ptr<SkillTreeNode> newRoot);
 
+    vector<Skill*> findLearnable(const vector<Skill*> knownSkills);
+
     void addChild(const string& childId, const string& parentId);
 
     shared_ptr<SkillTreeNode> findNodeWithSkill(const string& skill);

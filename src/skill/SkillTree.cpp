@@ -39,6 +39,19 @@ void SkillTree::setRoot(shared_ptr<SkillTreeNode> newRoot) {
     this->root = newRoot;
 }
 
+vector<Skill*> SkillTree::findLearnable(const vector<Skill*> knownSkills) {
+    vector<Skill*> learnableSkills;
+    for (Skill* knownSkill : knownSkills) {
+        SkillTreeNode* node = this->findNodeWithSkill(knownSkill->getId())->getSelf().get();
+        if (node != nullptr) {
+            for (shared_ptr<SkillTreeNode> child : node->getChildren()) {
+                if (!child->hasSkillList(knownSkills)) learnableSkills.push_back(child->getSkill().get());
+            }
+        }
+    }
+    return learnableSkills;
+}
+
 void SkillTree::addChild(const string& childId, const string& parentId) {
     auto childSkill = SkillRegistry::getSkill(childId);
     shared_ptr<SkillTreeNode> child = make_shared<SkillTreeNode>(childSkill);
