@@ -22,6 +22,7 @@
 #include <iomanip>
 #include <thread>
 #include <algorithm>
+#include <filesystem>
 #include "../include/ui/IOHandler.hpp"
 #include <queue>
 
@@ -859,6 +860,22 @@ int main() {
                 string characterSave = saveFilePath + "/character.txt";
                 string backpackSave = saveFilePath + "/backpack.txt";
                 string equipmentSave = saveFilePath + "/equipment.txt";
+                if (filesystem::exists(saveFilePath) && filesystem::is_directory(saveFilePath)) {
+                    if (std::filesystem::exists(characterSave) && std::filesystem::is_regular_file(characterSave)) {
+                        std::filesystem::remove(characterSave);
+                    }
+                    if (std::filesystem::exists(backpackSave) && std::filesystem::is_regular_file(backpackSave)) {
+                        std::filesystem::remove(backpackSave);
+                    }
+                    if (std::filesystem::exists(equipmentSave) && std::filesystem::is_regular_file(equipmentSave)) {
+                        std::filesystem::remove(equipmentSave);
+                    }
+                } else if (filesystem::exists(saveFilePath) && !filesystem::is_directory(saveFilePath)) {
+                    cli_menu::runBattleMenu(cli_menu::okayStringV, "That is already a file.", player.front());
+                    break;
+                } else {
+                    std::filesystem::create_directory(saveFilePath);
+                }
                 CharacterCreator::saveCharacterToFile(*character, characterSave);
                 character->getInventory().saveBackpackToFile(backpackSave);
                 character->getInventory().saveEquipmentToFile(equipmentSave);
