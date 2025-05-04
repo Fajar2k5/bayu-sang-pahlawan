@@ -81,6 +81,7 @@ void Assassin::levelUp() {
     this->expToLevelUp = this->expToLevelUp * 1.2;
     this->criticalChance += 1;
     this->criticalMultiplier += 0.05;
+    this->mastery = ((int) level / 3) + 1; 
 }
 
 void Assassin::display() {

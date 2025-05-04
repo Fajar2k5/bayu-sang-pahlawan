@@ -62,6 +62,7 @@ void Mage::levelUp()
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
     this->expToLevelUp = this->expToLevelUp * 1.2;
+    this->mastery = ((int) level / 3) + 1; 
 }
 
 

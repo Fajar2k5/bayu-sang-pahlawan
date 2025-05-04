@@ -77,37 +77,32 @@ Character* createCharacter() {
 
     if (characterType == 1) {
         character = new Assassin(
-            name,  1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, 20, 1.5
+            name, 1, 100, 40, 5, 2, 30, 9, 13, 8,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100, 20, 1.5
         );
         inventory->setCharacter(character);
     } else if (characterType == 2) {
         character = new Berserker(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100
+            name,  1, 100, 40, 5, 2, 35, 13, 8, 7,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100
         );
         inventory->setCharacter(character);
     } else if (characterType == 3) {
         character = new Fighter(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, 20
+            name, 1, 100, 40, 5, 2, 35, 12, 10, 7,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100, 20
         );
         inventory->setCharacter(character);
     } else if (characterType == 4) {
         character = new Mage(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, 5
+            name, 1, 100, 40, 5, 2, 25, 7, 8, 14,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 5
         );
         inventory->setCharacter(character);
     } else if (characterType == 5) {
         character = new Necromancer(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, vector<Mob*>(), 50
+            name, 1, 100, 40, 5, 2, 25, 7, 7, 14,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100, vector<Mob*>(), 50
         );
         inventory->setCharacter(character);
     }
@@ -127,23 +122,23 @@ Character* createCharacter() {
 
         if (characterType == 1) {
             character = new Assassin(name, 1, 100, 40, 5, 2, 30, 9, 13, 8,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, 20, 1.5);
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 20, 1.5);
             inventory->setCharacter(character);
         } else if (characterType == 2) {
             character = new Berserker(name,  1, 100, 40, 5, 2, 35, 13, 8, 7,
-                vector<Skill*>(), 0, 0, 0, inventory, 100);
+                vector<Skill*>(), 0, 0, 1000, inventory, 100);
                 inventory->setCharacter(character);
         } else if (characterType == 3) {
             character = new Fighter(name, 1, 100, 40, 5, 2, 35, 12, 10, 7,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, 20);
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 20);
             inventory->setCharacter(character);
         } else if (characterType == 4) {
             character = new Mage(name, 1, 100, 40, 5, 2, 25, 7, 8, 14,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, 5);
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 5);
             inventory->setCharacter(character);
         } else if (characterType == 5) {
             character = new Necromancer(name, 1, 100, 40, 5, 2, 25, 7, 7, 14,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, vector<Mob*>(), 50);
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, vector<Mob*>(), 50);
             inventory->setCharacter(character);
         }
 

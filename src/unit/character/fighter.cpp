@@ -74,7 +74,7 @@ void Fighter::levelUp()
     this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
     this->expToLevelUp = this->expToLevelUp * 1.2;
-
+    this->mastery = ((int) level / 3) + 1; 
 }
 
 void Fighter::display()
