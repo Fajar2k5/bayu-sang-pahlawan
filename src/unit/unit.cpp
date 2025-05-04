@@ -152,6 +152,10 @@ void Unit::takeDamage(int enemyDamage) {
 }
 
 int Unit::calculateDamage(int attackDamage, float defense) {
+    if (godMode)
+    {
+        return 0;
+    }
     float k = 10;
     return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
@@ -172,6 +176,11 @@ void Unit::restoreMana(int manaValue) {
         return;
     }
     this->currentMana += manaValue;
+}
+
+bool Unit::canUseSkill(Skill skill)
+{
+    return this->currentMana >= skill.getManaCost();
 }
 
 void Unit::useSkill(Skill* usedSkill, Unit& target) {

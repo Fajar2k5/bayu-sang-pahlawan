@@ -43,6 +43,7 @@ public:
     virtual void levelUp() = 0;
     void display();
     virtual Character* clone() const override = 0;
+    int getExpToLevelUp() const { return expToLevelUp; }
 };
 
 #endif

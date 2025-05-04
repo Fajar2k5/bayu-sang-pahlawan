@@ -36,6 +36,7 @@ void cheatOutCombat(Character& player,string cheatCode) {
         player.godMode = false;
     }
 }
+
 void cheatInCombat(Dungeon& dungeon,Character& player,string cheatCode) {
     stringstream ss(cheatCode);
     string command;

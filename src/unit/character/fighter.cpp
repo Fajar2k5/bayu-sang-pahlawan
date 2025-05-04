@@ -64,11 +64,6 @@ void Fighter::takeDamage(int enemyDamage)
     this->currentHealth -= calculateDamage(enemyDamage, this->defense.calculateValue());
 }
 
-bool Fighter::canUseSkill(Skill skill)
-{
-    return this->currentMana >= skill.getManaCost();
-}
-
 void Fighter::useSkill(Skill skill, Unit &target)
 {
     this->currentMana -= skill.getManaCost();
@@ -89,7 +84,7 @@ void Fighter::levelUp()
     this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
     this->expToLevelUp = this->expToLevelUp * 1.2;
-
+    this->mastery = ((int) level / 3) + 1; 
 }
 
 void Fighter::display()

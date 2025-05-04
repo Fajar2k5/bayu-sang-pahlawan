@@ -78,37 +78,32 @@ Character* createCharacter() {
 
     if (characterType == 1) {
         character = new Assassin(
-            name,  1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, 20, 1.5
+            name, 1, 100, 40, 5, 2, 30, 9, 13, 8,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100, 20, 1.5
         );
         inventory->setCharacter(character);
     } else if (characterType == 2) {
         character = new Berserker(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100
+            name,  1, 100, 40, 5, 2, 35, 13, 8, 7,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100
         );
         inventory->setCharacter(character);
     } else if (characterType == 3) {
         character = new Fighter(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, 20
+            name, 1, 100, 40, 5, 2, 35, 12, 10, 7,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100, 20
         );
         inventory->setCharacter(character);
     } else if (characterType == 4) {
         character = new Mage(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, 5
+            name, 1, 100, 40, 5, 2, 25, 7, 8, 14,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 5
         );
         inventory->setCharacter(character);
     } else if (characterType == 5) {
         character = new Necromancer(
-            name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-            vector<Skill*>(), 0, 0, 0,
-            inventory, 100, vector<Mob*>(), 50
+            name, 1, 100, 40, 5, 2, 25, 7, 7, 14,
+            vector<Skill*>(), 0, 0, 1000, inventory, 100, vector<Mob*>(), 50
         );
         inventory->setCharacter(character);
     }
@@ -128,24 +123,24 @@ Character* createCharacter() {
         clearScreen();
 
         if (characterType == 1) {
-            character = new Assassin(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, 20, 1.5);
+            character = new Assassin(name, 1, 100, 40, 5, 2, 30, 9, 13, 8,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 20, 1.5);
             inventory->setCharacter(character);
         } else if (characterType == 2) {
-            character = new Berserker(name,  1, 100, 40, 5, 2, 0, 10, 10, 10,
-                vector<Skill*>(), 0, 0, 0, inventory, 100);
+            character = new Berserker(name,  1, 100, 40, 5, 2, 35, 13, 8, 7,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100);
                 inventory->setCharacter(character);
         } else if (characterType == 3) {
-            character = new Fighter(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, 20);
+            character = new Fighter(name, 1, 100, 40, 5, 2, 35, 12, 10, 7,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 20);
             inventory->setCharacter(character);
         } else if (characterType == 4) {
-            character = new Mage(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, 5);
+            character = new Mage(name, 1, 100, 40, 5, 2, 25, 7, 8, 14,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 5);
             inventory->setCharacter(character);
         } else if (characterType == 5) {
-            character = new Necromancer(name, 1, 100, 40, 5, 2, 0, 10, 10, 10,
-                vector<Skill*>(), 0, 0, 0, inventory, 100, vector<Mob*>(), 50);
+            character = new Necromancer(name, 1, 100, 40, 5, 2, 25, 7, 7, 14,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, vector<Mob*>(), 50);
             inventory->setCharacter(character);
         }
 
@@ -215,7 +210,7 @@ int main() {
                     //     character->levelUp();
                     // }
                     player.push(character);
-                    character->addGold(100000);
+                    // character->addGold(100000);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
                     if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 }
@@ -244,13 +239,30 @@ int main() {
         while (true) {
             player.front()->heal(10000);
             IOHandler::showMessage(IOHandler::title);
-            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+            std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
             choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);
             std::cout << "You chose: " << options[choice] << "\n";
-        if (choice == 5) {
+        if (choice == 7) {
             IOHandler::showMessage(IOHandler::exitScreen);
             std::this_thread::sleep_for(std::chrono::seconds(3));
             return 0;
+        }
+        else if (choice == 3) {
+            IOHandler::showMessage(IOHandler::character);
+            if (character->getUnitType() == "Assassin") {
+                IOHandler::showMessage(IOHandler::assassin);
+            } else if (character->getUnitType() == "Berserker") {
+                IOHandler::showMessage(IOHandler::berserker);
+            } else if (character->getUnitType() == "Fighter") {
+                IOHandler::showMessage(IOHandler::fighter);
+            } else if (character->getUnitType() == "Mage") {
+                IOHandler::showMessage(IOHandler::mage);
+            } else if (character->getUnitType() == "Necromancer") {
+                IOHandler::showMessage(IOHandler::necromancer);
+            }
+            cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            character->display();
+            cout << "══════════════════════════════════════════════════════════════════════════" << endl;
         }
         else if (choice == 6)
         {
@@ -262,7 +274,7 @@ int main() {
                 if (isStringEqual(code, "back")) {
                     clearScreen();
                     IOHandler::showMessage(IOHandler::title);
-                    std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
+                    std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
                     choice = cli_menu::runMenu(options, "Main Menu");
                     break;
                 }
@@ -777,19 +789,21 @@ int main() {
                 }
             }
             else if (choice == 4) {
-                // Exit
+                // Skill
             }
             else if (choice == 5) {
-                // ???????
+                // Save
             }
             else {
-                cli_menu::err_msg = "Invalid choice. Please try again.";
+                // cli_menu::err_msg = "Invalid choice. Please try again.";
+                cli_menu::runBattleMenu(cli_menu::okayStringV, "Invalid choice. Please try again.", player.front());
             }
                 
             while (location == DUNGEON) {
                 
                 if (player.front()->getLevel() < dungMinPlayerLvl) {
-                    cli_menu::err_msg = "You are not strong enough to enter this dungeon.";
+                    // cli_menu::err_msg = ;
+                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You are not strong enough\nto enter this dungeon.", player.front());
                     break;
                 }
                 Character* character = dynamic_cast<Character*>(player.front());
@@ -798,20 +812,22 @@ int main() {
                     break;
                 }
                 if (character->getGold() < dungEntryCost) {
-                    cli_menu::err_msg = "You do not have enough gold to enter this dungeon.";
+                    // cli_menu::err_msg = ;
+                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You do not have enough gold to enter this dungeon.", player.front());
                     break;
                 }
                 Dungeon* dung = new Dungeon(dungRank, dungGoldReward, dungExpReward,
                 dungGoldPenalty, dungExpPenalty, player);
 
                 character->removeGold(dungEntryCost);
-                cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
+                // cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
+                cli_menu::runBattleMenu(cli_menu::okayStringV, "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon", player.front());
                 int action;
                 // Add null checks
                 while (!(dung->checkDungeonFinished() || dung->checkLose())) {
                     bool ranAway = false;
                     cout << "test;;;;";
-                    // First check if getCurrentChamber() returns a valid pointer
+
                     Chamber* currentChamber = dung->getCurrentChamber();
                     if (!currentChamber) {
                         std::cout << "Error: Current chamber is null!" << std::endl;
@@ -819,10 +835,8 @@ int main() {
                     }
                     cout << "Benar" << endl;
                     
-                    // Now it's safe to call methods on the chamber
                     while (!(currentChamber->checkBattleStatus()) && dung->getChamberLeft() > 0) {
                         cout << "Lanjut";
-                        // Rest of your code
                         cout << "LAnjut";
                         if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
                             Unit* ally = dung->getCurrentChamber()->getCurrentActiveUnit();
@@ -839,13 +853,20 @@ int main() {
                                     enemiesQ.pop();
                                 }
                                 enemiesV.push_back("Cancel");
-                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally);
+                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally, enemiesPointerV);
                                 if (enemyNum == enemiesV.size() - 1) {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the attack", ally);
                                 } else {
                                     Unit* target = enemiesPointerV[enemyNum];
                                     dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(ally->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", ally);
+                                    Character* allyChar = dynamic_cast<Character*>(player.front());
+                                    // int expRemainder;
+                                    while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
+                                        // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
+                                        allyChar->levelUp();
+                                    }
                                     currentChamber->nextTurn();
                                 }
                                 
@@ -870,6 +891,11 @@ int main() {
                                     } else {
                                         dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
                                         cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                        while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
+                                            // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
+                                            cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
+                                            allyChar->levelUp();
+                                        }
                                         currentChamber->nextTurn();
                                     }
                                 }
@@ -885,10 +911,10 @@ int main() {
                                 
                             } else if (action == 2) {
                                 // Use Skill
-                                ally->addSkill(SkillRegistry::getSkill("dragon").get());
-                                ally->addSkill(SkillRegistry::getSkill("dragon2").get());
-                                ally->addSkill(SkillRegistry::getSkill("dragon3").get());
-                                ally->addSkill(SkillRegistry::getSkill("nuke").get());
+                                // ally->addSkill(SkillRegistry::getSkill("dragon").get());
+                                // ally->addSkill(SkillRegistry::getSkill("dragon2").get());
+                                // ally->addSkill(SkillRegistry::getSkill("dragon3").get());
+                                // ally->addSkill(SkillRegistry::getSkill("nuke").get());
 
                                 vector<string> skillsV;
                                 vector<Skill*> skillsPointerV = ally->getSkills();
@@ -899,6 +925,7 @@ int main() {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally);
                                     
                                 } else {
+                                    Character* allyChar = dynamic_cast<Character*>(player.front());
                                     skillsV.push_back("Cancel");
                                     int skillNum = cli_menu::runBattleMenu(skillsV, "Choose Skill to Use", ally);
                                     if (skillNum == skillsV.size() - 1) {
@@ -925,10 +952,15 @@ int main() {
                                         unitsPointerV.push_back(unit);
                                     }
 
-                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally);
+                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
                                     
                                     dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
+                                    while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
+                                        // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
+                                        allyChar->levelUp();
+                                    }
                                     currentChamber->nextTurn();
                                     }
                                     
@@ -950,21 +982,40 @@ int main() {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "Bayu bangga denganmu.", ally);
                                 }
                             } else if (action == 5) {
+                                vector<string> enemiesV;
+                                vector<Unit*> enemiesPointerV;
+                                queue<Unit*> enemiesQ = dung->getCurrentChamber()->getEnemies();
+                                while (!enemiesQ.empty()) {
+                                    enemiesV.push_back(enemiesQ.front()->getName());
+                                    enemiesPointerV.push_back(enemiesQ.front());
+                                    enemiesQ.pop();
+                                }
+                                enemiesV.push_back("Return");
+                                while (true) {
+                                    int enemyNum = cli_menu::runBattleMenu(enemiesV, "Go Up or Down to Switch Between Enemies\nto See Their Stats", ally, enemiesPointerV);
+                                    if (enemyNum == enemiesV.size() - 1) {
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You're done observing the enemies", ally);
+                                        break;
+                                    }
+                                }
+                            } else if (action == 6) {
                                 // M?yst#r10us_**
+                                Character* chara = dynamic_cast<Character*>(player.front());
                                 int myster = cli_menu::runBattleMenu(cli_menu::yesNoStringV, "Jangan masuk, hanya orang sigma\nyang diperbolehkan!", ally);
                                 if (myster == 0) {
-                                    Character* chara = dynamic_cast<Character*>(player.front());
+
                                     cli_menu::runMenu(cli_menu::okayStringV, "M I  S   T   E  R I", IOHandler::berkah);
                                     string code = "apalah";
                                     vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE", "FINISH_DUNGEON"};
                                     bool keluar = false;
                                     while (!isStringEqual(code, "back"/*  */)) {
+                                        clearScreen();
                                         std::string code = inputCodeCheat();
                                         if (isStringEqual(code, "back")) {
                                             cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
                                             break;
                                         }
-                                        if (isStringEqual(code, "ADD_GOLD")) {
+                                        else if (isStringEqual(code, "ADD_GOLD")) {
                                             character->addGold(10000);
                                             printAnimated(IOHandler::bayuSangPahlawan, 1);
                                             cli_menu::runMenu(cli_menu::okayStringV, "Added 1000 gold to player.\n", IOHandler::berkah);
@@ -1006,6 +1057,11 @@ int main() {
                                     }
                                 } else {
                                 cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
+                                }
+                                while (chara->getExp() >= chara->getExpToLevelUp()) {
+                                    // expRemainder = chara->getExp() - chara->getExpToLevelUp();
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, chara->getName() + " leveled up!\n" + chara->getName() + "is now level " + to_string(chara->getLevel()), ally);
+                                    chara->levelUp();
                                 }
                             }
                         }
@@ -1051,7 +1107,7 @@ int main() {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You lost the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
                         character->removeGold(dungGoldPenalty);
                         character->addExp(-dungExpReward);
-                        cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         if (dungRank == "Special" && dung->getNewItems().size() > 0) {
                             for (auto item : dung->getNewItems()) {
                                 character->getInventory().add(item, 1);
@@ -1064,7 +1120,7 @@ int main() {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You finished the dungeon!\nYou gained " + std::to_string(dungGoldReward) + " Gold\nand " + std::to_string(dungExpReward) + " Exp");
                         character->addGold(dungGoldReward);
                         character->addExp(dungExpReward);
-                        cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        // cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         if (dung->getNewItems().size() > 0) {
                             for (auto item : dung->getNewItems()) {
                                 character->getInventory().add(item, 1);
@@ -1077,7 +1133,7 @@ int main() {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
                         character->removeGold(dungGoldPenalty);
                         character->addExp(-dungExpReward);
-                        cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         break;
                     }
                 }

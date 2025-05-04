@@ -91,6 +91,7 @@ void Assassin::levelUp() {
     this->expToLevelUp = this->expToLevelUp * 1.2;
     this->criticalChance += 1;
     this->criticalMultiplier += 0.05;
+    this->mastery = ((int) level / 3) + 1; 
 }
 
 void Assassin::display() {
@@ -101,6 +102,7 @@ void Assassin::display() {
     cout << "Critical Multiplier : " << this->criticalMultiplier << endl;
     Character::display();
 }
+
 Assassin* Assassin::clone() const {
     return new Assassin(*this);
 }
