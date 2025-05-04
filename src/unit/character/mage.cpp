@@ -4,6 +4,8 @@
 #include "../../../include/unit/attribute.hpp"
 #include "../../../include/unit/stats.hpp"
 
+SkillTree Mage::skillTree;
+
 Mage::Mage() : Character()
 {
     this->extraMana = 5;
@@ -31,6 +33,14 @@ Mage::Mage(const Mage &other) : Character(other)
 
 string Mage::getCharacterType() {
     return "Mage";
+}
+
+SkillTree Mage::getSkillTree() {
+    return Mage::skillTree;
+}
+
+void Mage::setSkillTree(SkillTree skillTree) {
+    Mage::skillTree = skillTree;
 }
 
 int Mage::getExtraMana()

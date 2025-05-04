@@ -23,9 +23,13 @@ public:
     vector<shared_ptr<SkillTreeNode>> getChildren() const;
     void addChild(shared_ptr<SkillTreeNode> child);
 
+    bool hasSkillList(const vector<Skill*>& skillList);
     shared_ptr<SkillTreeNode> findNodeWithSkill(const string& skillId);
 
-    void display();
+    int display(int depth = 0, int line = 0, int maxLength = 0, int space = 0, string prefix = "");
+
+private:
+    string padCenter(const string& str, int totalWidth);
 };
 
 #endif

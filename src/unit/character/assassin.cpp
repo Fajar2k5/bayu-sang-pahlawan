@@ -4,6 +4,8 @@
 #include "../../../include/unit/attribute.hpp"
 #include "../../../include/unit/stats.hpp"
 
+SkillTree Assassin::skillTree;
+
 Assassin::Assassin() : Character() {
     this->criticalChance = 20;
     this->criticalMultiplier = 1.5;
@@ -31,6 +33,14 @@ Assassin::Assassin(const Assassin& other) : Character(other) {
 
 string Assassin::getCharacterType() {
     return "Assassin";
+}
+
+SkillTree Assassin::getSkillTree() {
+    return Assassin::skillTree;
+}
+
+void Assassin::setSkillTree(SkillTree skillTree) {
+    Assassin::skillTree = skillTree;
 }
 
 float Assassin::getCriticalChance() {

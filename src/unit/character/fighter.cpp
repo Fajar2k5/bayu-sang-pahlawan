@@ -4,6 +4,8 @@
 #include "../../../include/unit/attribute.hpp"
 #include "../../../include/unit/stats.hpp"
 
+SkillTree Fighter::skillTree;
+
 Fighter::Fighter() : Character()
 {
     this->blockChance = 10;
@@ -31,6 +33,14 @@ Fighter::~Fighter() {
 
 string Fighter::getCharacterType() {
     return "Fighter";
+}
+
+SkillTree Fighter::getSkillTree() {
+    return Fighter::skillTree;
+}
+
+void Fighter::setSkillTree(SkillTree skillTree) {
+    Fighter::skillTree = skillTree;
 }
 
 float Fighter::getBlockChance()

@@ -4,6 +4,8 @@
 #include "../../../include/unit/attribute.hpp"
 #include "../../../include/unit/stats.hpp"
 
+SkillTree Berserker::skillTree;
+
 Berserker::Berserker() : Character() {
     this->baseRageMultiplier = 1.5;
     this->rageMultiplier = 1.5;
@@ -28,6 +30,14 @@ Berserker::Berserker(const Berserker& other) : Character(other) {
 
 string Berserker::getCharacterType() {
     return "Berserker";
+}
+
+SkillTree Berserker::getSkillTree() {
+    return Berserker::skillTree;
+}
+
+void Berserker::setSkillTree(SkillTree skillTree) {
+    Berserker::skillTree = skillTree;
 }
 
 float Berserker::getRageMultiplier() {

@@ -15,6 +15,7 @@ private:
 public:
     static void registerSkill(const string& skillId, shared_ptr<Skill> prototype);
     static void registerSkillFromFile(const string& filePath);
+    static vector<pair<string, string>> getAllSkills();
     static shared_ptr<Skill> getSkill(const string& skillId);
 };
 
