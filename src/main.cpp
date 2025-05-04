@@ -710,7 +710,7 @@ int main() {
             }
          
             }
-            else if (choice == 3) {
+            else if (choice == 4) {
                 while (true) {
                     std::vector<std::string> options = {"View Skill Tree", "View Skill", "Learn Skill", "Back"};
                     int choice = cli_menu::runMenu(options, "Skill");
