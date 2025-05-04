@@ -682,7 +682,24 @@ int main() {
          
             }
             else if (choice == 3) {
-                // Skill
+                while (true) {
+                    std::vector<std::string> options = {"View Skill Tree", "View Skill", "Learn Skill", "Back"};
+                    int choice = cli_menu::runMenu(options, "Skill");
+                    if (choice == 0) {
+                        cout << endl;
+                        tree.display();
+                        cout << endl << "> Press Enter to continue" << endl;
+                        if (pressEnterToContinue()) {
+                            clearScreen();
+                        }
+                    } else if (choice == 1) {
+
+                    } else if (choice == 2) {
+
+                    } else if (choice == 3) {
+                        break;
+                    }
+                }
             }
             else if (choice == 4) {
                 // Exit

@@ -25,7 +25,10 @@ public:
 
     shared_ptr<SkillTreeNode> findNodeWithSkill(const string& skillId);
 
-    void display();
+    int display(int depth = 0, int line = 0, int maxLength = 0, int space = 0, string prefix = "");
+
+private:
+    string padCenter(const string& str, int totalWidth);
 };
 
 #endif
