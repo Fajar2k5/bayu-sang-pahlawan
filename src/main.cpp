@@ -691,13 +691,15 @@ int main() {
                 // ???????
             }
             else {
-                cli_menu::err_msg = "Invalid choice. Please try again.";
+                // cli_menu::err_msg = "Invalid choice. Please try again.";
+                cli_menu::runBattleMenu(cli_menu::okayStringV, "Invalid choice. Please try again.", player.front());
             }
                 
             while (location == DUNGEON) {
                 
                 if (player.front()->getLevel() < dungMinPlayerLvl) {
-                    cli_menu::err_msg = "You are not strong enough to enter this dungeon.";
+                    // cli_menu::err_msg = ;
+                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You are not strong enough\nto enter this dungeon.", player.front());
                     break;
                 }
                 Character* character = dynamic_cast<Character*>(player.front());
@@ -706,14 +708,16 @@ int main() {
                     break;
                 }
                 if (character->getGold() < dungEntryCost) {
-                    cli_menu::err_msg = "You do not have enough gold to enter this dungeon.";
+                    // cli_menu::err_msg = ;
+                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You do not have enough gold to enter this dungeon.", player.front());
                     break;
                 }
                 Dungeon* dung = new Dungeon(dungRank, dungGoldReward, dungExpReward,
                 dungGoldPenalty, dungExpPenalty, player);
 
                 character->removeGold(dungEntryCost);
-                cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
+                // cli_menu::err_msg = "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon";
+                cli_menu::runBattleMenu(cli_menu::okayStringV, "Gold deducted: " + std::to_string(dungEntryCost) + ". You are entering the dungeon", player.front());
                 int action;
                 // Add null checks
                 while (!(dung->checkDungeonFinished() || dung->checkLose())) {
@@ -975,7 +979,7 @@ int main() {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You lost the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
                         character->removeGold(dungGoldPenalty);
                         character->addExp(-dungExpReward);
-                        cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         if (dungRank == "Special" && dung->getNewItems().size() > 0) {
                             for (auto item : dung->getNewItems()) {
                                 character->getInventory().add(item, 1);
@@ -988,7 +992,7 @@ int main() {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You finished the dungeon!\nYou gained " + std::to_string(dungGoldReward) + " Gold\nand " + std::to_string(dungExpReward) + " Exp");
                         character->addGold(dungGoldReward);
                         character->addExp(dungExpReward);
-                        cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        // cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         if (dung->getNewItems().size() > 0) {
                             for (auto item : dung->getNewItems()) {
                                 character->getInventory().add(item, 1);
@@ -1001,7 +1005,7 @@ int main() {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
                         character->removeGold(dungGoldPenalty);
                         character->addExp(-dungExpReward);
-                        cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
+                        // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         break;
                     }
                 }
