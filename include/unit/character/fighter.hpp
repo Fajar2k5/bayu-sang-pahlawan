@@ -12,6 +12,8 @@ class Fighter : public Character
 private :
     // Persentase chance to block an attack (0.0 - 100.0) 
     float blockChance;
+public:
+    static SkillTree skillTree;
 
 public :
     Fighter();
@@ -21,6 +23,8 @@ public :
     Fighter(const Fighter& other);
     ~Fighter();
     string getCharacterType() override;
+    SkillTree getSkillTree();
+    void setSkillTree(SkillTree skillTree);
     float getBlockChance();
     bool blockAttack();
     void takeDamage(int enemyDamage);

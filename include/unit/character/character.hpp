@@ -1,5 +1,6 @@
 #include "../unit.hpp"
 #include "../../inventory/Inventory.hpp"
+#include "../../skill/SkillTree.hpp"
 #include <iostream>
 
 using namespace std;
@@ -31,6 +32,8 @@ public:
     int getMastery();
     int getGold();
     Inventory& getInventory();
+    virtual SkillTree getSkillTree() = 0;
+    virtual void setSkillTree(SkillTree skillTree) = 0;
     void addExp(int expObtained);
     void addMastery(int masteryObtained);
     void addGold(int goldObtained);

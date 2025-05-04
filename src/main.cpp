@@ -20,6 +20,7 @@
 #include <chrono>
 #include <iomanip>
 #include <thread>
+#include <algorithm>
 #include "../include/ui/IOHandler.hpp"
 #include <queue>
 
@@ -164,8 +165,12 @@ int main() {
     string dungRank;
     EffectFactory::registerEffectFromFile("data/effects.txt");
     SkillRegistry::registerSkillFromFile("data/skills.txt");
-    SkillTree tree = SkillTree::growTreeFromFile("data/tree.txt");
     ItemFactory::registerItemsFromFile("data/items.txt");
+    Assassin::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Berserker::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Fighter::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Mage::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Necromancer::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Shop shop;
     shop.loadFromFile("data/shop.txt");
     MobFactory::registerMobsFromFile("data/mobs.txt");
@@ -687,15 +692,41 @@ int main() {
                     int choice = cli_menu::runMenu(options, "Skill");
                     if (choice == 0) {
                         cout << endl;
-                        tree.display();
+                        character->getSkillTree().display();
                         cout << endl << "> Press Enter to continue" << endl;
                         if (pressEnterToContinue()) {
                             clearScreen();
                         }
                     } else if (choice == 1) {
-
+                        vector<pair<string, string>> allSkills = SkillRegistry::getAllSkills();
+                        sort(allSkills.begin(), allSkills.end(),
+                            [](const pair<string, string>& a, const pair<string, string>& b) {
+                                return a.second < b.second;
+                            });
+                        vector<string> skillNames;
+                        for (auto it = allSkills.begin(); it != allSkills.end(); ++it) {
+                            skillNames.push_back(it->second);
+                        }
+                        skillNames.push_back("Back");
+                        while (true) {
+                            int skillChoice = cli_menu::runMenu(skillNames, "View Skills");
+                            if (skillChoice == skillNames.size() - 1) {
+                                break;
+                            } else {
+                                SkillRegistry::getSkill(allSkills[skillChoice].first)->display();
+                                cout << endl << "> Press Enter to continue" << endl;
+                                if (pressEnterToContinue()) {
+                                    clearScreen();
+                                }
+                            }
+                        }
                     } else if (choice == 2) {
-
+                        cout << endl;
+                        character->getSkillTree().display();
+                        cout << endl << "> Press Enter to continue" << endl;
+                        if (pressEnterToContinue()) {
+                            clearScreen();
+                        }
                     } else if (choice == 3) {
                         break;
                     }

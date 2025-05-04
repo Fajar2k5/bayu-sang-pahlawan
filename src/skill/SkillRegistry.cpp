@@ -41,6 +41,14 @@ void SkillRegistry::registerSkillFromFile(const string& filePath) {
     }
 }
 
+vector<pair<string, string>> SkillRegistry::getAllSkills() {
+    vector<pair<string, string>> skills;
+    for (auto it = getRegistry().begin(); it != getRegistry().end(); ++it) {
+        skills.push_back(pair(it->first, it->second->getName()));
+    }
+    return skills;
+}
+
 shared_ptr<Skill> SkillRegistry::getSkill(const string& skillId) {
     if (getRegistry().find(skillId) == getRegistry().end()) throw SkillNotFoundException(skillId);
     return getRegistry()[skillId];

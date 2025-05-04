@@ -4,6 +4,8 @@
 #include "../../../include/unit/attribute.hpp"
 #include "../../../include/unit/stats.hpp"
 
+SkillTree Necromancer::skillTree;
+
 Necromancer::Necromancer() : Character()
 {
     this->summonChance = 50;
@@ -34,6 +36,14 @@ Necromancer::Necromancer(const Necromancer &other) : Character(other)
 
 string Necromancer::getCharacterType() {
     return "Necromancer";
+}
+
+SkillTree Necromancer::getSkillTree() {
+    return Necromancer::skillTree;
+}
+
+void Necromancer::setSkillTree(SkillTree skillTree) {
+    Necromancer::skillTree = skillTree;
 }
 
 vector<Mob *> Necromancer::getSummons()

@@ -9,6 +9,8 @@ class Berserker : public Character {
 private :
     float baseRageMultiplier;
     float rageMultiplier;
+public:
+    static SkillTree skillTree;
 public :
     Berserker();
     Berserker(string name, int level, int maxHealth, int maxMana, int healthRegen,
@@ -17,6 +19,8 @@ public :
     ~Berserker();
     Berserker(const Berserker& other);
     string getCharacterType() override;
+    SkillTree getSkillTree();
+    void setSkillTree(SkillTree skillTree);
     float getRageMultiplier();
     void attack(Unit& enemy) override;
     void useSkill(Skill skill, Unit &target);
