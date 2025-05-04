@@ -719,7 +719,7 @@ int main() {
                 while (!(dung->checkDungeonFinished() || dung->checkLose())) {
                     bool ranAway = false;
                     cout << "test;;;;";
-                    // First check if getCurrentChamber() returns a valid pointer
+
                     Chamber* currentChamber = dung->getCurrentChamber();
                     if (!currentChamber) {
                         std::cout << "Error: Current chamber is null!" << std::endl;
@@ -727,10 +727,8 @@ int main() {
                     }
                     cout << "Benar" << endl;
                     
-                    // Now it's safe to call methods on the chamber
                     while (!(currentChamber->checkBattleStatus()) && dung->getChamberLeft() > 0) {
                         cout << "Lanjut";
-                        // Rest of your code
                         cout << "LAnjut";
                         if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
                             Unit* ally = dung->getCurrentChamber()->getCurrentActiveUnit();
@@ -747,7 +745,7 @@ int main() {
                                     enemiesQ.pop();
                                 }
                                 enemiesV.push_back("Cancel");
-                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally);
+                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally, enemiesPointerV);
                                 if (enemyNum == enemiesV.size() - 1) {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the attack", ally);
                                 } else {
@@ -793,10 +791,10 @@ int main() {
                                 
                             } else if (action == 2) {
                                 // Use Skill
-                                ally->addSkill(SkillRegistry::getSkill("dragon").get());
-                                ally->addSkill(SkillRegistry::getSkill("dragon2").get());
-                                ally->addSkill(SkillRegistry::getSkill("dragon3").get());
-                                ally->addSkill(SkillRegistry::getSkill("nuke").get());
+                                // ally->addSkill(SkillRegistry::getSkill("dragon").get());
+                                // ally->addSkill(SkillRegistry::getSkill("dragon2").get());
+                                // ally->addSkill(SkillRegistry::getSkill("dragon3").get());
+                                // ally->addSkill(SkillRegistry::getSkill("nuke").get());
 
                                 vector<string> skillsV;
                                 vector<Skill*> skillsPointerV = ally->getSkills();
@@ -833,7 +831,7 @@ int main() {
                                         unitsPointerV.push_back(unit);
                                     }
 
-                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally);
+                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
                                     
                                     dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
@@ -858,6 +856,23 @@ int main() {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "Bayu bangga denganmu.", ally);
                                 }
                             } else if (action == 5) {
+                                vector<string> enemiesV;
+                                vector<Unit*> enemiesPointerV;
+                                queue<Unit*> enemiesQ = dung->getCurrentChamber()->getEnemies();
+                                while (!enemiesQ.empty()) {
+                                    enemiesV.push_back(enemiesQ.front()->getName());
+                                    enemiesPointerV.push_back(enemiesQ.front());
+                                    enemiesQ.pop();
+                                }
+                                enemiesV.push_back("Return");
+                                while (true) {
+                                    int enemyNum = cli_menu::runBattleMenu(enemiesV, "Go Up or Down to Switch Between Enemies\nto See Their Stats", ally, enemiesPointerV);
+                                    if (enemyNum == enemiesV.size() - 1) {
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You're done observing the enemies", ally);
+                                        break;
+                                    }
+                                }
+                            } else if (action == 6) {
                                 // M?yst#r10us_**
                                 int myster = cli_menu::runBattleMenu(cli_menu::yesNoStringV, "Jangan masuk, hanya orang sigma\nyang diperbolehkan!", ally);
                                 if (myster == 0) {
@@ -867,12 +882,13 @@ int main() {
                                     vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE", "FINISH_DUNGEON"};
                                     bool keluar = false;
                                     while (!isStringEqual(code, "back"/*  */)) {
+                                        clearScreen();
                                         std::string code = inputCodeCheat();
                                         if (isStringEqual(code, "back")) {
                                             cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
                                             break;
                                         }
-                                        if (isStringEqual(code, "ADD_GOLD")) {
+                                        else if (isStringEqual(code, "ADD_GOLD")) {
                                             character->addGold(10000);
                                             printAnimated(IOHandler::bayuSangPahlawan, 1);
                                             cli_menu::runMenu(cli_menu::okayStringV, "Added 1000 gold to player.\n", IOHandler::berkah);

@@ -194,10 +194,11 @@ std::vector<std::string> battleOptions = {
     "3. Use Skill",
     "4. Skip Turn",
     "5. Run Away",
-    "6. M?yst#r10us_**"
+    "6. Check All Enemies",
+    "7. M?yst#r10us_**"
 };
 
-int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr) {
+int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr, const std::vector<Unit*>& targets = {}) {
     int selected = 0;
     // string displayName;
 
@@ -226,8 +227,10 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
         std::cout << "\033[2J\033[H";
         #endif
         cout << IOHandler::battleBanner << endl;
-        cout << banner << endl;
-        if (unit != nullptr) unit->display();
+        if (targets.empty()) cout << banner << endl;
+        else if (selected != targets.size()) cout << IOHandler::musuh << endl;
+        if (unit != nullptr && targets.empty()) unit->display();
+        else if (selected != targets.size()) targets[selected]->display();
         printMenu(title, options, selected);
         char ch = getInput();
 
