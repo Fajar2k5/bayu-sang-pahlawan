@@ -249,3 +249,16 @@ void Unit::display() {
     cout << "Attack Damage: " << this->attackDamage.calculateValue() << endl;
     cout << "Defense: " << this->defense.calculateValue() << endl;
 }
+
+void Unit::viewCharStats() {
+    cout << "Name           : " << this->name << endl;
+    cout << "Level          : " << this->level << endl;
+    cout << "Max HP         : " << this->maxHealth.calculateValue() << endl;
+    cout << "Max Mana       : " << this->maxMana.calculateValue() << endl;
+    cout << "Health Regen   : " << this->healthRegen.calculateValue() << endl;
+    cout << "Mana Regen     : " << this->manaRegen.calculateValue() << endl;
+    cout << "Strength       : " << this->stats.getStrength().calculateValue() << endl;
+    cout << "Agility        : " << this->stats.getAgility().calculateValue() << endl;
+    cout << "Intelligence   : " << this->stats.getIntelligence().calculateValue() << endl;
+    cout << "Defense        : " << this->defense.calculateValue() << endl;
+}

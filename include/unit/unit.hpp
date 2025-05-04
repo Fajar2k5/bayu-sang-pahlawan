@@ -69,6 +69,7 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
+    virtual void viewCharStats();
     friend void cheatOutCombat(Character& c, std::string input);
     friend void cheatInCombat(Dungeon& d, Character& c, std::string input);
     virtual Unit* clone() const = 0;
