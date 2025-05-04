@@ -60,6 +60,7 @@ public:
     void heal(int healValue);
     void restoreMana(int manaValue);
     void addExtraMana();
+    bool canUseSkill(Skill skill);
     virtual void useSkill(Skill* usedSkill, Unit& target);
     void addSkill(Skill* newSkill);
     void removeSkill(Skill* deleteSkill);

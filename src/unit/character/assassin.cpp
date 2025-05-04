@@ -91,6 +91,7 @@ void Assassin::display() {
     cout << "Critical Multiplier : " << this->criticalMultiplier << endl;
     Character::display();
 }
+
 Assassin* Assassin::clone() const {
     return new Assassin(*this);
 }

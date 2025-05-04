@@ -178,6 +178,11 @@ void Unit::restoreMana(int manaValue) {
     this->currentMana += manaValue;
 }
 
+bool Unit::canUseSkill(Skill skill)
+{
+    return this->currentMana >= skill.getManaCost();
+}
+
 void Unit::useSkill(Skill* usedSkill, Unit& target) {
     usedSkill->use(*this, target);
 }

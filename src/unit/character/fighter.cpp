@@ -54,11 +54,6 @@ void Fighter::takeDamage(int enemyDamage)
     this->currentHealth -= calculateDamage(enemyDamage, this->defense.calculateValue());
 }
 
-bool Fighter::canUseSkill(Skill skill)
-{
-    return this->currentMana >= skill.getManaCost();
-}
-
 void Fighter::useSkill(Skill skill, Unit &target)
 {
     this->currentMana -= skill.getManaCost();

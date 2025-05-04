@@ -64,6 +64,16 @@ Inventory &Character::getInventory()
 
 void Character::addExp(int expObtained)
 {
+    if (this->exp + expObtained >= this->expToLevelUp)
+    {
+        this->levelUp();
+    }
+
+    if (this->exp + expObtained < 0)
+    {
+        this->exp = 0;
+        return;
+    }
     this->exp += expObtained;
 }
 
@@ -79,6 +89,11 @@ void Character::addGold(int goldObtained)
 
 void Character::removeGold(int goldRemoved)
 {
+    if (this->gold - goldRemoved < 0)
+    {
+        this->gold = 0;
+        return;
+    }
     this->gold -= goldRemoved;
 }
 
