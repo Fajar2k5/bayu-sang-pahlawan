@@ -10,6 +10,7 @@ void Inventory::saveBackpackToFile(const std::string& filePath) const {
 
     bool isFirst = true;
     for (int i = 0; i < backpack.size(); i++) {
+        if (backpack[i].first == nullptr) continue;
         if (!isFirst) {
             writer.endLine();
         } else {
@@ -72,14 +73,19 @@ void Inventory::loadBackpackFromFile(const std::string& filePath) {
 
     string itemId, rank;
     int row, col, amount;
+    bool isFirst = true;
     while (true) {
         bool valid = reader.getNextInt(row);
+        if (!valid && isFirst) break;
         valid &= reader.getNextInt(col);
         valid &= reader.getNextItem(itemId);
         valid &= reader.getNextItem(rank);
         valid &= reader.getNextInt(amount);
         if (!valid) throw ConfigInvalidException(filePath);
-        setInventoryElement(row - 1, col - 1, ItemFactory::createItem(itemId, rank).release(), amount);
+        setInventoryElement(row, col, ItemFactory::createItem(itemId, rank).release(), amount);
+
+        if (!reader.getNextLine()) break;
+        isFirst = false;
     }
 }
 
@@ -90,25 +96,28 @@ void Inventory::loadEquipmentFromFile(const std::string& filePath) {
     while (true) {
         bool valid = reader.getNextItem(slot);
         valid &= reader.getNextItem(itemId);
-        if (!valid && itemId == "NONE") continue;
-        valid &= reader.getNextItem(rank);
-        if (!valid) throw ConfigInvalidException(filePath);
-        if (slot == "WEAPON") {
-            Item* equipment = new Weapon(ItemFactory::createWeapon(itemId, rank));
-            equip(equipment);
-        } else if (slot == "ARMOR_HEAD") {
-            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
-            equip(equipment);
-        } else if (slot == "ARMOR_BODY") {
-            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
-            equip(equipment);
-        } else if (slot == "ARMOR_FOOT") {
-            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
-            equip(equipment);
-        } else if (slot == "PENDANT") {
-            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
-            equip(equipment);
+        if (!valid || itemId != "NONE") {
+            valid &= reader.getNextItem(rank);
+            if (!valid) throw ConfigInvalidException(filePath);
+            if (slot == "WEAPON") {
+                Item* equipment = new Weapon(ItemFactory::createWeapon(itemId, rank));
+                equip(equipment);
+            } else if (slot == "ARMOR_HEAD") {
+                Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+                equip(equipment);
+            } else if (slot == "ARMOR_BODY") {
+                Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+                equip(equipment);
+            } else if (slot == "ARMOR_FOOT") {
+                Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+                equip(equipment);
+            } else if (slot == "PENDANT") {
+                Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
+                equip(equipment);
+            }
         }
+
+        if (!reader.getNextLine()) break;
     }
 }
 
@@ -239,7 +248,6 @@ void Inventory::equip(Item* item) {
         std::cout << "Equipped " << item->getName() << " as weapon.\n";
     } else if (dynamic_cast<Armor*>(item)) {
         Armor* armorItem = dynamic_cast<Armor*>(item);
-        std::cout<<"Armor type: " << armorItem->getArmorType() << std::endl;
         character->getDefense().addBonus(armorItem->getArmorType(), armorItem->getBaseDefense());
         for (const auto& effect : armorItem->getEffects()) {
             character->addEffect(effect); // Tambahkan semua efek dari armor
@@ -323,18 +331,18 @@ void Inventory::displayBackpack() const {
     std::cout << "> BACKPACK\n\n";
     std::cout << "    ====================================[ Penyimpanan ]=====================================\n     ";
 
-    for (char c = 'A'; c < 'A' + cols; ++c) {
-        std::cout << std::setw(cellWidth+1) << c<<std::left;
+    for (int i = 0; i < cols; i++) {
+        std::cout << std::setw(cellWidth+1) << i<<std::left;
     }
     std::cout << "\n";
 
-    for (int row = 0; row < rows; ++row) {
+    for (int row = 0; row < rows; row++) {
         std::cout << "   +";
         for (int col = 0; col < cols; ++col)
             std::cout << std::string(cellWidth, '-') << "+";
         std::cout << "\n";
 
-        std::cout << std::setw(2) << (row + 1) << " |";
+        std::cout << std::setw(2) << (row) << " |";
 
         for (int col = 0; col < cols; ++col) {
             int idx = row * cols + col;

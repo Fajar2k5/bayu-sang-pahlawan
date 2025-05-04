@@ -12,6 +12,7 @@
 #include "unit/character/necromancer.hpp"
 #include "cheat/cheat.hpp" // Apakah Error include cpp
 #include "ui/IOHandler.hpp"
+#include "../include/unit/character/CharacterCreator.hpp"
 #include "../include/dungeon/dungeon.hpp"
 #include <cstdlib>
 #include <iostream>
@@ -189,6 +190,8 @@ int main() {
     int choice;
 
     while (true) {
+        while (character==nullptr) {
+            
         showMenu();
         cin >> command;
         clearScreen();
@@ -218,6 +221,50 @@ int main() {
             }
             case 2: {
                 IOHandler::showMessage("You have chosen to load a saved game.");
+
+                // Buka dialog untuk pilih folder
+                string folderPath = "data/";
+                string folderName;
+                cout << "Enter the folder name to load: ";
+                cin >> folderName;
+                folderPath += folderName;
+                    std::string equipmentFilePath = std::string(folderPath) + "/equipment.txt";
+                    std::string backpackFilePath = std::string(folderPath) + "/backpack.txt";
+                    std::string characterFilePath = std::string(folderPath) + "/character.txt";
+                    try{
+                        character = CharacterCreator::createCharacterFromFile(characterFilePath).release();
+                        character->display();
+                        if (character == nullptr) {
+                            throw std::runtime_error("Failed to create character from file.");
+                        }
+                    } catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load character: ") + e.what());
+                    }
+
+                    try {
+                        if (character == nullptr) {
+                            throw std::runtime_error("Failed to load equipment from file.");
+                        }
+                        character->getInventory().setCharacter(character);
+                        character->getInventory().loadEquipmentFromFile(equipmentFilePath);
+                        IOHandler::showMessage("Equipment successfully loaded!");
+                    } catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load equipment: ") + e.what());
+                    }
+
+                    try {
+                        if (character == nullptr) {
+                            throw std::runtime_error("Failed to load equipment from file.");
+                        }
+                        character->getInventory().loadBackpackFromFile(backpackFilePath);
+                        IOHandler::showMessage("Backpack successfully loaded!");
+                    } catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load backpack: ") + e.what());
+                    }
+                    player.push(character);
+                    // character->addGold(100000);
+                    if (player.empty()) throw std::runtime_error("Player queue is empty.");
+                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 break;
             }
             case 3: {
@@ -231,6 +278,7 @@ int main() {
                 continue;
             }
         }
+    }
 
 
         // std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. Skill", "5. Save", "6. Exit", "7. Misterious"};
@@ -799,11 +847,21 @@ int main() {
                     }
                 }
             }
-            else if (choice == 4) {
-                // Skill
-            }
             else if (choice == 5) {
-                // Save
+                string saveFilePath= "data/";
+                cout << "Enter folder name (or type back if you want to return): ";
+                string folderName;
+                cin >> folderName;
+                if (folderName == "back") {
+                    break;
+                }
+                saveFilePath += folderName ;
+                string characterSave = saveFilePath + "/character.txt";
+                string backpackSave = saveFilePath + "/backpack.txt";
+                string equipmentSave = saveFilePath + "/equipment.txt";
+                CharacterCreator::saveCharacterToFile(*character, characterSave);
+                character->getInventory().saveBackpackToFile(backpackSave);
+                character->getInventory().saveEquipmentToFile(equipmentSave);
             }
             else {
                 // cli_menu::err_msg = "Invalid choice. Please try again.";
