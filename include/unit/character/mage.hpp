@@ -8,6 +8,8 @@
 class Mage : public Character {
 private :
     int extraMana;
+public:
+    static SkillTree skillTree;
 public :
     Mage();
     Mage(string name, int level, int maxHealth, int maxMana, int healthRegen,
@@ -16,6 +18,8 @@ public :
     ~Mage();
     Mage(const Mage& other);
     string getCharacterType();
+    SkillTree getSkillTree();
+    void setSkillTree(SkillTree skillTree);
     int getExtraMana();
     void addExtraMana();
     void attack();

@@ -5,6 +5,68 @@
 #include <iomanip>
 using namespace std;
 
+void Inventory::saveBackpackToFile(const std::string& filePath) const {
+    FileWriter writer(filePath);
+
+    bool isFirst = true;
+    for (int i = 0; i < backpack.size(); i++) {
+        if (!isFirst) {
+            writer.endLine();
+        } else {
+            isFirst = false;
+        }
+        writer.writeInt(i / 8);
+        writer.writeInt(i % 8);
+        writer.writeInt(backpack[i].second);
+        writer.writeItem(backpack[i].first->getId());
+        writer.writeItem(backpack[i].first->getRarity());
+    }
+}
+
+void Inventory::saveEquipmentToFile(const std::string& filePath) const {
+    FileWriter writer(filePath);
+
+    writer.writeItem("WEAPON");
+    if (weapon != nullptr) {
+        writer.writeItem(weapon->getId());
+        writer.writeItem(weapon->getRarity());
+    } else {
+        writer.writeItem("NONE");
+    }
+    writer.endLine();
+    writer.writeItem("ARMOR_HEAD");
+    if (headArmor != nullptr) {
+        writer.writeItem(headArmor->getId());
+        writer.writeItem(headArmor->getRarity());
+    } else {
+        writer.writeItem("NONE");
+    }
+    writer.endLine();
+    writer.writeItem("ARMOR_CHEST");
+    if (chestArmor != nullptr) {
+        writer.writeItem(chestArmor->getId());
+        writer.writeItem(chestArmor->getRarity());
+    } else {
+        writer.writeItem("NONE");
+    }
+    writer.endLine();
+    writer.writeItem("ARMOR_LEG");
+    if (legArmor != nullptr) {
+        writer.writeItem(legArmor->getId());
+        writer.writeItem(legArmor->getRarity());
+    } else {
+        writer.writeItem("NONE");
+    }
+    writer.endLine();
+    writer.writeItem("PENDANT");
+    if (pendant != nullptr) {
+        writer.writeItem(pendant->getId());
+        writer.writeItem(pendant->getRarity());
+    } else {
+        writer.writeItem("NONE");
+    }
+}
+
 void Inventory::loadBackpackFromFile(const std::string& filePath) {
     FileReader reader(filePath);
 
@@ -28,10 +90,14 @@ void Inventory::loadEquipmentFromFile(const std::string& filePath) {
     while (true) {
         bool valid = reader.getNextItem(slot);
         valid &= reader.getNextItem(itemId);
+        if (!valid && itemId == "NONE") continue;
         valid &= reader.getNextItem(rank);
         if (!valid) throw ConfigInvalidException(filePath);
         if (slot == "WEAPON") {
             Item* equipment = new Weapon(ItemFactory::createWeapon(itemId, rank));
+            equip(equipment);
+        } else if (slot == "ARMOR_HEAD") {
+            Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));
             equip(equipment);
         } else if (slot == "ARMOR_BODY") {
             Item* equipment = new Armor(ItemFactory::createArmor(itemId, rank));

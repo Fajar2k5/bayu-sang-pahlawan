@@ -13,6 +13,8 @@ private :
     float criticalChance;
     // Critical damage multiplier (1.0 - 2.0)
     float criticalMultiplier;
+public:
+    static SkillTree skillTree;
 
 public :
     Assassin();
@@ -22,6 +24,8 @@ public :
     ~Assassin();
     Assassin(const Assassin& other);
     string getCharacterType() override;
+    SkillTree getSkillTree();
+    void setSkillTree(SkillTree skillTree);
     float getCriticalChance();
     float getCriticalMultiplier();
     void attack(Unit& enemy);

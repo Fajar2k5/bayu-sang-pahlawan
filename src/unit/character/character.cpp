@@ -62,6 +62,11 @@ Inventory &Character::getInventory()
     return *this->inventory;
 }
 
+int Character::getExpToLevelUp()
+{
+    return this->expToLevelUp;
+}
+
 void Character::addExp(int expObtained)
 {
     if (this->exp + expObtained >= this->expToLevelUp)

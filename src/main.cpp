@@ -20,6 +20,7 @@
 #include <chrono>
 #include <iomanip>
 #include <thread>
+#include <algorithm>
 #include "../include/ui/IOHandler.hpp"
 #include <queue>
 
@@ -106,6 +107,7 @@ Character* createCharacter() {
         );
         inventory->setCharacter(character);
     }
+    character->addSkill(character->getSkillTree().getRoot()->getSkill().get());
 
     bool confirm = IOHandler::characterConfirmation(character);
 
@@ -159,8 +161,12 @@ int main() {
     string dungRank;
     EffectFactory::registerEffectFromFile("data/effects.txt");
     SkillRegistry::registerSkillFromFile("data/skills.txt");
-    SkillTree tree = SkillTree::growTreeFromFile("data/tree.txt");
     ItemFactory::registerItemsFromFile("data/items.txt");
+    Assassin::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Berserker::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Fighter::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Mage::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
+    Necromancer::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Shop shop;
     shop.loadFromFile("data/shop.txt");
     MobFactory::registerMobsFromFile("data/mobs.txt");
@@ -692,6 +698,95 @@ int main() {
                 // pressEnterToContinue();
             }
          
+            }
+            else if (choice == 3) {
+                while (true) {
+                    std::vector<std::string> options = {"View Skill Tree", "View Skill", "Learn Skill", "Back"};
+                    int choice = cli_menu::runMenu(options, "Skill");
+                    if (choice == 0) {
+                        cout << endl;
+                        character->getSkillTree().display();
+                        cout << endl << "Your skills: ";
+                        vector<Skill*> ownedSkills = character->getSkills();
+                        if (ownedSkills.size() == 0) {
+                            cout << "None" << endl;
+                        } else {
+                            cout << ownedSkills[0]->getId();
+                        }
+                        for (auto it = ownedSkills.begin() + 1; it != ownedSkills.end(); ++it) {
+                            cout << ", " << (*it)->getId();
+                        }
+                        cout << endl;
+                        cout << endl << "> Press Enter to continue" << endl;
+                        if (pressEnterToContinue()) {
+                            clearScreen();
+                        }
+                    } else if (choice == 1) {
+                        vector<pair<string, string>> allSkills = SkillRegistry::getAllSkills();
+                        sort(allSkills.begin(), allSkills.end(),
+                            [](const pair<string, string>& a, const pair<string, string>& b) {
+                                return a.second < b.second;
+                            });
+                        vector<string> skillNames;
+                        for (auto it = allSkills.begin(); it != allSkills.end(); ++it) {
+                            skillNames.push_back(it->second);
+                        }
+                        skillNames.push_back("Back");
+                        while (true) {
+                            int skillChoice = cli_menu::runMenu(skillNames, "View Skills");
+                            if (skillChoice == skillNames.size() - 1) {
+                                break;
+                            } else {
+                                SkillRegistry::getSkill(allSkills[skillChoice].first)->display();
+                                cout << endl << "> Press Enter to continue" << endl;
+                                if (pressEnterToContinue()) {
+                                    clearScreen();
+                                }
+                            }
+                        }
+                    } else if (choice == 2) {
+                        cout << endl;
+                        character->getSkillTree().display();
+                        cout << endl << "Your skills: ";
+                        vector<Skill*> ownedSkills = character->getSkills();
+                        if (ownedSkills.size() == 0) {
+                            cout << "None" << endl;
+                        } else {
+                            cout << ownedSkills[0]->getId();
+                        }
+                        for (auto it = ownedSkills.begin() + 1; it != ownedSkills.end(); ++it) {
+                            cout << ", " << (*it)->getId();
+                        }
+                        cout << endl;
+                        vector<Skill*> learnableSkills = character->getSkillTree().findLearnable(ownedSkills);
+                        vector<string> skillChoices;
+                        for (auto it = learnableSkills.begin(); it != learnableSkills.end(); ++it) {
+                            skillChoices.push_back((*it)->getName() + " (" + to_string((*it)->getMasteryCost()) + ")");
+                        }
+                        skillChoices.push_back("Back");
+                        while (true) {
+                            int skillChoice = cli_menu::runMenu(skillChoices, "Learn Skill", "Your Mastery: " + to_string(character->getMastery()));
+                            if (skillChoice == skillChoices.size() - 1) {
+                                break;
+                            } else {
+                                Skill* newSkill = learnableSkills[skillChoice];
+                                if (character->getMastery() < newSkill->getMasteryCost()) {
+                                    cout << "You do not have enough mastery to learn this skill." << endl;
+                                } else {
+                                    character->addSkill(newSkill);
+                                    character->addMastery(-newSkill->getMasteryCost());
+                                    cout << "You have learned " << newSkill->getName() << endl;
+                                }
+                                cout << endl << "> Press Enter to continue" << endl;
+                                if (pressEnterToContinue()) {
+                                    clearScreen();
+                                }
+                            }
+                        }
+                    } else if (choice == 3) {
+                        break;
+                    }
+                }
             }
             else if (choice == 4) {
                 // Skill

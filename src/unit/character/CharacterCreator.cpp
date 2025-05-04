@@ -81,3 +81,45 @@ unique_ptr<Character> createCharacterFromFile(const string& filePath) {
         }
     }
 }
+
+void CharacterCreator::saveCharacterToFile(Character& character, const string& filePath) {
+    FileWriter writer(filePath);
+
+    writer.writeItem(character.getName());
+    writer.writeItem(character.getCharacterType());
+    writer.writeInt(character.getLevel());
+    writer.writeInt(character.getMaxHealth().getBase());
+    writer.writeInt(character.getMaxMana().getBase());
+    writer.writeInt(character.getHealthRegen().getBase());
+    writer.writeInt(character.getManaRegen().getBase());
+    writer.writeInt(character.getattackDamage().getBase());
+    writer.writeInt(character.getDefense().getBase());
+    writer.writeInt(character.getStats().getStrength().getBase());
+    writer.writeInt(character.getStats().getAgility().getBase());
+    writer.writeInt(character.getStats().getIntelligence().getBase());
+    writer.writeInt(character.getExp());
+    writer.writeInt(character.getMastery());
+    writer.writeInt(character.getGold());
+    writer.writeInt(character.getExpToLevelUp());
+    if (character.getCharacterType() == "Assassin") {
+        Assassin assassin = dynamic_cast<Assassin&>(character);
+        writer.writeFloat(assassin.getCriticalChance());
+        writer.writeFloat(assassin.getCriticalMultiplier());
+    } else if (character.getCharacterType() == "Fighter") {
+        Fighter fighter = dynamic_cast<Fighter&>(character);
+        writer.writeInt(fighter.getBlockChance());
+    } else if (character.getCharacterType() == "Mage") {
+        Mage mage = dynamic_cast<Mage&>(character);
+        writer.writeInt(mage.getExtraMana());
+    } else {
+        Necromancer necromancer = dynamic_cast<Necromancer&>(character);
+        writer.writeDouble(necromancer.getSummonChance());
+    }
+
+    vector<Skill*> skills = character.getSkills();
+    vector<string> skillIds;
+    for (auto it = skills.begin(); it != skills.end(); ++it) {
+        skillIds.push_back((*it)->getId());
+    }
+    writer.writeStringList(skillIds);
+}
