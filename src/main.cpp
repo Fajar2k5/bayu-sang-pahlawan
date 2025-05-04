@@ -170,7 +170,6 @@ int main() {
     Mage::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Necromancer::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Shop shop;
-    shop.loadFromFile("data/shop.txt");
     MobFactory::registerMobsFromFile("data/mobs.txt");
 
     BasicMob mob = MobFactory::createRandomBasicMob();
@@ -210,6 +209,7 @@ int main() {
                 if (pressEnterToContinue()) {
                     clearScreen();
                     character = createCharacter();
+                    shop.loadFromFile("data/shop.txt");
                     // for (int i = 0; i < 100; i++) {
                     //     character->levelUp();
                     // }
@@ -232,6 +232,7 @@ int main() {
                     std::string equipmentFilePath = std::string(folderPath) + "/equipment.txt";
                     std::string backpackFilePath = std::string(folderPath) + "/backpack.txt";
                     std::string characterFilePath = std::string(folderPath) + "/character.txt";
+                    std::string shopFilePath = std::string(folderPath) + "/shop.txt";
                     try{
                         character = CharacterCreator::createCharacterFromFile(characterFilePath).release();
                         character->display();
@@ -262,8 +263,15 @@ int main() {
                     } catch (const exception& e) {
                         IOHandler::showMessage(std::string("Failed to load backpack: ") + e.what());
                     }
+
+                    try {
+                        shop.loadFromFile(shopFilePath);
+                        IOHandler::showMessage("Shop successfully loaded!");
+                    } catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load shop: ") + e.what());
+                    }
+
                     player.push(character);
-                    // character->addGold(100000);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
                     if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 break;
@@ -860,6 +868,7 @@ int main() {
                 string characterSave = saveFilePath + "/character.txt";
                 string backpackSave = saveFilePath + "/backpack.txt";
                 string equipmentSave = saveFilePath + "/equipment.txt";
+                string shopSave = saveFilePath + "/shop.txt";
                 if (filesystem::exists(saveFilePath) && filesystem::is_directory(saveFilePath)) {
                     if (std::filesystem::exists(characterSave) && std::filesystem::is_regular_file(characterSave)) {
                         std::filesystem::remove(characterSave);
@@ -870,6 +879,9 @@ int main() {
                     if (std::filesystem::exists(equipmentSave) && std::filesystem::is_regular_file(equipmentSave)) {
                         std::filesystem::remove(equipmentSave);
                     }
+                    if (std::filesystem::exists(shopSave) && std::filesystem::is_regular_file(shopSave)) {
+                        std::filesystem::remove(shopSave);
+                    }
                 } else if (filesystem::exists(saveFilePath) && !filesystem::is_directory(saveFilePath)) {
                     cli_menu::runBattleMenu(cli_menu::okayStringV, "That is already a file.", player.front());
                     break;
@@ -879,6 +891,7 @@ int main() {
                 CharacterCreator::saveCharacterToFile(*character, characterSave);
                 character->getInventory().saveBackpackToFile(backpackSave);
                 character->getInventory().saveEquipmentToFile(equipmentSave);
+                shop.saveToFile(shopSave);
             }
             else {
                 // cli_menu::err_msg = "Invalid choice. Please try again.";

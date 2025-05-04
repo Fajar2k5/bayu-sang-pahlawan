@@ -26,6 +26,25 @@ const std::map<std::string, int>& Shop::getItemPrices() const {
     return itemPrices;
 }
 
+void Shop::saveToFile(const std::string& filePath) {
+    FileWriter writer(filePath);
+    
+    bool isFirst;
+    for (const std::map<Item*, int>& stocks : {weaponStocks, armorStocks, potionStocks, pendantStocks}) {
+        for (const auto& pair : stocks) {
+            if (!isFirst) {
+                writer.endLine();
+            } else {
+                isFirst = false;
+            }
+            writer.writeItem(pair.first->getId());
+            writer.writeItem(pair.first->getRarity());
+            writer.writeInt(itemPrices[pair.first->getId()]);
+            writer.writeInt(pair.second);
+        }
+    }
+}
+
 void Shop::loadFromFile(const std::string& filePath) {
     FileReader reader(filePath);
 
