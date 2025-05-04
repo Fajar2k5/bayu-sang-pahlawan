@@ -72,9 +72,6 @@ void Mob::addLoot(string item, double chance) {
     this->lootChance.push_back(make_pair(item, chance));
 }
 
-void Mob::decideMove() {
-}
-
 void Mob::levelUp(int level) {
     this->level += level;
     this->maxHealth.addBase(level*5);

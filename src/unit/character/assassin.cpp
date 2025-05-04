@@ -59,10 +59,12 @@ int calculateDamage(int attackDamage, float defense) {
 void Assassin::attack(Unit& enemy) {
     srand(time(0));
     float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
-    int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    // int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    int damage = this->getattackDamage().calculateValue();
     if (randomChance <= this->criticalChance) {
         damage *= this->criticalMultiplier;
     }
+    BattleLogs::addLog(this->getName() + " dealt\n" + to_string(damage) + " damage\n" + "to " + enemy.getName());
     enemy.takeDamage(damage);
 }
 
@@ -72,6 +74,7 @@ void Assassin::takeDamage(int damage) {
     float randomChance = static_cast<float>(rand()) / RAND_MAX * 100.0f;
     if (randomChance <= missChance)
     {
+        BattleLogs::addLog(this->getName() + " dodged the attack\n");
         return;
     }
     Unit::takeDamage(damage);

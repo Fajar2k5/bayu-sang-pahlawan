@@ -11,6 +11,7 @@
 #include "../effect/Effect.hpp"
 #include "../items/Item.hpp"
 #include "../items/Potion.hpp"
+#include "../unit/character/necromancer.hpp"
 
 #define PLAYER_TURN 0
 #define ENEMY_TURN 1
@@ -28,6 +29,7 @@ class Battle {
         queue<Unit*> allies;
         queue<Unit*> enemyTurns;
         queue<Unit*> allyTurns;
+        vector<Mob*> necroSummons;
     public:
         // Constructor
         Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn);
@@ -72,6 +74,7 @@ class Battle {
         void advanceEnemyInQueue(Unit* mob, int steps);
         void sortEnemiesByAgility();
         Unit* getCurrentActiveUnit();
+        void currentEnemyDecideMove(Unit* target);
 };
 
 #endif

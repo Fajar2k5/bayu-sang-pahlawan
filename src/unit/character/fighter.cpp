@@ -59,9 +59,20 @@ void Fighter::takeDamage(int enemyDamage)
 {
     if (this->blockAttack())
     {
+        BattleLogs::addLog(this->getName() + " blocked the attack!");
         return;
     }
     this->currentHealth -= calculateDamage(enemyDamage, this->defense.calculateValue());
+    BattleLogs::addLog(this->getName() + " took\n" + to_string(enemyDamage) + " damage\n");
+    if (this->currentHealth <= 0)
+    {
+        this->currentHealth = 0;
+        BattleLogs::addLog(this->getName() + " has died\n");
+    }
+    else
+    {
+        BattleLogs::addLog(this->getName() + " has " + to_string(this->currentHealth) + " health left\n");
+    }
 }
 
 void Fighter::useSkill(Skill skill, Unit &target)

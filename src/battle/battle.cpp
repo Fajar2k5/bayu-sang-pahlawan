@@ -4,7 +4,11 @@
 Battle::Battle(queue<Unit*>& enemies, queue<Unit*>& allies, int turn = PLAYER_TURN)
     : turn(turn), enemies(enemies), allies(allies) {
         enemyTurns = queue<Unit*>(enemies);
-        allyTurns = queue<Unit*>(allies);
+        queue<Unit*>allyTurnsTemp = queue<Unit*>(allies);
+        while (!allyTurnsTemp.empty() && dynamic_cast<Character*>(allyTurnsTemp.front()) != nullptr) {
+            allyTurns.push(allyTurnsTemp.front());
+            allyTurnsTemp.pop();
+        }
         
         // if (allies.empty()) {
         //     throw BattleLogicException("Battle must have at least one ally.");
@@ -204,7 +208,11 @@ void Battle::nextTurn() {
         }
         if (allyTurns.empty()) {
             turn = ENEMY_TURN;
-            allyTurns = allies;
+            queue<Unit*>allyTurnsTemp = queue<Unit*>(allies);
+            while (!allyTurnsTemp.empty() && dynamic_cast<Character*>(allyTurnsTemp.front()) != nullptr) {
+                allyTurns.push(allyTurnsTemp.front());
+                allyTurnsTemp.pop();
+            }
         }
     }
     else if (turn == ENEMY_TURN) {
@@ -269,6 +277,24 @@ void Battle::currentTurnAttack(Unit* target) {
             removeAlly(target);
         }
     }
+    if (!allyTurns.empty() && dynamic_cast<Necromancer*>(allyTurns.front())) {
+        if (necroSummons.empty() || necroSummons.size() != dynamic_cast<Necromancer*>(allyTurns.front())->getSummons().size()) {
+            necroSummons = dynamic_cast<Necromancer*>(allyTurns.front())->getSummons();
+        } else {
+            necroSummons.clear();
+            for (auto summon : dynamic_cast<Necromancer*>(allyTurns.front())->getSummons()) {
+                if (summon->getCurrentHealth() > 0) {
+                    necroSummons.push_back(summon);
+                }
+            }
+        }
+    }
+    for (auto summon : necroSummons) {
+        if (summon->getCurrentHealth() > 0) {
+            allies.push(summon);
+        }
+    }
+    
     cout << "Current turn attack executed." << endl;
 }
 void Battle::currentTurnUsePotion(Potion* potion) {
@@ -566,4 +592,9 @@ Unit* Battle::getCurrentActiveUnit() {
         if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to attack");
         return enemyTurns.front();
     }
+}
+void Battle::currentEnemyDecideMove(Unit* target) {
+    if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to move");
+    if (allies.empty()) throw BattleLogicException("No allies to attack");
+    dynamic_cast<Mob*>(enemyTurns.front())->decideMove(*target);
 }

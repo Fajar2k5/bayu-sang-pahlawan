@@ -59,6 +59,7 @@ class Chamber {
         void setBattle(Battle* battle);
         void nextTurn();
         Unit* getCurrentActiveUnit();
+        void currentEnemyDecideMove(Unit* target);
     };
 
 #endif

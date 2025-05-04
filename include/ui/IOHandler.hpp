@@ -9,6 +9,13 @@
 
 #include <vector>
 #include "../unit/character/character.hpp"
+#include "../unit/character/fighter.hpp"
+#include "../unit/character/berserker.hpp"
+#include "../unit/character/assassin.hpp"
+#include "../unit/character/mage.hpp"
+#include "../unit/character/necromancer.hpp"
+#include "BattleLogs.hpp"
+
 
 #pragma once
 #include <iomanip>
@@ -64,6 +71,7 @@ class IOHandler {
 namespace cli_menu {
 
 static std::string err_msg;
+static std::queue<std::string> battleLogs = {};
 
 #ifdef _WIN32
 HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -319,6 +327,14 @@ int runMenu(const std::vector<std::string>& options, const std::string& title = 
 #endif
     err_msg = "";
     return selected;
+}
+
+void showBattleLogs(Unit* unit = nullptr) {
+    battleLogs = BattleLogs::getLogs();
+    while (!battleLogs.empty()) {
+        runBattleMenu(okayStringV, battleLogs.front(), unit);
+        battleLogs.pop();
+    }
 }
 
 }

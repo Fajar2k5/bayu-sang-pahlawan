@@ -38,7 +38,7 @@ public:
     void addSkill(Skill* newSkill, double chance);
     vector<pair<string, double> > getLootChance();
     void addLoot(string item, double chance);
-    virtual void decideMove();
+    virtual void decideMove(Unit& enemy) = 0;
     void levelUp(int level);
     double getRandomDouble();
     Mob* clone() const override = 0;

@@ -870,7 +870,8 @@ int main() {
                                 } else {
                                     Unit* target = enemiesPointerV[enemyNum];
                                     dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(ally->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", ally);
+                                    // BattleLogs::addLog(ally->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(ally->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage");
+                                    cli_menu::showBattleLogs(target);
                                     Character* allyChar = dynamic_cast<Character*>(player.front());
                                     // int expRemainder;
                                     while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
@@ -1089,10 +1090,8 @@ int main() {
                             }
                             int allyNum = rand() % alliesV.size();
                             Unit* target = alliyPointerV[allyNum];
-                            dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
-
-                            cout << "Enemy attacked " << endl;
-                            cli_menu::runBattleMenu(cli_menu::okayStringV,  enemy->getName() + " attacked\n" + target->getName() + "\nAnd dealt " + to_string(target->calculateDamage(enemy->getattackDamage().calculateValue(), target->getDefense().calculateValue())) + " Damage", enemy);
+                            dung->getCurrentChamber()->getBattle()->currentEnemyDecideMove(target);
+                            cli_menu::showBattleLogs(target);
                             currentChamber->nextTurn();
                         }
                         cout << "Di sini" << endl;

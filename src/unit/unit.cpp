@@ -138,7 +138,8 @@ Stats Unit::getStats() {
 }
 
 void Unit::attack(Unit& enemy) {
-    int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    int damage = this->getattackDamage().calculateValue();
+    BattleLogs::addLog(this->getName() + " dealt\n" + to_string(damage) + " damage\n" + "to " + enemy.getName());
     enemy.takeDamage(damage);
 }
 
@@ -149,6 +150,16 @@ void Unit::takeDamage(int enemyDamage) {
     }
     int damageTaken = calculateDamage(enemyDamage, this->defense.calculateValue());
     this->currentHealth -= damageTaken; 
+    BattleLogs::addLog(this->getName() + " took\n" + to_string(damageTaken) + " damage\n");
+    if (this->currentHealth <= 0)
+    {
+        this->currentHealth = 0;
+        BattleLogs::addLog(this->getName() + " has died\n");
+    }
+    else
+    {
+        BattleLogs::addLog(this->getName() + " has " + to_string(this->currentHealth) + " health left\n");
+    }
 }
 
 int Unit::calculateDamage(int attackDamage, float defense) {

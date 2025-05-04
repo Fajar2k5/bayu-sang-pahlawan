@@ -52,6 +52,7 @@ void BasicMob::decideMove(Unit& enemy) {
         cumulative += skillChance[i] / totalChance * 100.0; 
         if (randomChance <= cumulative) {
             skills[i]->use(*this, enemy);
+            BattleLogs::addLog(this->getName() + " used " + skills[i]->getName() + "\non" + enemy.getName());
             return;
         }
     }

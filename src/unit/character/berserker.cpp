@@ -45,7 +45,8 @@ float Berserker::getRageMultiplier() {
 }
 
 void Berserker::attack(Unit &enemy) {
-    int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    int damage = this->getattackDamage().calculateValue();
+    BattleLogs::addLog(this->getName() + " dealt\n" + to_string(damage) + " damage\n" + "to " + enemy.getName());
     enemy.takeDamage(damage);
     this->rageMultiplier += 0.05;
 }

@@ -59,7 +59,8 @@ double Necromancer::getSummonChance()
 void Necromancer::attack(Unit &enemy)
 {
     // Character Attack
-    int damage = calculateDamage(this->getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    int damage = this->getattackDamage().calculateValue();
+    BattleLogs::addLog(this->getName() + " dealt\n" + to_string(damage) + " damage\n" + "to " + enemy.getName());
     enemy.takeDamage(damage);
     // Random Summon Attack
     if (enemy.getUnitType() == "Mob" && summons.size() < 2)
@@ -76,6 +77,7 @@ void Necromancer::attack(Unit &enemy)
                 newSummon = new BossMob(dynamic_cast<BossMob &>(enemy));
             }
             summons.push_back(newSummon);
+            BattleLogs::addLog(this->getName() + " summoned\n" + newSummon->getName() + "\n");
             return;
         }
         return;
@@ -83,7 +85,8 @@ void Necromancer::attack(Unit &enemy)
     srand(time(0));
     int randomIdx = rand() % summons.size();
     Unit &randomSummon = *summons.at(randomIdx);
-    damage = calculateDamage(randomSummon.getattackDamage().calculateValue(), enemy.getDefense().calculateValue());
+    damage = randomSummon.getattackDamage().calculateValue();
+    BattleLogs::addLog(randomSummon.getName() + " dealt\n" + to_string(damage) + " damage\n" + "to " + enemy.getName());
     enemy.takeDamage(damage);
 }
 
@@ -96,8 +99,18 @@ void Necromancer::takeDamage(int damage)
         {
             if (summons.at(i)->getCurrentHealth() > 0)
             {
-                int reducedDamage = calculateDamage(damage, summons.at(i)->getDefense().calculateValue());
+                BattleLogs::addLog(this->getName() + " The summoned " + summons.at(i)->getName() + " took the damage\nfor Necromancer " + this->getName());
+                int reducedDamage = damage;
                 summons.at(i)->takeDamage(reducedDamage);
+                if (summons.at(i)->getCurrentHealth() <= 0)
+                {
+                    BattleLogs::addLog(summons.at(i)->getName() + " has died\n");
+                    summons.erase(summons.begin() + i);
+                }
+                else
+                {
+                    BattleLogs::addLog(summons.at(i)->getName() + " has " + to_string(summons.at(i)->getCurrentHealth()) + " health left\n");
+                }
                 return; // Damage sudah dialihkan ke summon, selesai
             }
         }
@@ -106,6 +119,16 @@ void Necromancer::takeDamage(int damage)
     // Kalau tidak ada summon hidup, atau semua summon mati
     int reducedDamage = calculateDamage(damage, this->getDefense().calculateValue());
     this->currentHealth -= reducedDamage;
+    BattleLogs::addLog(this->getName() + " took\n" + to_string(reducedDamage) + " damage\n");
+    if (this->currentHealth <= 0)
+    {
+        this->currentHealth = 0;
+        BattleLogs::addLog(this->getName() + " has died\n");
+    }
+    else
+    {
+        BattleLogs::addLog(this->getName() + " has " + to_string(this->currentHealth) + " health left\n");
+    }
 }
 
 void Necromancer::levelUp()

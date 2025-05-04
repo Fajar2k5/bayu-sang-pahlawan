@@ -20,7 +20,7 @@ public:
     bool isRaged();
     // void takeDamage(int damage);
     void rage();
-    void decideMove(Unit& enemy);
+    void decideMove(Unit& enemy) override;
     void display();
 
     BossMob* clone() const override;

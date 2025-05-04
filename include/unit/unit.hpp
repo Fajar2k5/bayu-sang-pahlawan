@@ -10,6 +10,7 @@
 #include "../effect/Effect.hpp"
 #include "../cheat/cheat.hpp"
 // #include "../dungeon/dungeon.hpp"
+#include "../ui/BattleLogs.hpp"
 using namespace std;
 
 class Character;

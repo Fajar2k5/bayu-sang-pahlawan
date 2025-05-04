@@ -220,3 +220,7 @@ void Chamber::nextTurn() {
 Unit* Chamber::getCurrentActiveUnit() {
     return battle->getCurrentActiveUnit();
 }
+void Chamber::currentEnemyDecideMove(Unit* target) {
+    battle->currentEnemyDecideMove(target);
+    cout << "Chamber current enemy decided move." << endl;
+}

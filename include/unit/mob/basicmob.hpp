@@ -15,7 +15,7 @@ public:
     ~BasicMob();
     BasicMob(const BasicMob& other);
     string getMobType() override;
-    void decideMove(Unit& enemy);
+    void decideMove(Unit& enemy) override;
     void display();
 
     BasicMob* clone() const override;
