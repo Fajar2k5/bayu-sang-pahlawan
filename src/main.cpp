@@ -844,6 +844,11 @@ int main() {
                                     character->addSkill(newSkill);
                                     character->addMastery(-newSkill->getMasteryCost());
                                     cout << "You have learned " << newSkill->getName() << endl;
+                                    Skill* parentSkill = character->getSkillTree().findNodeWithSkill(newSkill->getId())->getParent()->getSkill().get();
+                                    if (character->getSkillTree().isForgettable(parentSkill, character->getSkills())) {
+                                        character->removeSkill(parentSkill);
+                                        cout << "You have also forgotten " << parentSkill->getName() << endl;
+                                    }
                                 }
                                 cout << endl << "> Press Enter to continue" << endl;
                                 if (pressEnterToContinue()) {
