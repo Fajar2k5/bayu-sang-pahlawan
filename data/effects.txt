@@ -2,6 +2,11 @@ minorheal "Minor Heal" 1 instant "Instantly heals a minor amount" 1 30 0
 fire "Fire Burst" 1 dot "Burns the enemy" 3 constant 20 None
 poison "Poison" 1 dot "Poisons the target" 5 constant 20 None
 corrosion "Corrosion" 1 dot "Acidic Corrosion caused by slime" 3 constant 10 intelligence 0.3
-bone "Your whole body is a weak spot" 1 attribute "Cause target Brittle (lower defense)" 1 defense 0 0.75
-stun "Gak bisa gerak lu anj" 1 flag "Cause stun for 1 turn" 1 stun
-invisible "Kok bisa ilang gitu bang" 1 flag "Be Invisible for 1 Turn" 1 invisible
+bone "Boned" 1 attribute "Cause target Brittle (lower defense)" 1 defense 0 0.75
+soulsteal "Soul Steal" 1 lifesteal "You lose health every turn" 3 basicdamage 3 None 0.3
+stun "Stunned" 1 flag "Cause stun for 1 turn" 1 stun
+invisible "Invisible" 1 flag "Be Invisible for 1 Turn" 1 invisible
+attackcurse "Attack Cursed" 1 attribute "Lower the attack" 5 attackdamage 0 0.75
+defensecurse "Defense Cursed" 1 attribute "Lower the defense" 5 defense 0 0.75
+wither "Wither" 1 dot "Wither the enemy" 4 constant 2 intelligence 1
+manadrain "Mana Drain" 1 manadrain "You lose mana every turn" 4 constant 10 None 0.3

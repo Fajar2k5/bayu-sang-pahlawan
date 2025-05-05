@@ -7,5 +7,7 @@ bone "Bone Shard" enemy "Cause Brittle to target" 8 6 constant 10 None bone 1 -
 brutal "Brutal Strike" enemy "Critical Hit (1.5) attack damage, cause stun 1 turn" 12 5 basicdamage 1.5 None stun 0.5 - 
 stab "Sneaky Stab" enemy "Critical Hit 2x damage" 11 5 basicdamage 2 None -
 pulv "Pulverize" enemy "Damage fisik yang sangat besar (2.5x attack)" 12 8 basicdamage 2.5 None stun 0.9 -
-soul "Soul Siphon" enemy "Serangan gelap magic damage + lifesteal" 16 7 basicdamage 2.5 None - 
+soul "Soul Siphon" enemy "Serangan gelap magic damage + lifesteal" 16 7 constant 1 intelligence 1 soulsteal 0.8 - 
 heal "Heal" self "Memberikan heal" 10 5 None None minorheal 100 -
+infcurse "Infernal Curse" enemy "Memberikan curse" 20 20 None None attackcurse 100 defensecurse 100 -
+witheringtouch "Withering Touch" enemy "Nge-drain mana dan memberikan damage" 40 20 None None wither 100 manadrain 100 -

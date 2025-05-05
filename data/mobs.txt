@@ -4,3 +4,6 @@
 "Orc" Basic 30 20 2 1 12 7 7 7 2 12 8 brutal 15 -
 "Goblin" Basic 25 25 2 1 10 7 7 7 3 18 15 stab 20 -
 "Ogre" Boss 100 50 5 2 20 10 10 10 3 50 20 pulv 30 -
+"Dark Knight" Boss 100 50 5 2 20 10 5 15 10 50 10 soul 35 -
+"Demon Lord" Boss 100 50 5 2 20 20 10 5 20 50 25 infcurse 15 -
+"Lich" Boss 100 50 5 2 20 5 10 20 20 50 25 witheringtouch 20 -
