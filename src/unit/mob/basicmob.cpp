@@ -35,32 +35,47 @@ string BasicMob::getMobType() {
 
 void BasicMob::decideMove(Unit& enemy) {
     if (skills.empty()) {
-        attack(enemy);
-        return;
-    }
-
-    double randomChance = getRandomDouble();
-
-    if (randomChance <= 5) {
-        this->heal((int) (this->healValue * this->getStats().getIntelligence().calculateValue())/4);
-        return;
+        double randomChance = getRandomDouble();
+        if (randomChance <= 5.0) {
+            int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 4);
+            this->heal(healAmount);
+            return;
+        } else {
+            attack(enemy);
+        }
     }
 
     double totalChance = 0.0;
     for (double chance : skillChance) {
         totalChance += chance;
     }
-
-    double cumulative = 0.0;
-    for (size_t i = 0; i < skills.size(); ++i) {
-        cumulative += skillChance[i] / totalChance * 100.0; 
-        if (randomChance <= cumulative) {
-            skills[i]->use(*this, enemy);
-            BattleLogs::addLog(this->getName() + " used " + skills[i]->getName() + "\non" + enemy.getName());
-            return;
+    double averageChance = totalChance / skillChance.size();
+    
+    double randomChance = getRandomDouble(); // 0.0 - 100.0
+    
+    // 1. Heal kalau randomChance <= 5
+    if (randomChance <= 5.0) {
+        int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 4);
+        this->heal(healAmount);
+        BattleLogs::addLog(this->getName() + " healed for " + std::to_string(healAmount));
+        return;
+    }
+    
+    // 2. Pakai skill kalau randomChance < averageChance
+    if (randomChance < averageChance) {
+        double skillRandom = getRandomDouble();
+        double cumulative = 0.0;
+        for (size_t i = 0; i < skills.size(); ++i) {
+            cumulative += (skillChance[i] / totalChance) * 100.0;
+            if (skillRandom <= cumulative) {
+                skills[i]->use(*this, enemy);
+                BattleLogs::addLog(this->getName() + " used " + skills[i]->getName() + "\non " + enemy.getName());
+                return;
+            }
         }
     }
-
+    
+    // 3. Kalau tidak, basic attack
     attack(enemy);
 }
 
