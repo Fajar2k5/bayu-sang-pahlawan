@@ -313,6 +313,22 @@ string Unit::generateManaBar() {
                std::to_string(maxMana.calculateValue());
 
     return manaBar;
+    std::string manaBar = "|" + color;
+
+    for (int i = 0; i < filledBars; ++i) {
+        manaBar += barChar;
+    }
+
+    manaBar += RESET;
+
+    for (int i = 0; i < emptyBars; ++i) {
+        manaBar += " ";
+    }
+
+    manaBar += "| " + std::to_string(currentMana) + "/" +
+               std::to_string(maxMana.calculateValue());
+
+    return manaBar;
 }
 
 void Unit::display() {
