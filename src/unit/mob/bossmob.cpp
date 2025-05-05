@@ -55,6 +55,11 @@ void BossMob::decideMove(Unit& enemy) {
 
     double randomChance = getRandomDouble();
 
+    if (randomChance <= 5) {
+        this->heal((int) (this->healValue * this->getStats().getIntelligence().calculateValue())/4);
+        return;
+    }
+
     double totalChance = 0.0;
     for (double chance : skillChance) {
         totalChance += chance;
@@ -80,6 +85,7 @@ void BossMob::display() {
     cout << "Mob Type : " << this->mobType << endl;
     cout << "Raged : " << (this->raged ? "Yes" : "No") << endl;
 }
+
 BossMob* BossMob::clone() const {
     return new BossMob(*this);
 }

@@ -14,8 +14,8 @@ Unit::Unit() {
     this->healthRegen = Attribute<int>(5);
     this->manaRegen = Attribute<int>(2);
     this->stats = Stats(10,10,10);
-    this->attackDamage = (stats.getStrength().calculateValue()) + (stats.getAgility().calculateValue()) + (stats.getIntelligence().calculateValue());
     this->defense = Attribute<float>(20);
+    // this->attackDamage = (stats.getStrength().calculateValue()) + (stats.getAgility().calculateValue()) + (stats.getIntelligence().calculateValue());
 }
 
 Unit::Unit(string name, int level, int maxHealth, int maxMana, int healthRegen,
@@ -212,16 +212,18 @@ void Unit::removeSkill(Skill* deleteSkill) {
 }
 
 void Unit::addEffect(Effect* newEffect) {
-    if (godMode)
-    {
-        return;
-    }
+    // if (godMode)
+    // {
+    //     return;
+    // }
     this->activeEffects.push_back(newEffect);
+    newEffect->apply(*this);
 }
 
 void Unit::removeEffect(Effect* deleteEffect) {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
         if ((*it)->getId() == deleteEffect->getId() && (*it)->getLevel() == deleteEffect->getLevel()) {
+            deleteEffect->remove(*this);
             activeEffects.erase(it);
             return;
         }
@@ -239,6 +241,10 @@ void Unit::nextTurn() {
     }
     this->heal(healthRegen.calculateValue());
     this->restoreMana(manaRegen.calculateValue());
+    for (auto& effect : activeEffects)
+    {
+        effect->onTick(*this);
+    }
 }
 
 void Unit::reset() {

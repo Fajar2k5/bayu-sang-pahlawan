@@ -42,6 +42,11 @@ void BasicMob::decideMove(Unit& enemy) {
 
     double randomChance = getRandomDouble();
 
+    if (randomChance <= 5) {
+        this->heal((int) (this->healValue * this->getStats().getIntelligence().calculateValue())/4);
+        return;
+    }
+
     double totalChance = 0.0;
     for (double chance : skillChance) {
         totalChance += chance;
