@@ -37,17 +37,21 @@ void MobFactory::registerMobsFromFile(const std::string& filePath) {
         valid &= reader.getNextInt(healValue);
         valid &= reader.getNextInt(expDrop);
         valid &= reader.getNextFloat(defense);
-        vector<string> skillIds = reader.getNextStringList();
+        vector<pair<string, double>> skillIds = reader.getNextStringDoublePairs(valid);
 
         if (!valid) throw ConfigInvalidException(filePath);
-        vector<Skill*> skills;
-        for (auto it = skillIds.begin(); it != skillIds.end(); ++it) {
-            skills.push_back(SkillRegistry::getSkill(*it).get());
-        }
         if (mobType == "Basic") {
-            registerBasicMob(name, BasicMob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop));
+            BasicMob mob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop);
+            for (auto it = skillIds.begin(); it != skillIds.end(); ++it) {
+                mob.addSkill(SkillRegistry::getSkill((*it).first).get(), (*it).second);
+            }
+            registerBasicMob(name, mob);
         } else if (mobType == "Boss") {
-            registerBossMob(name, BossMob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop));
+            BossMob mob(name, 1, maxHealth, maxMana, healthRegen, manaRegen, attackDamage, defense, str, dex, intel, vector<Skill*>(), 'E', healValue, expDrop);
+            for (auto it = skillIds.begin(); it != skillIds.end(); ++it) {
+                mob.addSkill(SkillRegistry::getSkill((*it).first).get(), (*it).second);
+            }
+            registerBossMob(name, mob);
         }
 
         if (!reader.getNextLine()) break;

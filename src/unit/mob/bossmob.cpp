@@ -77,7 +77,7 @@ void BossMob::display() {
     cout << "Boss Mob" << endl;
     cout << "Name : " << this->name << endl;
     cout << "Level : " << this->level << endl;
-    cout << "Mob Type : " << this->mobType << endl;
+    cout << "Mob Type : " << this->getMobType() << endl;
     cout << "Raged : " << (this->raged ? "Yes" : "No") << endl;
 }
 BossMob* BossMob::clone() const {
