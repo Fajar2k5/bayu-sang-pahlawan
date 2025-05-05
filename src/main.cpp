@@ -462,9 +462,12 @@ int main() {
                 shop.display("Weapon");
                 try {
                     int totalItems = shop.getWeaponStocks().size();
-                    std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                    std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
                     string index, itemID,amount,rarity;
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -496,10 +499,13 @@ int main() {
             } else if (choice == 1) {
                 shop.display("Armor");
                 int totalItems = shop.getArmorStocks().size();
-                std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kemabli): \n";
                 string index, itemID,amount,rarity;
                 try {
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -532,9 +538,12 @@ int main() {
                 shop.display("Potion");
                 try {
                     int totalItems = shop.getPotionStocks().size();
-                    std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                    std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
                     string index, itemID,amount,rarity;
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -567,9 +576,12 @@ int main() {
                 shop.display("Pendant");
                 try {
                     int totalItems = shop.getPendantStocks().size();
-                    std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                    std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
                     string index, itemID,amount,rarity;
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -600,11 +612,19 @@ int main() {
                 pressEnterToContinue();
             } else if (choice == 4) {
                 character->getInventory().displayBackpack();
-                std::cout << "Enter the item ID and amount of the item you want to sell: \n";
+                std::cout << "Enter the item ID of the item you want to sell (atau back untuk kembali): \n";
                 string itemID, amount;
-                cin >> itemID >> amount;
-                int amountInt = std::stoi(amount);
                 try {
+                    cin >> itemID;
+                    if (itemID == "back") {
+                        break;
+                    }
+                    std::cout << "Enter the amount of the item you want to sell: \n";
+                    cin >> amount;
+                    if (amount == "back") {
+                        break;
+                    }
+                    int amountInt = std::stoi(amount);
                     shop.sellItem(*character, itemID, character->getInventory(), amountInt);
                 } catch (const ShopException& e) {
                     std::cout << e.what() << std::endl;

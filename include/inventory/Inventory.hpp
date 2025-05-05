@@ -15,7 +15,6 @@
 
 class Inventory {
     private:
-          // Item dan jumlahnya
         Weapon* weapon = nullptr;
         Armor* headArmor = nullptr;
         Armor* chestArmor = nullptr;
@@ -28,6 +27,8 @@ class Inventory {
 
         Inventory(Character* caller): character(caller), backpack(32, {nullptr, 0}) {}
         Inventory(): backpack(32,{nullptr, 0}){};
+        ~Inventory();
+
 
         void saveBackpackToFile(const std::string& filePath) const;
         void saveEquipmentToFile(const std::string& filePath) const;

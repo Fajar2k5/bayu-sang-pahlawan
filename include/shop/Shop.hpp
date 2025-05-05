@@ -28,6 +28,7 @@ private:
 
 public:
     Shop();
+    ~Shop();
 
     const std::map<Item*, int>& getWeaponStocks() const;
     const std::map<Item*, int>& getArmorStocks() const;
@@ -46,6 +47,7 @@ public:
     void loadShop();
     void addStock(Item* item, int amount);
     int calculateStats(int baseDamage, string rarity) const;
+    void resetShop();
     
 };
 

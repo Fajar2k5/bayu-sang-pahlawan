@@ -5,6 +5,26 @@
 
 Shop::Shop() {
 }
+Shop::~Shop() {
+    for (auto& pair : weaponStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : armorStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : potionStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : pendantStocks) {
+        delete pair.first;
+    }
+    weaponStocks.clear();
+    armorStocks.clear();
+    potionStocks.clear();
+    pendantStocks.clear();
+    itemPrices.clear();
+    rarityPriceFactors.clear();
+}
 
 const std::map<Item*, int>& Shop::getWeaponStocks() const {
     return weaponStocks;
@@ -324,4 +344,22 @@ void Shop::addStock(Item* item, int amount) {
     } else {
         std::cout << "Unknown item type!" << std::endl;
     }
+}
+void Shop::resetShop() {
+    for (auto& pair : weaponStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : armorStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : potionStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : pendantStocks) {
+        delete pair.first;
+    }
+    weaponStocks.clear();
+    armorStocks.clear();
+    potionStocks.clear();
+    pendantStocks.clear();
 }
