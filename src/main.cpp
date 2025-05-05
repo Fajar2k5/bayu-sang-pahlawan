@@ -1008,11 +1008,7 @@ int main() {
                                     cli_menu::showBattleLogs(target);
                                     Character* allyChar = dynamic_cast<Character*>(player.front());
                                     // int expRemainder;
-                                    while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
-                                        // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
-                                        cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
-                                        allyChar->levelUp();
-                                    }
+                                    
                                     currentChamber->nextTurn();
                                 }
                                 
@@ -1037,11 +1033,7 @@ int main() {
                                     } else {
                                         dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
                                         cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
-                                        while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
-                                            // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
-                                            cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
-                                            allyChar->levelUp();
-                                        }
+
                                         currentChamber->nextTurn();
                                     }
                                 }
@@ -1102,11 +1094,11 @@ int main() {
                                     
                                     dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(unitsPointerV[targetNum], target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
-                                    while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
-                                        // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
-                                        cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
-                                        allyChar->levelUp();
-                                    }
+                                    // while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
+                                    //     // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
+                                    //     cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
+                                    //     allyChar->levelUp();
+                                    // }
                                     currentChamber->nextTurn();
                                     }
                                     
@@ -1204,11 +1196,11 @@ int main() {
                                 } else {
                                 cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
                                 }
-                                while (chara->getExp() >= chara->getExpToLevelUp()) {
-                                    // expRemainder = chara->getExp() - chara->getExpToLevelUp();
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, chara->getName() + " leveled up!\n" + chara->getName() + "is now level " + to_string(chara->getLevel()), ally);
-                                    chara->levelUp();
-                                }
+                                // while (chara->getExp() >= chara->getExpToLevelUp()) {
+                                //     // expRemainder = chara->getExp() - chara->getExpToLevelUp();
+                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, chara->getName() + " leveled up!\n" + chara->getName() + "is now level " + to_string(chara->getLevel()), ally);
+                                //     chara->levelUp();
+                                // }
                             }
                         }
                         else if (dung->getCurrentChamber()->getCurrentTurn() == ENEMY_TURN) {
@@ -1231,8 +1223,18 @@ int main() {
                         cout << "Di sini" << endl;
                         if (dung->getCurrentChamber()->checkBattleStatus()) {
                             if (dung->getCurrentChamber()->checkCurrentWinOrLose() == WIN_BATTLE) {
-                                if (dung->getChamberLeft() > 1)
-                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You won the battle!\nAdvancing to the next chamber...");
+                                if (dung->getChamberLeft() > 1) {
+                                // Character* allyChar = dynamic_cast<Character*>(player.front());
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You won the battle!\nYou gained " + to_string(dungExpReward) + " Exp\nand " + to_string(dungGoldReward) + " gold" + "\nAdvancing to the next chamber...");
+                                character->addGold(dungGoldReward);
+                                character->addExp(dungExpReward);
+                                while (character->getExp() >= character->getExpToLevelUp()) {
+                                    // expRemainder = character->getExp() - character->getExpToLevelUp();
+                                    character->levelUp();
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, character->getName() + " leveled up!\n" + character->getName() + " is now level " + to_string(character->getLevel()));
+                                    
+                                    }    
+                                }
                                 else {
 
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You won the battle!\nYou have cleared the dungeon!");
@@ -1261,7 +1263,7 @@ int main() {
                         break;
                     }
                     if (dung->checkDungeonFinished()) {
-                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You finished the dungeon!\nYou gained " + std::to_string(dungGoldReward) + " Gold\nand " + std::to_string(dungExpReward) + " Exp");
+                        // cli_menu::runBattleMenu(cli_menu::okayStringV, "You finished the dungeon!\nYou gained " + std::to_string(dungGoldReward) + " Gold\nand " + std::to_string(dungExpReward) + " Exp");
                         character->addGold(dungGoldReward);
                         character->addExp(dungExpReward);
                         // cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
