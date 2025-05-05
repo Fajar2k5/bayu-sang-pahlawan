@@ -32,17 +32,28 @@ void DamageOverTimeEffect::display() const {
     Effect::display();
 }
 
-void DamageOverTimeEffect::apply(Unit& target) {}
+void DamageOverTimeEffect::apply(Unit& target) {
+    BattleLogs::addLog(target.getName() + " got " + this->getName());
+}
 
 void DamageOverTimeEffect::onTick(Unit& target) {
     if (this->remainingDuration > 0) {
-        int damage = (int) (this->damageSource->calculate(*source) * this->damageAmplifier->calculate(*source) * this->level);
+        int damage = 0;
+        if (this->damageSource != nullptr) {
+            damage = this->damageSource->calculate(*source);
+        }
+        if (this->damageAmplifier != nullptr) {
+            damage = (int) (damage * this->damageAmplifier->calculate(*source));
+        }
+        BattleLogs::addLog(target.getName() + " took damage from " + this->getName());
         target.takeDamage(damage);
     } 
     this->remainingDuration--;
 }
 
-void DamageOverTimeEffect::remove(Unit& target) {}
+void DamageOverTimeEffect::remove(Unit& target) {
+    BattleLogs::addLog(target.getName() + " lost " + this->getName());
+}
 
 unique_ptr<Effect> DamageOverTimeEffect::clone() const {
     return make_unique<DamageOverTimeEffect>(*this);

@@ -172,6 +172,7 @@ int Unit::calculateDamage(int attackDamage, float defense) {
 }
 
 void Unit::heal(int healValue) {
+    BattleLogs::addLog(this->getName() + " healed for " + std::to_string(healValue));
     if (this->currentHealth + healValue > this->maxHealth.calculateValue())
     {
         this->currentHealth = this->maxHealth.calculateValue();
@@ -212,10 +213,6 @@ void Unit::removeSkill(Skill* deleteSkill) {
 }
 
 void Unit::addEffect(Effect* newEffect) {
-    // if (godMode)
-    // {
-    //     return;
-    // }
     this->activeEffects.push_back(newEffect);
     newEffect->apply(*this);
 }
@@ -231,9 +228,6 @@ void Unit::removeEffect(Effect* deleteEffect) {
 }
 
 void Unit::nextTurn() {
-    if (this->getUnitType() == "Mob" || this->getUnitType() == "BossMob" || this->getUnitType() == "BasicMob"){
-        return;
-    }
     if (godMode)
     {
         this->restoreMana((this->maxMana.calculateValue() - this->currentMana));
@@ -241,9 +235,12 @@ void Unit::nextTurn() {
     }
     this->heal(healthRegen.calculateValue());
     this->restoreMana(manaRegen.calculateValue());
-    for (auto& effect : activeEffects)
+    for (Effect* effect : activeEffects)
     {
         effect->onTick(*this);
+        if (effect->getRemainingDuration() <= 0) {
+            removeEffect(effect);
+        }
     }
 }
 
@@ -324,6 +321,9 @@ void Unit::display() {
     cout << this->generateHealthBar() << endl;
     cout << this->generateManaBar() << endl;
     cout << "Level : " << this->level << endl;
+    for (auto Effect : this->activeEffects) {
+        cout << " - " << Effect->getName() << ", " << Effect->getDescription() << " (" << Effect->getRemainingDuration() << " turn)" << endl;
+    }
 }
 
 void Unit::viewCharStats() {

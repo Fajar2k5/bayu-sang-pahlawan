@@ -34,6 +34,15 @@
 #define SKILL 4
 #define CHEAT 5
 
+vector<pair<string,string>> costsV = {
+    {to_string(S_MIN_LEVEL), to_string(S_ENTRY_COST)},
+    {to_string(A_MIN_LEVEL), to_string(A_ENTRY_COST)},
+    {to_string(B_MIN_LEVEL), to_string(B_ENTRY_COST)},
+    {to_string(C_MIN_LEVEL), to_string(C_ENTRY_COST)},
+    {to_string(D_MIN_LEVEL), to_string(D_ENTRY_COST)},
+    {to_string(E_MIN_LEVEL), to_string(E_ENTRY_COST)},
+    {to_string(0), to_string(0)}
+};
 
 using namespace std;
 
@@ -309,7 +318,6 @@ int main() {
             IOHandler::showMessage(IOHandler::title);
             std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
             choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);
-            std::cout << "You chose: " << options[choice] << "\n";
         if (choice == 7) {
             IOHandler::showMessage(IOHandler::exitScreen);
             std::this_thread::sleep_for(std::chrono::seconds(3));
@@ -388,7 +396,7 @@ int main() {
                     // Enter Dungeon
                     cout << "Entering dungeon..." << endl;
                     options = {"1. Rank S", "2. Rank A", "3. Rank B", "4. Rank C", "5. Rank D", "6. Rank E", "7. Special Dungeon", "8. Return"};
-                    choice = cli_menu::runMenu(options, "Pick Dungeon Rank to Enter", IOHandler::dungeonBanner);
+                    choice = cli_menu::runDungeonRankMenu(options, costsV);
                     if (choice == 0) {
                         location = DUNGEON;
                         dungRank = "S";
@@ -471,8 +479,9 @@ int main() {
             else if (choice == 1) {
                 while (true) {
             std::vector<std::string> options = {"Weapon", "Armor", "Potion", "Pendant", "Sell Item", "Return"};
-             int choice = cli_menu::runMenu(options, "Shop");
+             int choice = cli_menu::runMenu(options, "Shop",IOHandler::shopBanner);
             if (choice == 0) {
+                std::cout<<IOHandler::shopBanner << endl;
                 shop.display("Weapon");
                 try {
                     int totalItems = shop.getWeaponStocks().size();
@@ -511,6 +520,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 1) {
+                std::cout<<IOHandler::shopBanner << endl;
                 shop.display("Armor");
                 int totalItems = shop.getArmorStocks().size();
                 std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kemabli): \n";
@@ -549,6 +559,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 2) {
+                std::cout<<IOHandler::shopBanner << endl;
                 shop.display("Potion");
                 try {
                     int totalItems = shop.getPotionStocks().size();
@@ -587,6 +598,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 3) {
+                std::cout<<IOHandler::shopBanner << endl;
                 shop.display("Pendant");
                 try {
                     int totalItems = shop.getPendantStocks().size();
@@ -625,6 +637,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 4) {
+                std::cout<<IOHandler::shopBanner << endl;
                 character->getInventory().displayBackpack();
                 std::cout << "Enter the item ID of the item you want to sell (atau back untuk kembali): \n";
                 string itemID, amount;
@@ -660,8 +673,9 @@ int main() {
             else if (choice == 2) {
                 while (true) {
                 std::vector<std::string> options = {"Description", "Equip", "Remove", "Move" ,"Back"};
-                int choice = cli_menu::runMenu(options, "Inventory");
+                int choice = cli_menu::runMenu(options, "Inventory",IOHandler::inventoryBanner);
                 if (choice == 0) {
+                    std::cout<<IOHandler::inventoryBanner << endl;
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to see (or type 'back' to return): ";
@@ -696,6 +710,7 @@ int main() {
                     } 
                     
                 } else if (choice == 1) {
+                    std::cout<<IOHandler::inventoryBanner << endl;
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to equip (or type 'back' to return): ";
@@ -730,6 +745,7 @@ int main() {
                         std::cout << e.what() << std::endl;
                     } 
                 } else if (choice == 2) {
+                    std::cout<<IOHandler::inventoryBanner << endl;
                     character->getInventory().displayEquipment();
                     std::cout << "Enter the type of item you want to remove (Weapon, Helmet, Chestplate, Leggings, Pendant) or type 'back' to return: ";
                     try {
@@ -755,6 +771,7 @@ int main() {
                     }
                     pressEnterToContinue();
                 } else if (choice == 3) {
+                    std::cout<<IOHandler::inventoryBanner << endl;
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to move (or type 'back' to return): ";
@@ -812,8 +829,9 @@ int main() {
             else if (choice == 4) {
                 while (true) {
                     std::vector<std::string> options = {"View Skill Tree", "View Skill", "Learn Skill", "Back"};
-                    int choice = cli_menu::runMenu(options, "Skill");
+                    int choice = cli_menu::runMenu(options, "Skill",IOHandler::skillBanner);
                     if (choice == 0) {
+                        std::cout<<IOHandler::skillBanner << endl;
                         cout << endl;
                         character->getSkillTree().display();
                         cout << endl << "Your skills: ";
@@ -832,6 +850,7 @@ int main() {
                             clearScreen();
                         }
                     } else if (choice == 1) {
+                        std::cout<<IOHandler::skillBanner << endl;
                         vector<pair<string, string>> allSkills = SkillRegistry::getAllSkills();
                         sort(allSkills.begin(), allSkills.end(),
                             [](const pair<string, string>& a, const pair<string, string>& b) {
@@ -855,6 +874,7 @@ int main() {
                             }
                         }
                     } else if (choice == 2) {
+                        std::cout<<IOHandler::skillBanner << endl;
                         cout << endl;
                         character->getSkillTree().display();
                         cout << endl << "Your skills: ";
@@ -904,6 +924,7 @@ int main() {
                 }
             }
             else if (choice == 5) {
+                std::cout<<IOHandler::saveBanner << endl;
                 string saveFilePath= "data/";
                 cout << "Enter folder name (or type back if you want to return): ";
                 string folderName;
@@ -1057,9 +1078,13 @@ int main() {
                                 // ally->addSkill(SkillRegistry::getSkill("nuke").get());
 
                                 vector<string> skillsV;
-                                vector<Skill*> skillsPointerV = ally->getSkills();
-                                for (auto skill : skillsPointerV) {
-                                    skillsV.push_back(skill->getName());
+                                vector<Skill*> skillsPointerVAll = ally->getSkills();
+                                vector<Skill*> skillsPointerV;
+                                for (auto skill : skillsPointerVAll) {
+                                    if (ally->canUseSkill(*skill)) {
+                                        skillsPointerV.push_back(skill);
+                                        skillsV.push_back(skill->getName() + " (" + to_string(skill->getManaCost()) + " Mana)");
+                                    }
                                 }
                                 if (skillsV.empty()) {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally);
@@ -1275,6 +1300,7 @@ int main() {
                     }
                 }
                 shop.restock();
+                character->reset();
                 location = MAIN_MENU;
                 break;
             }

@@ -15,7 +15,6 @@
 #include "../unit/character/mage.hpp"
 #include "../unit/character/necromancer.hpp"
 #include "BattleLogs.hpp"
-#include <termios.h>
 
 
 #pragma once
@@ -34,6 +33,10 @@ class IOHandler {
         static const std::string lore;
         static const std::string exitScreen;
         static const std::string battleBanner;
+        static const std::string shopBanner;
+        static const std::string inventoryBanner;
+        static const std::string skillBanner;
+        static const std::string saveBanner;
         static const std::string fighter;
         static const std::string berserker;
         static const std::string assassin;
@@ -207,6 +210,64 @@ std::vector<std::string> battleOptions = {
     "6. Check All Enemies",
     "7. M?yst#r10us_**"
 };
+
+int runDungeonRankMenu(const std::vector<std::string>& options, std::vector<std::pair<string,string>>& costs) {
+    int selected = 0;
+
+#ifndef _WIN32
+    setBufferedInput(false);
+#endif
+std::string dungeonInfo;
+    while (true) {    // Clear the screen
+        #ifdef _WIN32
+            system("cls");
+        #else
+            std::cout << "\033[2J\033[H";
+        #endif
+        if (selected != costs.size()) {
+            dungeonInfo = "------------------------\nMin. Level to Enter: " + costs[selected].first + "\n" + 
+                             "Entry Cost: " + costs[selected].second + " Gold";
+        } else {
+        dungeonInfo = "";
+        }
+        printMenu("Choose a Dungeon Rank:\n" + dungeonInfo, options, selected, IOHandler::dungeonBanner);
+        
+        char ch = getInput();
+
+#ifdef _WIN32
+        if (ch == -32) {
+            char arrow = _getch();
+            if (arrow == 72) selected = (selected - 1 + options.size()) % options.size(); // Up
+            if (arrow == 80) selected = (selected + 1) % options.size(); // Down
+        } else if (ch == 13) {
+            break; // Enter
+        }
+#else
+        if (ch == '\033') {
+            char seq[2];
+            read(STDIN_FILENO, &seq[0], 1);
+            read(STDIN_FILENO, &seq[1], 1);
+            if (seq[0] == '[') {
+                if (seq[1] == 'A') selected = (selected - 1 + options.size()) % options.size(); // Up
+                if (seq[1] == 'B') selected = (selected + 1) % options.size(); // Down
+            }
+        } else if (ch == '\n') {
+            err_msg = "";
+            break;
+        }
+#endif
+    }
+
+#ifndef _WIN32
+    setBufferedInput(true);
+    std::cout << "\033[2J\033[H";
+#else
+    system("cls");
+    resetColor();
+#endif
+    err_msg = "";
+    return selected;
+}
 
 int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr, const std::vector<Unit*>& targets = {}) {
     int selected = 0;
@@ -493,6 +554,34 @@ const std::string IOHandler::battleBanner = R"ART( █████████�
 ░░░░░░░░░░░   ░░░░░░░░    ░░░░░     ░░░░░  ░░░░░  ░░░░░░  
                                                           
                                                           
+)ART";
+const std::string IOHandler::shopBanner = R"ART(███████╗██╗  ██╗ ██████╗ ██████╗ 
+██╔════╝██║  ██║██╔═══██╗██╔══██╗
+███████╗███████║██║   ██║██████╔╝
+╚════██║██╔══██║██║   ██║██╔═══╝ 
+███████║██║  ██║╚██████╔╝██║     
+╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝     
+)ART";
+const std::string IOHandler::skillBanner = R"ART(███████╗██╗  ██╗██╗██╗     ██╗     
+██╔════╝██║ ██╔╝██║██║     ██║     
+███████╗█████╔╝ ██║██║     ██║     
+╚════██║██╔═██╗ ██║██║     ██║     
+███████║██║  ██╗██║███████╗███████╗
+╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝
+)ART";
+const std::string IOHandler::inventoryBanner = R"ART(██╗███╗   ██╗██╗   ██╗███████╗███╗   ██╗████████╗ ██████╗ ██████╗ ██╗   ██╗
+██║████╗  ██║██║   ██║██╔════╝████╗  ██║╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝
+██║██╔██╗ ██║██║   ██║█████╗  ██╔██╗ ██║   ██║   ██║   ██║██████╔╝ ╚████╔╝ 
+██║██║╚██╗██║╚██╗ ██╔╝██╔══╝  ██║╚██╗██║   ██║   ██║   ██║██╔══██╗  ╚██╔╝  
+██║██║ ╚████║ ╚████╔╝ ███████╗██║ ╚████║   ██║   ╚██████╔╝██║  ██║   ██║   
+╚═╝╚═╝  ╚═══╝  ╚═══╝  ╚══════╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   
+)ART";
+const std::string IOHandler::saveBanner = R"ART(███████╗ █████╗ ██╗   ██╗███████╗
+██╔════╝██╔══██╗██║   ██║██╔════╝
+███████╗███████║██║   ██║█████╗  
+╚════██║██╔══██║╚██╗ ██╔╝██╔══╝  
+███████║██║  ██║ ╚████╔╝ ███████╗
+╚══════╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝
 )ART";
 
 void IOHandler::showMessage(const std::string& msg) {

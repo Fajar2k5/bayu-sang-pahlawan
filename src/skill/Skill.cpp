@@ -82,7 +82,9 @@ void Skill::use(Unit& caster, Unit& target) {
     for (auto it = this->effectChances.begin(); it != this->effectChances.end(); ++it) {
         int random = rand() % 101;
         if (random <= it->second) {
-            target.addEffect(it->first->clone().release());
+            Effect* effect = it->first->clone().release();
+            effect->setSource(&caster);
+            target.addEffect(effect);
         }
     }
 }

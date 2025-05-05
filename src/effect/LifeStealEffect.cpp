@@ -36,18 +36,32 @@ void LifeStealEffect::display() const {
     Effect::display();
 }
 
-void LifeStealEffect::apply(Unit& target) {}
+void LifeStealEffect::apply(Unit& target) {
+    BattleLogs::addLog(target.getName() + " got " + this->getName());
+}
 
 void LifeStealEffect::onTick(Unit& target) {
     if (this->remainingDuration > 0) {
-        int damage = (int) (this->damageSource->calculate(*source) * this->damageAmplifier->calculate(*source) * this->level);
+        int damage = 0;
+        if (this->damageSource != nullptr) {
+            damage = this->damageSource->calculate(*source);
+        }
+        if (this->damageAmplifier != nullptr) {
+            damage = (int) (damage * this->damageAmplifier->calculate(*source));
+        }
+        BattleLogs::addLog(target.getName() + " took damage from " + this->getName());
         target.takeDamage(damage);
-        source->heal(damage * lifeStealPercentage);
+        if (source != nullptr) {
+            BattleLogs::addLog(target.getName() + " got healed from " + this->getName());
+            source->heal(damage * lifeStealPercentage);
+        }
     } 
     this->remainingDuration--;
 }
 
-void LifeStealEffect::remove(Unit& target) {}
+void LifeStealEffect::remove(Unit& target) {
+    BattleLogs::addLog(target.getName() + " lost " + this->getName());
+}
 
 unique_ptr<Effect> LifeStealEffect::clone() const {
     return make_unique<LifeStealEffect>(*this);
