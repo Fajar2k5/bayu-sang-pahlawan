@@ -78,11 +78,14 @@ void Mage::levelUp()
 
 void Mage::display()
 {
-    cout << "Mage NIH BOSS" << endl;
-    cout << "Nama : " << this->name << endl;
-    cout << "Level : " << this->level << endl;
-    cout << "Extra Mana : " << this->extraMana << endl;
+    cout << "    Mage" << endl;
     Character::display();
+}
+
+void Mage::viewCharStats() {
+    Character::viewCharStats();
+    cout << "================[ UNIQUE STATS ]=================" << endl;
+    cout << "Extra Mana         : " << this->extraMana << endl;
 }
 
 Mage* Mage::clone() const

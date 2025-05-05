@@ -100,11 +100,14 @@ void Fighter::levelUp()
 
 void Fighter::display()
 {
-    cout << "Fighter NIH BOSS" << endl;
-    cout << "Nama : " << this->name << endl;
-    cout << "Level : " << this->level << endl;
-    cout << "Block Chance : " << this->blockChance << "%" << endl;
+    cout << "   Fighter" << endl;
     Character::display();
+}
+
+void Fighter::viewCharStats() {
+    Character::viewCharStats();
+    cout << "================[ UNIQUE STATS ]=================" << endl;
+    cout << "Block Chance       : " << this->blockChance << " %" << endl;
 }
 
 Fighter* Fighter::clone() const

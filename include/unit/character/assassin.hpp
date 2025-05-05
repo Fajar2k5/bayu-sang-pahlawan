@@ -32,6 +32,7 @@ public :
     void takeDamage(int damage);
     void levelUp() override;
     void display() override;
+    void viewCharStats();
     Assassin* clone() const override;
 };
 

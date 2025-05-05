@@ -86,6 +86,8 @@ void Mob::levelUp(int level) {
     this->level += level;
     this->maxHealth.addBase(level*5);
     this->maxMana.addBase(level*2);
+    this->currentHealth = this->maxHealth.calculateValue();
+    this->currentMana = this->maxMana.calculateValue();
     this->defense.addBase(level*3);
     this->stats.getStrength().addBase(level*1);
     this->stats.getAgility().addBase(level*1);

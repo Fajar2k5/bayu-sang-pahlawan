@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <string>
+#include <cmath>
 #include "attribute.hpp"
 #include "stats.hpp"
 #include "../skill/Skill.hpp"
@@ -71,6 +72,7 @@ public:
     virtual void reset();
     virtual void display();
     string generateHealthBar();
+    string generateManaBar();
     virtual void viewCharStats();
     friend void cheatOutCombat(Character& c, std::string input);
     friend void cheatInCombat(Dungeon& d, Character& c, std::string input);

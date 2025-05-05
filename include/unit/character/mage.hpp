@@ -26,6 +26,7 @@ public :
     void useSkill(Skill skill, Unit &target);
     void levelUp() override;
     void display() override;
+    void viewCharStats();
     Mage* clone() const override;
 };
 

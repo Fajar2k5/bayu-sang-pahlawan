@@ -706,15 +706,15 @@ bool IOHandler::characterConfirmation(Character* character) {
   int agility = character->getStats().getAgility().calculateValue();
   int intelligence = character->getStats().getIntelligence().calculateValue();
 
-  std::string title = "Confirmation (Y/N)";
-  std::string namaLine = "Nama : " + name;
-  std::string typeLine = "Type : " + type;
-  std::string levelLine = "Level : " + std::to_string(level);
-  std::string hpLine = "HP : " + std::to_string(hp);
-  std::string manaLine = "Mana : " + std::to_string(mana);
-  std::string strengthLine = "Strength : " + std::to_string(strength);
-  std::string agilityLine = "Agility : " + std::to_string(agility);
-  std::string intelligenceLine = "Intelligence : " + std::to_string(intelligence);
+  std::string title = "======[Confirmation (Y/N)]=======";
+  std::string namaLine          = "Nama          : " + name;
+  std::string typeLine          = "Type          : " + type;
+  std::string levelLine         = "Level         : " + std::to_string(level);
+  std::string hpLine            = "HP            : " + std::to_string(hp);
+  std::string manaLine          = "Mana          : " + std::to_string(mana);
+  std::string strengthLine      = "Strength      : " + std::to_string(strength);
+  std::string agilityLine       = "Agility       : " + std::to_string(agility);
+  std::string intelligenceLine  = "Intelligence  : " + std::to_string(intelligence);
   
   showMessage(style);
 

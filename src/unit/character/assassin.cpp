@@ -98,12 +98,15 @@ void Assassin::levelUp() {
 }
 
 void Assassin::display() {
-    cout << "Assassin NIH BOSS" << endl;
-    cout << "Nama : " << this->name << endl;
-    cout << "Level : " << this->level << endl;
-    cout << "Critical Chance : " << this->criticalChance << "%" << endl;
-    cout << "Critical Multiplier : " << this->criticalMultiplier << endl;
+    cout << "   Assassin" << endl;
     Character::display();
+}
+
+void Assassin::viewCharStats() {
+    Character::viewCharStats();
+    cout << "================[ UNIQUE STATS ]=================" << endl;
+    cout << "Critical Chance        : " << this->criticalChance << " %" << endl;
+    cout << "Critical Multiplier    : " << this->criticalMultiplier << endl;
 }
 
 Assassin* Assassin::clone() const {

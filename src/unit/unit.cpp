@@ -255,35 +255,79 @@ void Unit::reset() {
 
 string Unit::generateHealthBar() {
     const std::string RESET = "\033[0m";
-    const std::string BLUE = "\033[34m";
-    const std::string RED = "\033[31m";
+    const std::string GREEN = "\033[38;5;22m";
+    const std::string RED = "\033[38;5;88m";
 
-    double ratio = this->currentHealth / this->maxHealth.calculateValue();
-    int filledBars = static_cast<int>((int)(ratio * 20));
+    double ratio = static_cast<double>(this->currentHealth) / this->maxHealth.calculateValue();
+    
+    // Hitung jumlah bar yang terisi
+    int filledBars = static_cast<int>(round(ratio * 20));
+    filledBars = std::max(0, std::min(filledBars, 20)); 
     int emptyBars = 20 - filledBars;
 
-    std::string color = this->getUnitType()=="Mob" ? RED : BLUE;
+    std::string color = this->getUnitType() == "Mob" ? RED : GREEN;
+    std::string barChar = u8"▇";
+    std::string healthBar = "|" + color;
 
-    return "[" + color + std::string(filledBars, '█') +
-           RESET + std::string(emptyBars, ' ') +
-           "] " + std::to_string(this->currentHealth) + "/" + std::to_string(this->maxHealth.calculateValue());
+    for (int i = 0; i < filledBars; ++i) {
+        healthBar += barChar;
+    }
+    healthBar += RESET;
+
+    for (int i = 0; i < emptyBars; ++i) {
+        healthBar += " ";
+    }
+
+    healthBar += "| " + std::to_string(currentHealth) + "/" +
+                std::to_string(maxHealth.calculateValue());
+
+    return healthBar;
+}
+
+string Unit::generateManaBar() {
+    const std::string RESET = "\033[0m";
+    const std::string BLUE = "\033[38;5;17m";
+
+    double ratio = static_cast<double>(this->currentMana) / this->maxMana.calculateValue();
+    
+    int filledBars = static_cast<int>(round(ratio * 20));
+    filledBars = std::max(0, std::min(filledBars, 20));
+    int emptyBars = 20 - filledBars;
+
+    std::string color = BLUE;
+    std::string barChar = u8"▇";
+
+    std::string manaBar = "|" + color;
+
+    for (int i = 0; i < filledBars; ++i) {
+        manaBar += barChar;
+    }
+
+    manaBar += RESET;
+
+    for (int i = 0; i < emptyBars; ++i) {
+        manaBar += " ";
+    }
+
+    manaBar += "| " + std::to_string(currentMana) + "/" +
+               std::to_string(maxMana.calculateValue());
+
+    return manaBar;
 }
 
 void Unit::display() {
-    cout << "Name: " << this->name << endl;
-    cout << "Type: " << this->getUnitType() << endl;
-    cout << "Level: " << this->level << endl;
-    cout << "Current Health: " << this->currentHealth << endl;
-    cout << "Current Mana: " << this->currentMana << endl;
-    cout << "Max Health: " << this->maxHealth.calculateValue() << endl;
-    cout << "Max Mana: " << this->maxMana.calculateValue() << endl;
-    cout << "Health Regen: " << this->healthRegen.calculateValue() << endl;
-    cout << "Mana Regen: " << this->manaRegen.calculateValue() << endl;
-    cout << "Attack Damage: " << this->attackDamage.calculateValue() << endl;
-    cout << "Defense: " << this->defense.calculateValue() << endl;
+    string upperName = this->name;
+    for (char& c : upperName) {
+        c = toupper(c);
+    }
+    cout << "    " << upperName << endl;
+    cout << this->generateHealthBar() << endl;
+    cout << this->generateManaBar() << endl;
+    cout << "Level : " << this->level << endl;
 }
 
 void Unit::viewCharStats() {
+    cout << "===================[ STATS ]====================" << endl;
     cout << "Name           : " << this->name << endl;
     cout << "Level          : " << this->level << endl;
     cout << "Max HP         : " << this->maxHealth.calculateValue() << endl;

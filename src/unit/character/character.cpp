@@ -111,9 +111,9 @@ void Character::usePotion(Potion *usedPotion)
 void Character::display()
 {
     Unit::display();
-    cout << "Experience: " << this->exp << endl;
-    cout << "Mastery: " << this->mastery << endl;
-    cout << "Gold: " << this->gold << endl;
+    // cout << "Experience: " << this->exp << endl;
+    // cout << "Mastery: " << this->mastery << endl;
+    // cout << "Gold: " << this->gold << endl;
     // this->inventory->displayEquipment();
 }
 void Character::removeExp(int expRemoved)
@@ -124,4 +124,12 @@ void Character::removeExp(int expRemoved)
         return;
     }
     this->exp -= expRemoved;
+}
+
+void Character::viewCharStats() {
+    Unit::viewCharStats();
+    cout << "===============[ EXPERIENCE & GOLD ]================" << endl;
+    cout << "Exp            : " << this->exp << endl;
+    cout << "Mastery        : " << this->mastery << endl;
+    cout << "Gold           : " << this->gold << endl;
 }

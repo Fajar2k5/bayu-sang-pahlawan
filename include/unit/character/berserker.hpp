@@ -28,6 +28,7 @@ public :
     void rage();
     void reset();
     void display();
+    void viewCharStats();
     Berserker* clone() const override;
 };
 

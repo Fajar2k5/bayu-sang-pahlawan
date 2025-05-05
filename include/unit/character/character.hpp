@@ -42,6 +42,7 @@ public:
     void usePotion(Potion *usedPotion);
     virtual void levelUp() = 0;
     void display();
+    virtual void viewCharStats();
     virtual Character* clone() const override = 0;
     int getExpToLevelUp() const { return expToLevelUp; }
     void removeExp(int expRemoved);

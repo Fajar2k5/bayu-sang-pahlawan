@@ -35,6 +35,7 @@ public:
     void levelUp() override;
     void reset();
     void display() override;
+    void viewCharStats();
     Necromancer* clone() const override;
 };
 

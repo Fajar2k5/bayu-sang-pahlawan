@@ -80,11 +80,8 @@ void BasicMob::decideMove(Unit& enemy) {
 }
 
 void BasicMob::display() {
+    cout << "  Basic Mob" << endl;
     Unit::display();
-    cout << "Basic Mob" << endl;
-    cout << "Name : " << this->name << endl;
-    cout << "Level : " << this->level << endl;
-    cout << "Mob Type : " << this->getMobType() << endl;
 }
 
 BasicMob* BasicMob::clone() const {

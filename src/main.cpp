@@ -185,7 +185,7 @@ int main() {
     clearScreen();
     IOHandler::showMessage(IOHandler::title);
 
-    int command;
+    string command;
     Character* character = nullptr;
     int choice;
 
@@ -196,7 +196,13 @@ int main() {
         cin >> command;
         clearScreen();
 
-        switch (command) {
+        if (command != "1" || command != "2" || command != "3") {
+            IOHandler::showMessage(IOHandler::title);
+            IOHandler::showMessage("Invalid command. Please try again.\n");
+            continue;
+        }
+
+        switch (stoi(command)) {
             case 1: {
                 printAnimated(IOHandler::lore, 1);
                 std::this_thread::sleep_for(std::chrono::seconds(3));
@@ -281,11 +287,6 @@ int main() {
                 std::this_thread::sleep_for(std::chrono::seconds(3));
                 return 0;
             }
-            default: {
-                IOHandler::showMessage(IOHandler::title);
-                IOHandler::showMessage("Invalid command. Please try again.\n");
-                continue;
-            }
         }
     }
 
@@ -319,9 +320,8 @@ int main() {
                 IOHandler::showMessage(IOHandler::necromancer);
             }
             cout << "══════════════════════════════════════════════════════════════════════════" << endl;
-            cout << "===================[ STATS ]====================" << endl;
             character->viewCharStats();
-            cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            // cout << "══════════════════════════════════════════════════════════════════════════" << endl;
             character->getInventory().displayEquipment();
             cout << "══════════════════════════════════════════════════════════════════════════" << endl;
             cout << "> Press Enter to Back" << endl;

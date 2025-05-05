@@ -90,12 +90,16 @@ void Berserker::reset() {
 }
 
 void Berserker::display() {
-    cout << "Berserker NIH BOSS" << endl;
-    cout << "Nama : " << this->name << endl;
-    cout << "Level : " << this->level << endl;
-    cout << "Rage Multiplier : " << this->rageMultiplier << endl;
+    cout << "   Berserker" << endl;
     Character::display();
 }
+
+void Berserker::viewCharStats() {
+    Character::viewCharStats();
+    cout << "================[ UNIQUE STATS ]=================" << endl;
+    cout << "Rage Multiplier        : " << this->rageMultiplier << endl;
+}
+
 Berserker* Berserker::clone() const {
     return new Berserker(*this);
 }

@@ -156,11 +156,14 @@ void Necromancer::reset()
 
 void Necromancer::display()
 {
-    cout << "Necromancer NIH BOSS" << endl;
-    cout << "Nama : " << this->name << endl;
-    cout << "Level : " << this->level << endl;
-    cout << "Summon Chance : " << this->summonChance << "%" << endl;
+    cout << "   Necromancer" << endl;
     Character::display();
+}
+
+void Necromancer::viewCharStats() {
+    Character::viewCharStats();
+    cout << "================[ UNIQUE STATS ]=================" << endl;
+    cout << "Summon Chance      : " << this->summonChance << " %" << endl;
 }
 
 Necromancer *Necromancer::clone() const
