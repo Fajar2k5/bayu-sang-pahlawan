@@ -68,7 +68,7 @@ public:
     void removeSkill(Skill* deleteSkill);
     void addEffect(Effect* newEffect);
     void removeEffect(Effect* deleteEffect);
-    void nextTurn();
+    virtual void nextTurn();
     virtual void reset();
     virtual void display();
     string generateHealthBar();

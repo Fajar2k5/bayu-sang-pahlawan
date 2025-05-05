@@ -15,7 +15,6 @@
 #include "../unit/character/mage.hpp"
 #include "../unit/character/necromancer.hpp"
 #include "BattleLogs.hpp"
-#include <termios.h>
 
 
 #pragma once

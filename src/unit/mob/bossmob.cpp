@@ -51,7 +51,7 @@ void BossMob::decideMove(Unit& enemy) {
     if (skills.empty()) {
         double randomChance = getRandomDouble();
         if (randomChance <= 5.0) {
-            int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 4);
+            int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 2);
             this->heal(healAmount);
             return;
         } else {
@@ -60,10 +60,11 @@ void BossMob::decideMove(Unit& enemy) {
     }
 
     double totalChance = 0.0;
-    for (double chance : skillChance) {
+    for (double chance : this->skillChance) {
         totalChance += chance;
     }
     double averageChance = totalChance / skillChance.size();
+    averageChance += 5.0;
     
     double randomChance = getRandomDouble(); // 0.0 - 100.0
     
@@ -76,7 +77,7 @@ void BossMob::decideMove(Unit& enemy) {
     }
     
     // 2. Pakai skill kalau randomChance < averageChance
-    if (randomChance < averageChance) {
+    if (randomChance <= averageChance && randomChance > 5.0) {
         double skillRandom = getRandomDouble();
         double cumulative = 0.0;
         for (size_t i = 0; i < skills.size(); ++i) {
