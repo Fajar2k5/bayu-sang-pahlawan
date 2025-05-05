@@ -73,12 +73,12 @@ void Necromancer::attack(Unit &enemy)
             Mob *newSummon;
             if (mobEnemy->getMobType() == "Basic") {
                 newSummon = new BasicMob(dynamic_cast<BasicMob &>(enemy));
-                newSummon->heal(9999999999999);
+                newSummon->heal(1000);
                 newSummon->setName("Summon " + newSummon->getName());
             }
             else {
                 newSummon = new BossMob(dynamic_cast<BossMob &>(enemy));
-                newSummon->heal(9999999999999);
+                newSummon->heal(1000);
                 newSummon->setName("Summon " + newSummon->getName());
             }
             summons.push_back(newSummon);
@@ -165,10 +165,10 @@ void Necromancer::display()
 {
     cout << "        Necromancer" << endl;
     Character::display();
-    cout << "===========[ Summon ]==========" << endl;
-    for (auto summon : this->summons) {
-        summon->display();
-    }
+    cout << "=========[ Summon ]========" << endl;
+    // for (auto summon : this->summons) {
+    //     summon->display();
+    // }
 }
 
 void Necromancer::nextTurn() {

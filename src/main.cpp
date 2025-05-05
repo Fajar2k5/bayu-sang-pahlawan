@@ -54,6 +54,14 @@ void printAnimated(const std::string& text, int delayMs = 20) {
     std::cout << std::endl;
 }
 
+void printAnimatedBayu(const std::string& text, int delayMs = 100) {
+    for (char c : text) {
+        std::cout << c << std::flush;
+        std::this_thread::sleep_for(std::chrono::microseconds(delayMs));
+    }
+    std::cout << std::endl;
+}
+
 bool isStringEqual(const std::string& str1, const std::string& str2) {
     if (str1.length() != str2.length()) {
         return false;
@@ -70,7 +78,7 @@ bool isStringEqual(const std::string& str1, const std::string& str2) {
 
 void printCheatSuccess() {
     clearScreen();
-    printAnimated(IOHandler::bayuSangPahlawan, 1);
+    printAnimatedBayu(IOHandler::bayuSangPahlawan);
     clearScreen();
     IOHandler::showMessage(IOHandler::berkah);
     printAnimated("Anda telah mengingat perkataan Bayu Sang Pahlawan dengan baik!", 20); cout << std::endl;
@@ -242,8 +250,11 @@ int main() {
                     // }
                     player.push(character);
                     // character->addGold(100000);
-                    if (player.empty()) throw std::runtime_error("Player queue is empty.");
-                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
+                    try {if (player.empty()) throw std::runtime_error("Player queue is empty.");
+                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");}
+                    catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load player: \nRetry..") + e.what());
+                    }
                 }
                 break;
             }
@@ -298,9 +309,13 @@ int main() {
                         IOHandler::showMessage(std::string("Failed to load shop: ") + e.what());
                     }
 
-                    player.push(character);
+                    try {player.push(character);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
-                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
+                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");}
+                    catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load player: \nRetry..") + e.what());
+                    }
+
                 break;
             }
             case 3: {
@@ -347,7 +362,7 @@ int main() {
             // BasicMob a = MobFactory::createRandomBasicMob();
             // a.viewCharStats();
             cout << "> Press Enter to Back" << endl;
-            if (pressEnterToContinue()) {
+            if (pressEnterToContinue1()) {
                 clearScreen();
                 IOHandler::showMessage(IOHandler::title);
                 std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
@@ -1197,7 +1212,7 @@ int main() {
                                         }
                                         else if (isStringEqual(code, "ADD_GOLD")) {
                                             character->addGold(10000);
-                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            printAnimatedBayu(IOHandler::bayuSangPahlawan);
                                             cli_menu::runMenu(cli_menu::okayStringV, "Added 1000 gold to player.\n", IOHandler::berkah);
                                         } else if (isStringEqual(code, "HESOYAM")) {
                                             vector<Item*> items = ItemFactory::getAllArmorObjects();
@@ -1215,17 +1230,17 @@ int main() {
                                             }
                                             character->addGold(500);
                                             character->heal(character->getMaxHealth().calculateValue());
-                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            printAnimatedBayu(IOHandler::bayuSangPahlawan);
                                         } else if (isStringEqual(code, "BAYUSANGPAHLAWAN")) {
                                             player.front()->setGodMode(true);
-                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            printAnimatedBayu(IOHandler::bayuSangPahlawan);
                                             cli_menu::runMenu(cli_menu::okayStringV, "God mode activated for player.\nBerkah bayu menghampirimu..", IOHandler::berkah);
                                         } else if (isStringEqual(code, "NO_GOD_MODE")) {
                                             player.front()->setGodMode(false);
                                             cli_menu::runMenu(cli_menu::okayStringV, "God mode deactivated for player.\nBayu telah meninggalkanmu..", IOHandler::berkah);
                                         } else if (isStringEqual(code, "FINISH_DUNGEON")) {
                                             dung->setChamberLeft(0);
-                                            printAnimated(IOHandler::bayuSangPahlawan, 1);
+                                            printAnimatedBayu(IOHandler::bayuSangPahlawan);
                                             cli_menu::runMenu(cli_menu::okayStringV, "Dungeon finished.\n", IOHandler::berkah);
                                         } else if (isStringEqual(code, "back")) {
                                             cli_menu::runMenu(cli_menu::okayStringV, "???????????????????\nKau masih goyah..\nCari tahu lebih jauh\ntentang legenda Bayu..");
