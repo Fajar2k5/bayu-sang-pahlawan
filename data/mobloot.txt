@@ -1,0 +1,9 @@
+"Skeleton" RAM 0.2
+"Dragon" DSW 0.4
+"Slime" MAN 0.3
+"Orc" BAT 0.25
+"Goblin" JAV 0.15
+"Ogre" WAR 0.4
+"Dark Knight" VEC 0.35
+"Demon Lord" TPR 0.45
+"Lich" ECL 0.4

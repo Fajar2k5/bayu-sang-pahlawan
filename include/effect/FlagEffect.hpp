@@ -6,7 +6,7 @@
 
 class FlagEffect : public Effect {
 protected:
-    string flag;    // stun, invisible, silence, disarmed, exhausted, undying
+    string flag;    // stun, invisible, silenced, disarmed, undying
 
 public:
     FlagEffect();

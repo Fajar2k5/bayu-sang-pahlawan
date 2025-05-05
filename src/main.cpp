@@ -198,6 +198,7 @@ int main() {
     Necromancer::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Shop shop;
     MobFactory::registerMobsFromFile("data/mobs.txt");
+    MobFactory::registerMobLootsFromFile("data/mobloot.txt");
 
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();
@@ -305,9 +306,13 @@ int main() {
                         IOHandler::showMessage(std::string("Failed to load shop: ") + e.what());
                     }
 
-                    player.push(character);
+                    try {player.push(character);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
-                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
+                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");}
+                    catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load player: \nRetry..") + e.what());
+                    }
+
                 break;
             }
             case 3: {

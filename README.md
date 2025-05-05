@@ -8,11 +8,11 @@ Taklukkan dungeon dengan kekuatan luar biasa dan strategi cerdas! Gunakan berbag
 - Dungeon. Kalahkan monster di dungeon untuk mendapatkan reward gold dan exp
 - Items. Gunakan senjata untuk memperkuat karakter. Selain itu, karakter dapat mengenakan armor, pendant, dan juga dapat menggunakan potion
 - Shop. Dapatkan items dengan gold yang telah didapatkan
-- Misteri. ???
+- Misteri. Dengan ucapan yang tepat, dapatkan anugerah dari Bayu sang Pahlawan untuk mendapat bantuan dalam pertarungan dengan monster. 
 
 # Contributors
-Orvin Andika/13523017
-Fajar Kurniawan / 13523027
-Rafizan Muhammad S./13523034
-Salman Hanif / 13523056
-Syahrizal Bani Khairan/13523063
+Orvin Andika/13523017  
+Fajar Kurniawan / 13523027  
+Rafizan Muhammad S./13523034  
+Salman Hanif / 13523056  
+Syahrizal Bani Khairan/13523063  
