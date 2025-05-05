@@ -172,6 +172,7 @@ int Unit::calculateDamage(int attackDamage, float defense) {
 }
 
 void Unit::heal(int healValue) {
+    BattleLogs::addLog(this->getName() + " healed for " + std::to_string(healValue));
     if (this->currentHealth + healValue > this->maxHealth.calculateValue())
     {
         this->currentHealth = this->maxHealth.calculateValue();
