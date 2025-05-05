@@ -313,22 +313,6 @@ string Unit::generateManaBar() {
                std::to_string(maxMana.calculateValue());
 
     return manaBar;
-    std::string manaBar = "|" + color;
-
-    for (int i = 0; i < filledBars; ++i) {
-        manaBar += barChar;
-    }
-
-    manaBar += RESET;
-
-    for (int i = 0; i < emptyBars; ++i) {
-        manaBar += " ";
-    }
-
-    manaBar += "| " + std::to_string(currentMana) + "/" +
-               std::to_string(maxMana.calculateValue());
-
-    return manaBar;
 }
 
 void Unit::display() {
@@ -354,4 +338,8 @@ void Unit::viewCharStats() {
     cout << "Agility        : " << this->stats.getAgility().calculateValue() << endl;
     cout << "Intelligence   : " << this->stats.getIntelligence().calculateValue() << endl;
     cout << "Defense        : " << this->defense.calculateValue() << endl;
+    cout << "===============[ SKILL LEARNED ]================" << endl;
+    for (auto skill : this->skills) {
+        cout << skill->getName() << endl;
+    }
 }

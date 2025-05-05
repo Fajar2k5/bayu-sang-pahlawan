@@ -106,7 +106,6 @@ void Character::usePotion(Potion *usedPotion)
 void Character::display()
 {
     Unit::display();
-    cout << "Level : " << this->level << endl;
     // this->inventory->displayEquipment();
 }
 void Character::removeExp(int expRemoved)

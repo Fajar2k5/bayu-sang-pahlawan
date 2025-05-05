@@ -1,4 +1,0 @@
-drag_sword A 200 2 
-drag_helmet S 500 1 
-fire_pot A 120 10 
-fire_pendant S 600 1 
