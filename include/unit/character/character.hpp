@@ -46,6 +46,7 @@ public:
     virtual Character* clone() const override = 0;
     int getExpToLevelUp() const { return expToLevelUp; }
     void removeExp(int expRemoved);
+    void setInventory(Inventory *newInventory);
 };
 
 #endif

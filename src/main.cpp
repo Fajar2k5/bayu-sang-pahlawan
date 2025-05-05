@@ -1094,6 +1094,7 @@ int main() {
                                     
                                     dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(unitsPointerV[targetNum], target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
+                                    cli_menu::showBattleLogs();
                                     // while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
                                     //     // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
                                     //     cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
@@ -1254,12 +1255,6 @@ int main() {
                         character->removeGold(dungGoldPenalty);
                         character->removeExp(dungExpPenalty);
                         // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
-                        if (dungRank == "Special" && dung->getNewItems().size() > 0) {
-                            for (auto item : dung->getNewItems()) {
-                                character->getInventory().add(item, 1);
-                            }
-                            cli_menu::runBattleMenu(cli_menu::okayStringV, "You found new items in the dungeon!\nThey have been added\nto your inventory");
-                        }
                         break;
                     }
                     if (dung->checkDungeonFinished()) {
@@ -1267,12 +1262,6 @@ int main() {
                         character->addGold(dungGoldReward);
                         character->addExp(dungExpReward);
                         // cli_menu::err_msg = "You gained " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
-                        if (dung->getNewItems().size() > 0) {
-                            for (auto item : dung->getNewItems()) {
-                                character->getInventory().add(item, 1);
-                            }
-                            cli_menu::runBattleMenu(cli_menu::okayStringV, "You found new items in the dungeon!\nThey have been added\nto your inventory");
-                        }
                         break;
                     }
                     if (ranAway) {
@@ -1283,7 +1272,7 @@ int main() {
                         break;
                     }
                 }
-                
+                shop.restock();
                 location = MAIN_MENU;
                 break;
             }

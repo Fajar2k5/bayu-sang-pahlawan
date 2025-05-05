@@ -42,7 +42,7 @@ void BossMob::rage() {
 }
 
 void BossMob::decideMove(Unit& enemy) {
-    if (this->getCurrentHealth() <= (this->getMaxHealth().calculateValue()/5))
+    if (!this->raged && this->getCurrentHealth() <= (this->getMaxHealth().calculateValue()/5))
     {
         rage();
         return;
