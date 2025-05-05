@@ -328,17 +328,17 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
 #endif
     string banner;
     if (unit == nullptr || unit->getUnitType() == "Mob") {
-        banner = IOHandler::musuh;
+        banner = IOHandler::enemyTurn + "\n";
     } else if (dynamic_cast<Fighter*>(unit)) {
-        banner = IOHandler::fighter;
+        banner = IOHandler::yourTurn + "\n";
     } else if (dynamic_cast<Berserker*>(unit)) {
-        banner = IOHandler::berserker;
+        banner = IOHandler::yourTurn + "\n";
     } else if (dynamic_cast<Assassin*>(unit)) {
-        banner = IOHandler::assassin;
+        banner = IOHandler::yourTurn + "\n";
     } else if (dynamic_cast<Mage*>(unit)) {
-        banner = IOHandler::mage;
+        banner = IOHandler::yourTurn + "\n";
     } else if (dynamic_cast<Necromancer*>(unit)) {
-        banner = IOHandler::necromancer;
+        banner = IOHandler::yourTurn + "\n";
     }
     while (true) {
             // Clear the screen
@@ -349,7 +349,7 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
         #endif
         cout << IOHandler::battleBanner << endl;
         if (targets.empty()) cout << banner << endl;
-        else if (selected != targets.size()) cout << IOHandler::musuh << endl;
+        else if (selected != targets.size()) cout << IOHandler::enemyTurn << endl;
         // if (unit != nullptr && targets.empty()) {
         //     unit->display();
         //     for (auto enemy : targets) {
