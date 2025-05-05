@@ -15,6 +15,7 @@
 #include "../unit/character/mage.hpp"
 #include "../unit/character/necromancer.hpp"
 #include "BattleLogs.hpp"
+#include <termios.h>
 
 
 #pragma once
@@ -87,7 +88,7 @@ void resetColor() {
 }
 #else
 void setBufferedInput(bool enable) {
-    static struct termios oldt, newt;
+    static termios oldt, newt;
     if (!enable) {
         tcgetattr(STDIN_FILENO, &oldt);
         newt = oldt;

@@ -31,9 +31,9 @@ void Inventory::saveBackpackToFile(const std::string& filePath) const {
         }
         writer.writeInt(i / 8);
         writer.writeInt(i % 8);
-        writer.writeInt(backpack[i].second);
         writer.writeItem(backpack[i].first->getId());
         writer.writeItem(backpack[i].first->getRarity());
+        writer.writeInt(backpack[i].second);
     }
 }
 
