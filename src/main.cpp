@@ -190,6 +190,7 @@ int main() {
     Necromancer::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Shop shop;
     MobFactory::registerMobsFromFile("data/mobs.txt");
+    MobFactory::registerMobLootsFromFile("data/mobloot.txt");
 
     BasicMob mob = MobFactory::createRandomBasicMob();
     // mob.display();

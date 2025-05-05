@@ -148,9 +148,19 @@ void Unit::takeDamage(int enemyDamage) {
     {
         return;
     }
+    if (effectsHasFlag("invisible")) {
+        BattleLogs::addLog(this->getName() + " is invisible!\n");
+        return;
+    }
     int damageTaken = calculateDamage(enemyDamage, this->defense.calculateValue());
-    this->currentHealth -= damageTaken; 
-    BattleLogs::addLog(this->getName() + " took\n" + to_string(damageTaken) + " damage\n");
+    this->currentHealth -= damageTaken;
+    if (this->effectsHasFlag("undying") && this->currentHealth <= 0) {
+        this->currentHealth = 1;
+        BattleLogs::addLog(this->getName() + " took\n" + to_string(damageTaken) + " damage\n");
+        BattleLogs::addLog(this->getName() + " died\n" + "but it refused\n");
+    } else {
+        BattleLogs::addLog(this->getName() + " took\n" + to_string(damageTaken) + " damage\n");
+    }
     if (this->currentHealth <= 0)
     {
         this->currentHealth = 0;
