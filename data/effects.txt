@@ -1,3 +1,4 @@
+minorheal "Minor Heal" 1 instant "Instantly heals a minor amount" 1 30 0
 fire "Fire Burst" 1 dot "Burns the enemy" 3 constant 20 None
 poison "Poison" 1 dot "Poisons the target" 5 constant 20 None
 corrosion "Corrosion" 1 dot "Acidic Corrosion caused by slime" 3 constant 10 intelligence 0.3

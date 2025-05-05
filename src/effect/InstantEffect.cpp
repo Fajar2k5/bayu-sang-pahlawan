@@ -43,7 +43,9 @@ void InstantEffect::apply(Unit& target) {
     }
 }
 
-void InstantEffect::onTick(Unit& target) {}
+void InstantEffect::onTick(Unit& target) {
+    this->remainingDuration--;
+}
 
 void InstantEffect::remove(Unit& target) {}
 

@@ -30,7 +30,9 @@ void FlagEffect::apply(Unit& target) {
     BattleLogs::addLog(target.getName() + " got " + this->getName());
 }
 
-void FlagEffect::onTick(Unit& target) {}
+void FlagEffect::onTick(Unit& target) {
+    this->remainingDuration--;
+}
 
 void FlagEffect::remove(Unit& target) {
     BattleLogs::addLog(target.getName() + " lost " + this->getName());
