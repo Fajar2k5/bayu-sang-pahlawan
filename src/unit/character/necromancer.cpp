@@ -177,18 +177,6 @@ void Necromancer::viewCharStats() {
     cout << "Summon Chance      : " << this->summonChance << " %" << endl;
 }
 
-void Necromancer::viewCharStats() {
-    Character::viewCharStats();
-    cout << "================[ UNIQUE STATS ]=================" << endl;
-    cout << "Summon Chance      : " << this->summonChance << " %" << endl;
-}
-
-void Necromancer::viewCharStats() {
-    Character::viewCharStats();
-    cout << "================[ UNIQUE STATS ]=================" << endl;
-    cout << "Summon Chance      : " << this->summonChance << " %" << endl;
-}
-
 Necromancer *Necromancer::clone() const
 {
     return new Necromancer(*this);
