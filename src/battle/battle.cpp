@@ -159,6 +159,7 @@ void Battle::removeEnemy(Unit* enemy) {
     }
 }
 void Battle::removeAlly(Unit* ally) {
+    int size = allies.size();
     if (!ally) throw BattleNullPointerException("Ally pointer is null.");
     bool success = false;
     queue<Unit*> temp;
@@ -180,6 +181,10 @@ void Battle::removeAlly(Unit* ally) {
         allyTurns.pop();
     }
     allyTurns = temp2;
+    if (size == allies.size()) {
+        cout << "Ally not found." << endl;
+        throw BattleLogicException("Ally not removed.");
+    }
     if (success) {
         cout << "Ally removed." << endl;
     } else {
@@ -201,15 +206,18 @@ int Battle::endBattle() {
 }
 void Battle::nextTurn() {
     // if (enemies.empty()) throw BattleLogicException("No enemies to attack");
-    // if (allies.empty()) throw BattleLogicException("No allies to attack");
+    // if (allies.empty()) throw BattleLogicException("No allies");
     if (turn == PLAYER_TURN) {
         if (!allyTurns.empty()) {
+            allyTurns.pop();
+        }
+        while (!allyTurns.empty() && allyTurns.front()->getCurrentHealth() <= 0) {
             allyTurns.pop();
         }
         if (allyTurns.empty()) {
             turn = ENEMY_TURN;
             queue<Unit*>allyTurnsTemp = queue<Unit*>(allies);
-            while (!allyTurnsTemp.empty() && dynamic_cast<Character*>(allyTurnsTemp.front()) != nullptr) {
+            while (!allyTurnsTemp.empty() && dynamic_cast<Character*>(allyTurnsTemp.front()) != nullptr && allyTurnsTemp.front()->getCurrentHealth() > 0) {
                 allyTurns.push(allyTurnsTemp.front());
                 allyTurnsTemp.pop();
             }
@@ -217,6 +225,9 @@ void Battle::nextTurn() {
     }
     else if (turn == ENEMY_TURN) {
         if (!enemyTurns.empty()) {
+            enemyTurns.pop();
+        }
+        while (!enemyTurns.empty() && enemyTurns.front()->getCurrentHealth() <= 0) {
             enemyTurns.pop();
         }
         if (enemyTurns.empty()) {
@@ -274,8 +285,10 @@ void Battle::currentTurnAttack(Unit* target) {
 
         enemyTurns.front()->attack(*target);
         if (target->getCurrentHealth() <= 0) {
-            removeAlly(target);
+            removeAlly(target);        // if (target->getCurrentHealth() <= 0) {
+            // removeEnemy(target);
         }
+        // }
     }
     if (!allyTurns.empty() && dynamic_cast<Necromancer*>(allyTurns.front())) {
         if (necroSummons.empty() || necroSummons.size() != dynamic_cast<Necromancer*>(allyTurns.front())->getSummons().size()) {
@@ -597,4 +610,28 @@ void Battle::currentEnemyDecideMove(Unit* target) {
     if (enemyTurns.empty()) throw BattleTurnException("No enemy ready to move");
     if (allies.empty()) throw BattleLogicException("No allies to attack");
     dynamic_cast<Mob*>(enemyTurns.front())->decideMove(*target);
+    if (target->getCurrentHealth() <= 0) {
+        removeAlly(target);
+    }
+}
+void Battle::removeDeadUnits() {
+    queue<Unit*> temp;
+    while (!enemies.empty()) {
+        if (enemies.front()->getCurrentHealth() > 0) {
+            temp.push(enemies.front());
+        } else {
+            enemies.pop();
+        }
+    }
+    enemies = temp;
+
+    queue<Unit*> temp2;
+    while (!allies.empty()) {
+        if (allies.front()->getCurrentHealth() > 0) {
+            temp2.push(allies.front());
+        } else {
+            allies.pop();
+        }
+    }
+    allies = temp2;
 }

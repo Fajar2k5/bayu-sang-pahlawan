@@ -224,3 +224,6 @@ void Chamber::currentEnemyDecideMove(Unit* target) {
     battle->currentEnemyDecideMove(target);
     cout << "Chamber current enemy decided move." << endl;
 }
+void Chamber::removeDeadUnits() {
+    battle->removeDeadUnits();
+}

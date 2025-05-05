@@ -60,6 +60,7 @@ class Chamber {
         void nextTurn();
         Unit* getCurrentActiveUnit();
         void currentEnemyDecideMove(Unit* target);
+        void removeDeadUnits();
     };
 
 #endif

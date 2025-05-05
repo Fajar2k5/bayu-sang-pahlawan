@@ -89,7 +89,7 @@ BasicMob MobFactory::createBasicMob(const std::string& name) {
 }
 
 BasicMob MobFactory::createRandomBasicMob() {
-    srand(time(0));
+    // srand(time(0));
     int randomIdx = rand() % basicMobRegistry.size();
     return basicMobRegistry.at(getAllBasicMobNames().at(randomIdx));
 }
@@ -104,7 +104,7 @@ BossMob MobFactory::createBossMob(const std::string& name) {
 }
 
 BossMob MobFactory::createRandomBossMob() {
-    srand(time(0));
+    // srand(time(0));
     int randomIdx = rand() % bossMobRegistry.size();
     return bossMobRegistry.at(getAllBossMobNames().at(randomIdx));
 }

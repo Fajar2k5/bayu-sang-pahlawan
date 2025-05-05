@@ -75,6 +75,7 @@ class Battle {
         void sortEnemiesByAgility();
         Unit* getCurrentActiveUnit();
         void currentEnemyDecideMove(Unit* target);
+        void removeDeadUnits();
 };
 
 #endif

@@ -116,3 +116,12 @@ void Character::display()
     cout << "Gold: " << this->gold << endl;
     // this->inventory->displayEquipment();
 }
+void Character::removeExp(int expRemoved)
+{
+    if (this->exp - expRemoved < 0)
+    {
+        this->exp = 0;
+        return;
+    }
+    this->exp -= expRemoved;
+}

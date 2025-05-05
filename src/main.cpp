@@ -1238,7 +1238,7 @@ int main() {
                     if (dung->checkLose()) {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You lost the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
                         character->removeGold(dungGoldPenalty);
-                        character->addExp(-dungExpReward);
+                        character->removeExp(dungExpPenalty);
                         // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         if (dungRank == "Special" && dung->getNewItems().size() > 0) {
                             for (auto item : dung->getNewItems()) {
@@ -1264,7 +1264,7 @@ int main() {
                     if (ranAway) {
                         cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the dungeon!\nYou lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp");
                         character->removeGold(dungGoldPenalty);
-                        character->addExp(-dungExpReward);
+                        character->removeExp(dungExpPenalty);
                         // cli_menu::err_msg = "You lost " + std::to_string(dungGoldReward) + " Gold and " + std::to_string(dungExpReward) + " Exp";
                         break;
                     }
