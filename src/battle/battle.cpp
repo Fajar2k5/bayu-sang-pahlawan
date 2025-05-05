@@ -235,6 +235,16 @@ void Battle::nextTurn() {
             enemyTurns = enemies;
         }
     }
+    queue<Unit*> tempAll = allies;
+    queue<Unit*> tempEnemy = enemies;
+    while (!tempAll.empty()) {
+        tempAll.front()->nextTurn();
+        tempAll.pop();
+    }
+    while (!tempEnemy.empty()) {
+        tempEnemy.front()->nextTurn();
+        tempEnemy.pop();
+    }
     cout << "Turn changed." << endl;
     if (turn == PLAYER_TURN) {
         cout << "Player's turn." << endl;

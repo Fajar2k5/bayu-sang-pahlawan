@@ -103,7 +103,9 @@ class Dungeon {
         int goldPenalty;
         int expPenalty;
         vector<Item*> newItems;
+        int newItemCount;
         queue<Unit*> allies;
+        vector<Inventory*> initialInventory;
 
         // Probably not needed, just in case to keep track of stats before entering dungeon
         // Stats initialStats;
@@ -158,6 +160,8 @@ class Dungeon {
         void resetDungeonChambers();
         int getChamberLeft();
         void setChamberLeft(int chamberLeft);
+        void resetInventory();
+        void addNewItemCount();
 };
 
 #endif

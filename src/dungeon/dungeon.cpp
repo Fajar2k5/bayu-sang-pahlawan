@@ -59,6 +59,13 @@ Dungeon::Dungeon(const string& rank, int goldReward, int expReward,
     }
     this->chamberLeft = chamberCount;
     this->allies = allies;
+    newItemCount = 0;
+    queue<Unit*> alliesCopy = queue<Unit*>(allies);
+    while (!alliesCopy.empty()) {
+        Inventory* allyInventory = new Inventory(dynamic_cast<Character*>(alliesCopy.front())->getInventory());
+        this->initialInventory.push_back(allyInventory);
+        alliesCopy.pop();
+    }
     // srand(time(0));
     this->doubleDungeon = (rand() % 2 == 0);
     int N = 5 * (this->doubleDungeon ? 2 : 1);
@@ -318,4 +325,20 @@ Chamber* Dungeon::getCurrentChamber() {
 void Dungeon::setChamberLeft(int chamberLeft) {
     this->chamberLeft = chamberLeft;
     cout << "Dungeon chamber left set." << endl;
+}
+void Dungeon::addNewItemCount() {
+    newItemCount++;
+    cout << "New item count incremented." << endl;
+}
+void Dungeon::resetInventory() {
+    queue<Unit*> alliesCopy = queue<Unit*>(allies);
+    int i = 0;
+    while (!alliesCopy.empty()) {
+        Inventory* allyInventory = new Inventory(*initialInventory[i]);
+        dynamic_cast<Character*>(alliesCopy.front())->setInventory(allyInventory);
+        alliesCopy.pop();
+        i++;
+    }
+    newItemCount = 0;
+    cout << "Dungeon inventory reset." << endl;
 }

@@ -126,3 +126,9 @@ void Character::viewCharStats() {
     cout << "Mastery        : " << this->mastery << endl;
     cout << "Gold           : " << this->gold << endl;
 }
+void Character::setInventory(Inventory *newInventory) {
+    if (this->inventory != nullptr) {
+        delete this->inventory;
+    }
+    this->inventory = newInventory;
+}
