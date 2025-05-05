@@ -3,6 +3,7 @@
 
 #include "Effect.hpp"
 #include "../unit/attribute.hpp"
+#include "../unit/unit.hpp"
 #include <unordered_map>
 #include <functional>
 using ModifierFuncInt = std::function<Attribute<int>&(Unit*)>;

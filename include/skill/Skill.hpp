@@ -7,6 +7,7 @@
 #include <vector>
 #include <utility>
 #include <memory>
+#include "../effect/Effect.hpp"
 using namespace std;
 
 class Effect;

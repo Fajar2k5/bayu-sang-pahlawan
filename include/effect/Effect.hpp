@@ -4,7 +4,10 @@
 #include <string>
 #include <memory>
 #include <iostream>
-#include "../unit/unit.hpp"
+// #include "../unit/unit.hpp"
+
+class Unit;
+
 using namespace std;
 
 class Effect {
@@ -35,7 +38,7 @@ public:
     void setSource(Unit* source);
     int getDuration() const;
     int getRemainingDuration() const;
-    virtual void display() const;
+    virtual void display() const = 0;
 
     virtual void apply(Unit& target) = 0;
     virtual void onTick(Unit& target) = 0;

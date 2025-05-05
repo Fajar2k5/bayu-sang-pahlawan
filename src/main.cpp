@@ -1005,7 +1005,11 @@ int main() {
                     cout << "Benar" << endl;
                     
                     while (!(currentChamber->checkBattleStatus()) && dung->getChamberLeft() > 0) {
-                        cout << "Lanjut";
+
+                        if (currentChamber->getCurrentActiveUnit()->effectsHasFlag("stun") || currentChamber->getCurrentActiveUnit()->effectsHasFlag("invisible")) {
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, currentChamber->getCurrentActiveUnit()->getName() + " is stunned" + ",\nTurn Skipped", dung->getCurrentChamber()->getCurrentActiveUnit());
+                            currentChamber->nextTurn();
+                        }
                         cout << "LAnjut";
                         if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
                             Unit* ally = dung->getCurrentChamber()->getCurrentActiveUnit();
@@ -1013,6 +1017,10 @@ int main() {
                             action = cli_menu::runBattleMenu(cli_menu::battleOptions, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName(), ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                             if (action == 0) {
                                 // Attack
+                                if (dung->getCurrentChamber()->getCurrentActiveUnit()->effectsHasFlag("disarmed")) {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You can't attack because\nYour are disarmed", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
+                                    break;
+                                }
                                 vector<string> enemiesV;
                                 vector<Unit*> enemiesPointerV;
                                 queue<Unit*> enemiesQ = dung->getCurrentChamber()->getEnemies();
@@ -1073,6 +1081,10 @@ int main() {
                                 
                             } else if (action == 2) {
                                 // Use Skill
+                                if (dung->getCurrentChamber()->getCurrentActiveUnit()->effectsHasFlag("silenced")) {
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You can't use skill because\nYour are silenced", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
+                                    break;
+                                }
                                 // ally->addSkill(SkillRegistry::getSkill("dragon").get());
                                 // ally->addSkill(SkillRegistry::getSkill("dragon2").get());
                                 // ally->addSkill(SkillRegistry::getSkill("dragon3").get());

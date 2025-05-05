@@ -33,7 +33,14 @@ LifeStealEffect& LifeStealEffect::operator=(const LifeStealEffect& other) {
 }
 
 void LifeStealEffect::display() const {
-    Effect::display();
+    cout << "Id: " << this->id << endl;
+    cout << "Name: " << this->name << endl;
+    cout << "Level: " << this->level << endl;
+    cout << "Effect Type: " << this->effectType << endl;
+    cout << "Description: " << this->description << endl;
+    cout << "Source: " << ((this->source != nullptr)? this->source->getName() : "No Source") << endl;
+    cout << "Duration: " << this->duration << endl;
+    cout << "Remaining Duration: " << this->remainingDuration << endl;
 }
 
 void LifeStealEffect::apply(Unit& target) {

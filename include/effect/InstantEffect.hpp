@@ -2,6 +2,7 @@
 #define __INSTANTEFFECT__HPP__
 
 #include "Effect.hpp"
+#include "../unit/unit.hpp"
 
 class InstantEffect : public Effect {
 protected:

@@ -2,6 +2,7 @@
 #define __FLAGEFFECT__HPP__
 
 #include "Effect.hpp"
+#include "../unit/unit.hpp"
 
 class FlagEffect : public Effect {
 protected:

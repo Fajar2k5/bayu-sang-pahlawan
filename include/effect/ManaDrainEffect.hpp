@@ -5,6 +5,7 @@
 #include "../modifier/ISource.hpp"
 #include "../modifier/IAmplifier.hpp"
 #include <memory>
+#include "../unit/unit.hpp"
 
 
 class ManaDrainEffect : public Effect {

@@ -17,8 +17,9 @@ using namespace std;
 
 class Character;
 class Dungeon;
+// class FlagEffect;
 class Skill;
-class Effect;
+// class Effect;
 class Unit
 {
 protected:
