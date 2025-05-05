@@ -1,4 +1,5 @@
 #include "../../include/effect/Effect.hpp"
+#include "../../include/ui/BattleLogs.hpp"
 
 Effect::Effect() {
     this->id = "None";

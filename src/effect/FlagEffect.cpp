@@ -26,11 +26,15 @@ void FlagEffect::display() const {
     Effect::display();
 }
 
-void FlagEffect::apply(Unit& target) {}
+void FlagEffect::apply(Unit& target) {
+    BattleLogs::addLog(target.getName() + " got " + this->getName());
+}
 
 void FlagEffect::onTick(Unit& target) {}
 
-void FlagEffect::remove(Unit& target) {}
+void FlagEffect::remove(Unit& target) {
+    BattleLogs::addLog(target.getName() + " lost " + this->getName());
+}
 
 unique_ptr<Effect> FlagEffect::clone() const {
     return make_unique<FlagEffect>(*this);

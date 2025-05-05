@@ -36,18 +36,32 @@ void ManaDrainEffect::display() const {
     Effect::display();
 }
 
-void ManaDrainEffect::apply(Unit& target) {}
+void ManaDrainEffect::apply(Unit& target) {
+    BattleLogs::addLog(target.getName() + " got " + this->getName());
+}
 
 void ManaDrainEffect::onTick(Unit& target) {
     if (this->remainingDuration > 0) {
-        int manaAmount = (int) (this->manaSource->calculate(*source) * this->manaAmplifier->calculate(*source) * this->level);
+        int manaAmount = 0;
+        if (this->manaSource != nullptr) {
+            manaAmount = this->manaSource->calculate(*source);
+        }
+        if (this->manaAmplifier != nullptr) {
+            manaAmount = (int) (manaAmount * this->manaAmplifier->calculate(*source));
+        }
+        BattleLogs::addLog(target.getName() + " lost mana from " + this->getName());
         target.restoreMana(-manaAmount);
-        source->restoreMana(manaAmount * manaStealPercentage);
+        if (source != nullptr) {
+            BattleLogs::addLog(target.getName() + " got mana from " + this->getName());
+            source->restoreMana(manaAmount * manaStealPercentage);
+        }
     } 
     this->remainingDuration--;
 }
 
-void ManaDrainEffect::remove(Unit& target) {}
+void ManaDrainEffect::remove(Unit& target) {
+    BattleLogs::addLog(target.getName() + " lost " + this->getName());
+}
 
 unique_ptr<Effect> ManaDrainEffect::clone() const {
     return make_unique<ManaDrainEffect>(*this);

@@ -31,6 +31,7 @@ void InstantEffect::display() const {
 }
 
 void InstantEffect::apply(Unit& target) {
+    BattleLogs::addLog(target.getName() + " got " + this->getName());
     if (this->healthAddition > 0) {
         target.heal(this->healthAddition * this->level);
     } else if (this->healthAddition < 0) {
