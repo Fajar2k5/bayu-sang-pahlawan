@@ -1,6 +1,6 @@
-"Skeleton" Basic 20 10 2 1 5 8 8 8 3 1 1 bone 0.25 -
-"Dragon" Boss 100 50 5 2 20 10 10 10 3 50 20 dragon 0.25 -
-"Slime" Basic 20 15 2 1 10 5 5 5 1 20 10 acid 0.2 -
-"Orc" Basic 30 20 2 1 12 7 7 7 2 12 8 brutal 0.15 -
-"Goblin" Basic 25 25 2 1 10 7 7 7 3 18 15 stab 0.2 -
-"Ogre" Boss 100 50 5 2 20 10 10 10 3 50 20 pulv 0.3 -
+"Skeleton" Basic 20 10 2 1 5 8 8 8 3 1 1 bone 25 -
+"Dragon" Boss 100 50 5 2 20 10 10 10 3 50 20 dragon 25 -
+"Slime" Basic 20 15 2 1 10 5 5 5 1 20 10 acid 20 -
+"Orc" Basic 30 20 2 1 12 7 7 7 2 12 8 brutal 15 -
+"Goblin" Basic 25 25 2 1 10 7 7 7 3 18 15 stab 20 -
+"Ogre" Boss 100 50 5 2 20 10 10 10 3 50 20 pulv 30 -

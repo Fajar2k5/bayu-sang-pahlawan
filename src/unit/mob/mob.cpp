@@ -29,6 +29,9 @@ Mob::Mob(const Mob& other) : Unit(other) {
     this->rank = other.rank;
     this->healValue = other.healValue;
     this->expDrop = other.expDrop;
+    this->skills = other.skills;
+    this->skillChance = other.skillChance;
+    this->lootChance = other.lootChance;
 }
 
 string Mob::getUnitType() {

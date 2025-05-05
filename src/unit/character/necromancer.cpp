@@ -171,6 +171,15 @@ void Necromancer::display()
     }
 }
 
+void Necromancer::nextTurn() {
+    Unit::nextTurn();
+    for (auto it = summons.begin(); it != summons.end(); ++it) {
+        if ((*it)->getCurrentHealth() <= 0) {
+            it = summons.erase(it); 
+        }
+    }
+}
+
 void Necromancer::viewCharStats() {
     Character::viewCharStats();
     cout << "================[ UNIQUE STATS ]=================" << endl;

@@ -37,20 +37,21 @@ void BasicMob::decideMove(Unit& enemy) {
     if (skills.empty()) {
         double randomChance = getRandomDouble();
         if (randomChance <= 5.0) {
-            int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 4);
+            int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 2);
             this->heal(healAmount);
             return;
         } else {
             attack(enemy);
+            return;
         }
     }
 
     double totalChance = 0.0;
-    for (double chance : skillChance) {
+    for (double chance : this->skillChance) {
         totalChance += chance;
     }
     double averageChance = totalChance / skillChance.size();
-    
+    averageChance += 5.0;
     double randomChance = getRandomDouble(); // 0.0 - 100.0
     
     // 1. Heal kalau randomChance <= 5
@@ -62,12 +63,13 @@ void BasicMob::decideMove(Unit& enemy) {
     }
     
     // 2. Pakai skill kalau randomChance < averageChance
-    if (randomChance < averageChance) {
+    if (randomChance <= 100) {
         double skillRandom = getRandomDouble();
         double cumulative = 0.0;
         for (size_t i = 0; i < skills.size(); ++i) {
             cumulative += (skillChance[i] / totalChance) * 100.0;
             if (skillRandom <= cumulative) {
+                cout << this->getName() << "use Skill";
                 skills[i]->use(*this, enemy);
                 BattleLogs::addLog(this->getName() + " used " + skills[i]->getName() + "\non " + enemy.getName());
                 return;

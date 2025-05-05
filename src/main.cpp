@@ -334,6 +334,8 @@ int main() {
             // cout << "══════════════════════════════════════════════════════════════════════════" << endl;
             character->getInventory().displayEquipment();
             cout << "══════════════════════════════════════════════════════════════════════════" << endl;
+            // BasicMob a = MobFactory::createRandomBasicMob();
+            // a.viewCharStats();
             cout << "> Press Enter to Back" << endl;
             if (pressEnterToContinue()) {
                 clearScreen();

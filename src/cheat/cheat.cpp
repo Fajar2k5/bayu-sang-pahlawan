@@ -35,7 +35,7 @@ void cheatOutCombat(Character& player,string cheatCode) {
     } else if (command == "NO_GOD_MODE"){
         player.godMode = false;
     } else if (command == "ADD_EXP"){
-        player.addExp(100000);
+        player.addExp(1000);
         while (player.getExp() >= player.getExpToLevelUp())
         {
             player.levelUp();
