@@ -1076,9 +1076,13 @@ int main() {
                                 // ally->addSkill(SkillRegistry::getSkill("nuke").get());
 
                                 vector<string> skillsV;
-                                vector<Skill*> skillsPointerV = ally->getSkills();
-                                for (auto skill : skillsPointerV) {
-                                    skillsV.push_back(skill->getName() + " (" + to_string(skill->getManaCost()) + " Mana)");
+                                vector<Skill*> skillsPointerVAll = ally->getSkills();
+                                vector<Skill*> skillsPointerV;
+                                for (auto skill : skillsPointerVAll) {
+                                    if (ally->canUseSkill(*skill)) {
+                                        skillsPointerV.push_back(skill);
+                                        skillsV.push_back(skill->getName() + " (" + to_string(skill->getManaCost()) + " Mana)");
+                                    }
                                 }
                                 if (skillsV.empty()) {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally);
