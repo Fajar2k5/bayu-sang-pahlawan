@@ -22,6 +22,10 @@ FlagEffect& FlagEffect::operator=(const FlagEffect& other) {
     return *this;
 }
 
+string FlagEffect::getFlag() {
+    return this->flag;
+}
+
 void FlagEffect::display() const {
     Effect::display();
 }

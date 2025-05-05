@@ -10,6 +10,7 @@
 #include "../skill/Skill.hpp"
 #include "../effect/Effect.hpp"
 #include "../cheat/cheat.hpp"
+#include "../effect/FlagEffect.hpp"
 // #include "../dungeon/dungeon.hpp"
 #include "../ui/BattleLogs.hpp"
 using namespace std;
@@ -68,6 +69,7 @@ public:
     void removeSkill(Skill* deleteSkill);
     void addEffect(Effect* newEffect);
     void removeEffect(Effect* deleteEffect);
+    bool effectsHasFlag(string flag);
     virtual void nextTurn();
     virtual void reset();
     virtual void display();

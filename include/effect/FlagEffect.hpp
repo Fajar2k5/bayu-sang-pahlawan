@@ -14,6 +14,8 @@ public:
     ~FlagEffect();
     FlagEffect& operator=(const FlagEffect& other);
 
+    string getFlag();
+
     virtual void display() const;
 
     virtual void apply(Unit& target);

@@ -227,6 +227,16 @@ void Unit::removeEffect(Effect* deleteEffect) {
     }
 }
 
+bool Unit::effectsHasFlag(string flag) {
+    for (Effect* effect : activeEffects) {
+        FlagEffect* flagEffect = dynamic_cast<FlagEffect*>(effect);
+        if (flagEffect != nullptr && flagEffect->getFlag() == flag) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void Unit::nextTurn() {
     if (godMode)
     {
