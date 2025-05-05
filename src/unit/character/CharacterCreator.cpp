@@ -82,7 +82,7 @@ unique_ptr<Character> CharacterCreator::createCharacterFromFile(const string& fi
 
 void CharacterCreator::saveCharacterToFile(Character& character, const string& filePath) {
     FileWriter writer(filePath);
-
+    
     writer.writeQuotedString(character.getName());
     writer.writeItem(character.getCharacterType());
     writer.writeInt(character.getLevel());
@@ -100,20 +100,19 @@ void CharacterCreator::saveCharacterToFile(Character& character, const string& f
     writer.writeInt(character.getGold());
     writer.writeInt(character.getExpToLevelUp());
     if (character.getCharacterType() == "Assassin") {
-        Assassin assassin = dynamic_cast<Assassin&>(character);
-        writer.writeFloat(assassin.getCriticalChance());
-        writer.writeFloat(assassin.getCriticalMultiplier());
+        Assassin* assassin = dynamic_cast<Assassin*>(&character);
+        writer.writeFloat(assassin->getCriticalChance());
+        writer.writeFloat(assassin->getCriticalMultiplier());
     } else if (character.getCharacterType() == "Fighter") {
-        Fighter fighter = dynamic_cast<Fighter&>(character);
-        writer.writeInt(fighter.getBlockChance());
+        Fighter* fighter = dynamic_cast<Fighter*>(&character);
+        writer.writeInt(fighter->getBlockChance());
     } else if (character.getCharacterType() == "Mage") {
-        Mage mage = dynamic_cast<Mage&>(character);
-        writer.writeInt(mage.getExtraMana());
-    } else {
-        Necromancer necromancer = dynamic_cast<Necromancer&>(character);
-        writer.writeDouble(necromancer.getSummonChance());
+        Mage* mage = dynamic_cast<Mage*>(&character);
+        writer.writeInt(mage->getExtraMana());
+    } else if (character.getCharacterType() == "Necromancer") {
+        Necromancer* necromancer = dynamic_cast<Necromancer*>(&character);
+        writer.writeDouble(necromancer->getSummonChance());
     }
-
     vector<Skill*> skills = character.getSkills();
     vector<string> skillIds;
     for (auto it = skills.begin(); it != skills.end(); ++it) {
