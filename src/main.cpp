@@ -628,6 +628,10 @@ int main() {
                     shop.sellItem(*character, itemID, character->getInventory(), amountInt);
                 } catch (const ShopException& e) {
                     std::cout << e.what() << std::endl;
+                } catch (const std::invalid_argument& e) {
+                    std::cout << "Invalid input. Please enter a valid number.\n";
+                } catch (const std::out_of_range& e) {
+                    std::cout << "Input out of range. Please enter a valid number.\n";
                 }
                 std::cout << "Item sold successfully!\n";
                 character->getInventory().displayBackpack();
@@ -666,6 +670,8 @@ int main() {
                         Item* item = character->getInventory().getItemFromRowCol(rowInt, colInt);
                         if (item) {
                             character->getInventory().getItemInfo(item->getId());
+                            pressEnterToContinue();
+                            pressEnterToContinue();
                         } else {
                             throw InvalidItemException("No item found at that position.");
                         } 
@@ -674,7 +680,7 @@ int main() {
                     } catch (const InventoryException& e) {
                         std::cout << e.what() << std::endl;
                     } 
-                    // pressEnterToContinue();
+                    
                 } else if (choice == 1) {
                     character->getInventory().displayBackpack();
                     try {
@@ -699,6 +705,8 @@ int main() {
                             character->getInventory().equip(item);
                             std::cout << "Item equipped successfully!\n";
                             character->getInventory().displayEquipment();
+                            pressEnterToContinue();
+                            pressEnterToContinue();
                         } else {
                             throw InventoryException("No item found at that position.");
                         }
@@ -707,7 +715,6 @@ int main() {
                     } catch (const InventoryException& e) {
                         std::cout << e.what() << std::endl;
                     } 
-                    // pressEnterToContinue();
                 } else if (choice == 2) {
                     character->getInventory().displayEquipment();
                     std::cout << "Enter the type of item you want to remove (Weapon, Helmet, Chestplate, Leggings, Pendant) or type 'back' to return: ";
@@ -732,7 +739,7 @@ int main() {
                     } catch (const std::invalid_argument&) {
                         std::cout << "Invalid input. Please enter a valid item type.\n";
                     }
-                    // pressEnterToContinue();
+                    pressEnterToContinue();
                 } else if (choice == 3) {
                     character->getInventory().displayBackpack();
                     try {
@@ -768,6 +775,7 @@ int main() {
                             int amount = character->getInventory().getItemAmount(rowInt, colInt);
                             character->getInventory().setInventoryElement(newRow, newCol, item, amount);
                             character->getInventory().remove(item, amount);
+                            character->getInventory().displayBackpack();
                         } else {
                             throw InventoryException("No item found at that position.");
                         }
@@ -776,7 +784,7 @@ int main() {
                     } catch (const InventoryException& e) {
                         std::cout << e.what() << std::endl;
                     }
-                    // pressEnterToContinue();
+                    pressEnterToContinue();
                 } else if (choice == 4) {
                     break;
 
@@ -913,6 +921,7 @@ int main() {
                 } else {
                     std::filesystem::create_directory(saveFilePath);
                 }
+                cout << "Saving..." << endl;
                 CharacterCreator::saveCharacterToFile(*character, characterSave);
                 character->getInventory().saveBackpackToFile(backpackSave);
                 character->getInventory().saveEquipmentToFile(equipmentSave);

@@ -49,7 +49,7 @@ const std::map<std::string, int>& Shop::getItemPrices() const {
 void Shop::saveToFile(const std::string& filePath) {
     FileWriter writer(filePath);
     
-    bool isFirst;
+    bool isFirst=true;
     for (const std::map<Item*, int>& stocks : {weaponStocks, armorStocks, potionStocks, pendantStocks}) {
         for (const auto& pair : stocks) {
             if (!isFirst) {
@@ -94,6 +94,7 @@ void Shop::loadFromFile(const std::string& filePath) {
 }
 
 void Shop::restock() {
+    resetShop();
     loadFromFile("data/shop.txt");
 }
 
@@ -176,11 +177,11 @@ void Shop::buyItem(Character& player,string itemID, string rarity,Inventory& pla
             if (amount > stockMap->at(item)) {
                 throw InsufficientStockException(item->getName(), amount);
             }
-            (*stockMap)[item] -= amount;
             int price = calculatePrice(*item) * amount;
             if (player.getGold() < price) {
                 throw InsufficientGoldException();
             }
+            (*stockMap)[item] -= amount;
             player.removeGold(price);
             playerInventory.add(item, amount);
             std::cout << "Bought " << std::min(amount,64) << "x " << item->getName() << " for " << price << " gold." << std::endl;
@@ -211,8 +212,7 @@ void Shop::sellItem(Character& player,string itemID, Inventory& playerInventory,
 
     // Cek apakah player punya cukup item
     if (!playerInventory.checkExist((item), amount)) {
-        std::cout << "You don't have enough of " << item->getName() << " to sell.\n";
-        return;
+        throw InsufficientStockException(item->getName(), amount);
     }
     player.addGold(sellPrice);
 
