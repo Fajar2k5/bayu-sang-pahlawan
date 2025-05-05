@@ -34,6 +34,10 @@ class IOHandler {
         static const std::string lore;
         static const std::string exitScreen;
         static const std::string battleBanner;
+        static const std::string shopBanner;
+        static const std::string inventoryBanner;
+        static const std::string skillBanner;
+        static const std::string saveBanner;
         static const std::string fighter;
         static const std::string berserker;
         static const std::string assassin;
