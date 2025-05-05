@@ -76,6 +76,54 @@ class IOHandler {
 
 namespace cli_menu {
 
+vector<string> getDisplayLines(Unit* unit) {
+    stringstream ss;
+    streambuf* old = cout.rdbuf();
+    cout.rdbuf(ss.rdbuf());
+    unit->display();
+    cout.rdbuf(old);
+
+    vector<string> lines;
+    string line;
+    while (getline(ss, line)) {
+        lines.push_back(line);
+    }
+    return lines;
+}
+
+void displayUnits(const vector<Unit*>& allies, const vector<Unit*>& enemies) {
+    size_t allyCount = allies.size();
+    size_t enemyCount = enemies.size();
+
+    size_t maxRows = max(allyCount, (enemyCount + 1) / 2);  // ceiling(enemyCount / 2)
+
+    for (size_t row = 0; row < maxRows; ++row) {
+        // Get lines for each unit
+        vector<string> allyLines;
+        vector<string> enemy1Lines;
+        vector<string> enemy2Lines;
+
+        if (row < allyCount) allyLines = getDisplayLines(allies[row]);
+        if (row * 2 < enemyCount) enemy1Lines = getDisplayLines(enemies[row * 2]);
+        if (row * 2 + 1 < enemyCount) enemy2Lines = getDisplayLines(enemies[row * 2 + 1]);
+
+        // Find the tallest unit block in this row
+        size_t maxLines = max({allyLines.size(), enemy1Lines.size(), enemy2Lines.size()});
+
+        for (size_t i = 0; i < maxLines; ++i) {
+            string allyLine = i < allyLines.size() ? allyLines[i] : "";
+            string enemy1Line = i < enemy1Lines.size() ? enemy1Lines[i] : "";
+            string enemy2Line = i < enemy2Lines.size() ? enemy2Lines[i] : "";
+
+            cout << left << setw(35) << allyLine
+                    << setw(35) << enemy1Line
+                    << setw(35) << enemy2Line << endl;
+        }
+        cout << endl;
+    }
+}
+    
+
 static std::string err_msg;
 static std::queue<std::string> battleLogs = {};
 
@@ -271,7 +319,7 @@ std::string dungeonInfo;
     return selected;
 }
 
-int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr, const std::vector<Unit*>& targets = {}) {
+int runBattleMenu(const std::vector<std::string>& options, const std::string& title = "Choose Action", Unit* unit = nullptr, const std::vector<Unit*>& targets = {}, vector<Unit*> allies = {}, vector<Unit*> enemies = {}) {
     int selected = 0;
     // string displayName;
 
@@ -302,13 +350,14 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
         cout << IOHandler::battleBanner << endl;
         if (targets.empty()) cout << banner << endl;
         else if (selected != targets.size()) cout << IOHandler::musuh << endl;
-        if (unit != nullptr && targets.empty()) {
-            unit->display();
-            for (auto enemy : targets) {
-                enemy->display();
-            }
-        }
-        else if (selected != targets.size()) targets[selected]->display();
+        // if (unit != nullptr && targets.empty()) {
+        //     unit->display();
+        //     for (auto enemy : targets) {
+        //         enemy->display();
+        //     }
+        // }
+        // else if (selected != targets.size()) targets[selected]->display();
+        displayUnits(allies, enemies);
         printMenu(title, options, selected);
         char ch = getInput();
 

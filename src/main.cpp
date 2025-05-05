@@ -1009,8 +1009,8 @@ int main() {
                         cout << "LAnjut";
                         if (dung->getCurrentChamber()->getCurrentTurn() == PLAYER_TURN) {
                             Unit* ally = dung->getCurrentChamber()->getCurrentActiveUnit();
-                            cli_menu::runBattleMenu(cli_menu::okayStringV, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName() + "'s Turn", ally);
-                            action = cli_menu::runBattleMenu(cli_menu::battleOptions, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName(), ally);
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName() + "'s Turn", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
+                            action = cli_menu::runBattleMenu(cli_menu::battleOptions, dung->getCurrentChamber()->getBattle()->getAllyTurns().front()->getName(), ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                             if (action == 0) {
                                 // Attack
                                 vector<string> enemiesV;
@@ -1022,9 +1022,9 @@ int main() {
                                     enemiesQ.pop();
                                 }
                                 enemiesV.push_back("Cancel");
-                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally, enemiesPointerV);
+                                int enemyNum = cli_menu::runBattleMenu(enemiesV, "Choose Enemy to Attack", ally, enemiesPointerV, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 if (enemyNum == enemiesV.size() - 1) {
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the attack", ally);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the attack", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 } else {
                                     Unit* target = enemiesPointerV[enemyNum];
                                     dung->getCurrentChamber()->getBattle()->currentTurnAttack(target);
@@ -1048,26 +1048,26 @@ int main() {
                                     }
                                 }
                                 if (potionsV.empty()) {
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any potions", ally);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any potions", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 } else {
                                     potionsV.push_back("Cancel");
-                                    int potid = cli_menu::runBattleMenu(potionsV, "Pick a Potion", ally);
+                                    int potid = cli_menu::runBattleMenu(potionsV, "Pick a Potion", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     if (potid == potionsV.size() - 1) {
-                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the potion use", ally);
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the potion use", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     } else {
                                         dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
-                                        cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
 
                                         currentChamber->nextTurn();
                                     }
                                 }
-                                // int potid = cli_menu::runBattleMenu(ItemFactory::getAllPotionsNames(), "Pick a Potion", ally);
+                                // int potid = cli_menu::runBattleMenu(ItemFactory::getAllPotionsNames(), "Pick a Potion", ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 // vector<Potion*> potions = ItemFactory::getAllPotionsObjects();
                                 // if (dynamic_cast<Character*>(ally)->getInventory().checkExistAny(potions[potid])) {
                                 //     dung->getCurrentChamber()->getBattle()->currentTurnUsePotion(potions[potid]);
-                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally);
+                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + potions[potid]->getName(), ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 // } else {
-                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have that potion", ally);
+                                //     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have that potion", ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 // }
 
                                 
@@ -1088,14 +1088,14 @@ int main() {
                                     }
                                 }
                                 if (skillsV.empty()) {
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     
                                 } else {
                                     Character* allyChar = dynamic_cast<Character*>(player.front());
                                     skillsV.push_back("Cancel");
-                                    int skillNum = cli_menu::runBattleMenu(skillsV, "Choose Skill to Use", ally);
+                                    int skillNum = cli_menu::runBattleMenu(skillsV, "Choose Skill to Use", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     if (skillNum == skillsV.size() - 1) {
-                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the skill use", ally);
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You cancelled the skill use", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     } else {
                                         // Use Skill
                                         Skill* target = skillsPointerV[skillNum];
@@ -1118,14 +1118,14 @@ int main() {
                                         unitsPointerV.push_back(unit);
                                     }
 
-                                    int targetNum = cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
+                                    int targetNum = cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     
                                     dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(unitsPointerV[targetNum], target);
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     cli_menu::showBattleLogs();
                                     // while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
                                     //     // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();
-                                    //     cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally);
+                                    //     cli_menu::runBattleMenu(cli_menu::okayStringV, allyChar->getName() + " leveled up!\n" + allyChar->getName() + "is now level " + to_string(allyChar->getLevel()), ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies());));
                                     //     allyChar->levelUp();
                                     // }
                                     currentChamber->nextTurn();
@@ -1135,18 +1135,18 @@ int main() {
                             
                             } else if (action == 3) {
                                 // Skip Turn
-                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You skipped this turn", ally);
+                                cli_menu::runBattleMenu(cli_menu::okayStringV, "You skipped this turn", ally, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 currentChamber->nextTurn();
                                 
                             } else if (action == 4) {
                                 // Run Away
-                                int conf = cli_menu::runBattleMenu(cli_menu::yesNoStringV, "Yakin kah?\nBayu sang pahlawan\ntidak pernah lari\ndan selalu menelusuri\nseluruh dungeon...", ally);
+                                int conf = cli_menu::runBattleMenu(cli_menu::yesNoStringV, "Yakin kah?\nBayu sang pahlawan\ntidak pernah lari\ndan selalu menelusuri\nseluruh dungeon...", ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 if (conf == 0) {
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the battle", ally);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "You ran away from the battle", ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     ranAway = true;
                                     break;
                                 } else {
-                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "Bayu bangga denganmu.", ally);
+                                    cli_menu::runBattleMenu(cli_menu::okayStringV, "Bayu bangga denganmu.", ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                 }
                             } else if (action == 5) {
                                 vector<string> enemiesV;
@@ -1159,9 +1159,9 @@ int main() {
                                 }
                                 enemiesV.push_back("Return");
                                 while (true) {
-                                    int enemyNum = cli_menu::runBattleMenu(enemiesV, "Go Up or Down to Switch Between Enemies\nto See Their Stats", ally, enemiesPointerV);
+                                    int enemyNum = cli_menu::runBattleMenu(enemiesV, "Go Up or Down to Switch Between Enemies\nto See Their Stats", ally, enemiesPointerV, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                     if (enemyNum == enemiesV.size() - 1) {
-                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You're done observing the enemies", ally);
+                                        cli_menu::runBattleMenu(cli_menu::okayStringV, "You're done observing the enemies", ally, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                                         break;
                                     }
                                 }
@@ -1234,7 +1234,7 @@ int main() {
                         }
                         else if (dung->getCurrentChamber()->getCurrentTurn() == ENEMY_TURN) {
                             Unit* enemy = dung->getCurrentChamber()->getCurrentActiveUnit();
-                            cli_menu::runBattleMenu(cli_menu::okayStringV, "Enemy's Turn");
+                            cli_menu::runBattleMenu(cli_menu::okayStringV, "Enemy's Turn", nullptr, {}, cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getAllies()), cli_menu::unitQueToVector(dung->getCurrentChamber()->getBattle()->getEnemies()));
                             vector<string> alliesV;
                             vector<Unit*> alliyPointerV;
                             queue<Unit*> alliesQ = dung->getCurrentChamber()->getAllies();
