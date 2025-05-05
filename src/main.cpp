@@ -250,8 +250,11 @@ int main() {
                     // }
                     player.push(character);
                     // character->addGold(100000);
-                    if (player.empty()) throw std::runtime_error("Player queue is empty.");
-                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
+                    try {if (player.empty()) throw std::runtime_error("Player queue is empty.");
+                    if (player.front() == nullptr) throw std::runtime_error("Player character is null.");}
+                    catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load player: \nRetry..") + e.what());
+                    }
                 }
                 break;
             }
