@@ -92,6 +92,7 @@ void Mob::levelUp(int level) {
     this->stats.getStrength().addBase(level*1);
     this->stats.getAgility().addBase(level*1);
     this->stats.getIntelligence().addBase(level*1);
+    this->expDrop *= 1.05;
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
 }
 

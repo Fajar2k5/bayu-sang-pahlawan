@@ -142,14 +142,14 @@ void Necromancer::levelUp()
     this->maxHealth.addBase(10);
     this->maxMana.addBase(5);
     this->defense.addBase(5);
-    this->summonChance += 1;
+    if (summonChance <= 75) this->summonChance += 1;
     this->stats.getStrength().addBase(2);
     this->stats.getAgility().addBase(2);
     this->stats.getIntelligence().addBase(4);
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
     this->expToLevelUp = this->expToLevelUp * 1.1;
-    this->mastery = ((int) level / 3) + 1; 
+    this->mastery += (((int) level / 3) + 1); 
     this->currentHealth = this->maxHealth.calculateValue();
     this->currentMana = this->maxMana.calculateValue();
 }
