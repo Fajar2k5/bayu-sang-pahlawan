@@ -209,6 +209,7 @@ void Battle::nextTurn() {
     // if (allies.empty()) throw BattleLogicException("No allies");
     if (turn == PLAYER_TURN) {
         if (!allyTurns.empty()) {
+            allyTurns.front()->nextTurn();
             allyTurns.pop();
         }
         while (!allyTurns.empty() && allyTurns.front()->getCurrentHealth() <= 0) {
@@ -225,6 +226,7 @@ void Battle::nextTurn() {
     }
     else if (turn == ENEMY_TURN) {
         if (!enemyTurns.empty()) {
+            enemyTurns.front()->nextTurn();
             enemyTurns.pop();
         }
         while (!enemyTurns.empty() && enemyTurns.front()->getCurrentHealth() <= 0) {
@@ -237,14 +239,7 @@ void Battle::nextTurn() {
     }
     queue<Unit*> tempAll = allies;
     queue<Unit*> tempEnemy = enemies;
-    while (!tempAll.empty()) {
-        tempAll.front()->nextTurn();
-        tempAll.pop();
-    }
-    while (!tempEnemy.empty()) {
-        tempEnemy.front()->nextTurn();
-        tempEnemy.pop();
-    }
+
     cout << "Turn changed." << endl;
     if (turn == PLAYER_TURN) {
         cout << "Player's turn." << endl;

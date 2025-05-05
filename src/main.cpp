@@ -34,6 +34,15 @@
 #define SKILL 4
 #define CHEAT 5
 
+vector<pair<string,string>> costsV = {
+    {to_string(S_MIN_LEVEL), to_string(S_ENTRY_COST)},
+    {to_string(A_MIN_LEVEL), to_string(A_ENTRY_COST)},
+    {to_string(B_MIN_LEVEL), to_string(B_ENTRY_COST)},
+    {to_string(C_MIN_LEVEL), to_string(C_ENTRY_COST)},
+    {to_string(D_MIN_LEVEL), to_string(D_ENTRY_COST)},
+    {to_string(E_MIN_LEVEL), to_string(E_ENTRY_COST)},
+    {to_string(0), to_string(0)}
+};
 
 using namespace std;
 
@@ -385,7 +394,7 @@ int main() {
                     // Enter Dungeon
                     cout << "Entering dungeon..." << endl;
                     options = {"1. Rank S", "2. Rank A", "3. Rank B", "4. Rank C", "5. Rank D", "6. Rank E", "7. Special Dungeon", "8. Return"};
-                    choice = cli_menu::runMenu(options, "Pick Dungeon Rank to Enter", IOHandler::dungeonBanner);
+                    choice = cli_menu::runDungeonRankMenu(options, costsV);
                     if (choice == 0) {
                         location = DUNGEON;
                         dungRank = "S";
@@ -1285,6 +1294,7 @@ int main() {
                     }
                 }
                 shop.restock();
+                character->reset();
                 location = MAIN_MENU;
                 break;
             }
