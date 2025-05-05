@@ -1057,7 +1057,7 @@ int main() {
                                 vector<string> skillsV;
                                 vector<Skill*> skillsPointerV = ally->getSkills();
                                 for (auto skill : skillsPointerV) {
-                                    skillsV.push_back(skill->getName());
+                                    skillsV.push_back(skill->getName() + " (" + to_string(skill->getManaCost()) + " Mana)");
                                 }
                                 if (skillsV.empty()) {
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, "You don't have any skills", ally);
