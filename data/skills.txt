@@ -2,6 +2,9 @@ dragon "Dragon Breath" enemy "Burns the enemies" 10 5 constant 5 strength 2 fire
 dragon2 "Dragon Breath II" enemy "Burns the enemies" 10 5 constant 10 strength 2.5 fire 0.8 -
 dragon3 "Dragon Breath III" enemy "Burns the enemies" 10 5 constant 15 strength 3 fire 1 -
 nuke "Nuclear Strike" enemy "Deals catastrophic damage to the target" 50 20 constant 10000 strength 1 fire 1 -
-acid "Acidic Corrosion" enemy "Cuih" 10 5 constant 5 intelligence 1 acid 0.2 -
-bone "Bone Shard" enemy "Krak Kratak" 12 6 constant 10 strength 1 bone 0.25 -
-brutal "Brutal Strike" enemy "Critical Hit (1.5) attack damage" 8 5 constant strength 1 brutal 0.15 - 
+acid "Acidic Corrosion" enemy "Slime menyemburkan cairan asam pekat" 10 5 constant 5 intelligence 0.4 corrosion 1 -
+bone "Bone Shard" enemy "Cause Brittle to target" 8 6 constant 10 None bone 1 -
+brutal "Brutal Strike" enemy "Critical Hit (1.5) attack damage, cause stun 1 turn" 12 5 basicdamage 1.5 None stun 0.5 - 
+stab "Sneaky Stab" enemy "Critical Hit 2x damage" 11 5 basicdamage 2 None -
+pulv "Pulverize" enemy "Damage fisik yang sangat besar (2.5x attack)" 12 8 basicdamage 2.5 None stun 0.9 -
+soul "Soul Siphon" enemy "Serangan gelap magic damage + lifesteal" 16 7 basicdamage 2.5 None - 

@@ -70,6 +70,7 @@ public:
     void nextTurn();
     virtual void reset();
     virtual void display();
+    string generateHealthBar();
     virtual void viewCharStats();
     friend void cheatOutCombat(Character& c, std::string input);
     friend void cheatInCombat(Dungeon& d, Character& c, std::string input);

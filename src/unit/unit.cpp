@@ -253,6 +253,38 @@ void Unit::reset() {
     this->activeEffects.clear();
 }
 
+string Unit::generateHealthBar() {
+    const std::string RESET = "\033[0m";
+    const std::string BLUE = "\033[34m";
+    const std::string RED = "\033[31m";
+
+    double ratio = this->currentHealth / this->maxHealth.calculateValue();
+    int filledBars = static_cast<int>((int)(ratio * 20));
+    int emptyBars = 20 - filledBars;
+
+    std::string color = this->getUnitType()=="Mob" ? RED : BLUE;
+
+    return "[" + color + std::string(filledBars, '█') +
+           RESET + std::string(emptyBars, ' ') +
+           "] " + std::to_string(this->currentHealth) + "/" + std::to_string(this->maxHealth.calculateValue());
+}
+
+string Unit::generateHealthBar() {
+    const std::string RESET = "\033[0m";
+    const std::string BLUE = "\033[34m";
+    const std::string RED = "\033[31m";
+
+    double ratio = this->currentHealth / this->maxHealth.calculateValue();
+    int filledBars = static_cast<int>((int)(ratio * 20));
+    int emptyBars = 20 - filledBars;
+
+    std::string color = this->getUnitType()=="Mob" ? RED : BLUE;
+
+    return "[" + color + std::string(filledBars, '█') +
+           RESET + std::string(emptyBars, ' ') +
+           "] " + std::to_string(this->currentHealth) + "/" + std::to_string(this->maxHealth.calculateValue());
+}
+
 void Unit::display() {
     cout << "Name: " << this->name << endl;
     cout << "Type: " << this->getUnitType() << endl;
