@@ -1,7 +1,69 @@
-drag_helmet "Dragon Helmet" Armor S Helmet 30 -
-drag_sword "Dragon Sword" Weapon A 20 fire -
-fire_pot "Fire Potion" Potion A -
-fire_pendant "Fire Pendant" Pendant S -
 bayu_helmet "Bayu's Helmet" Armor S Helmet 99 -
 bayu_leggings "Bayu's Kolor" Armor S Legging 99 -
 bayu_chestplate "Bayu's Kutang" Armor S Chestplate 99 -
+hallowed_mask "Hallowed Mask" Armor A Helmet 30 -
+hallowed_mail "Hallowed Plate Mail" Armor A Chestplate 45 -
+hallowed_greaves "Hallowed Greaves" Armor A Legging 30 -
+radiant_armor "Radiant Armor" Armor A Chestplate 40 -
+chlorophyte_mask "Chlorophyte Mask" Armor B Helmet 20 -
+chlorophyte_mail "Chlorophyte Plate Mail" Armor B Chestplate 35 -
+chlorophyte_greaves "Chlorophyte Greaves" Armor B Legging 20 -
+adamantine_helmet "Adamantine Helmet" Armor C Helmet 15 -
+adamantine_armor "Adamantine Armor" Armor C Chestplate 28 -
+adamantine_legging "Adamantine Legging" Armor C Legging 15 -
+elven_cloak "Cloak of Elvenkind" Armor C Chestplate 5 invisible -
+viking_hat "Viking Hat" Armor D Helmet 5 -
+chain_mail "Chain mail shirt" Armor D Chestplate 10 -
+iron_greaves "Chain mail greaves" Armor D Legging 5 -
+leather_helmet "Leather Cap" Armor E Helmet 2 -
+leather_armor "Leather Armor" Armor E Chestplate 5 -
+leather_greaves "Leather Greaves" Armor E Legging 3 -
+terraprisma "Terraprisma" Weapon S 90 -
+meowmere "Meowmere" Weapon S 85 -
+longinus "Spear of Longinus" Weapon S 70 stun -
+drag_sword "Dragon Sword" Weapon A 40 fire -
+vorpal "Vorpal Sword" Weapon A 60 -
+grimoire "Arcane Grimoire" Weapon A 45 stun -
+star_razor "Star Razor" Weapon A 52 poison -
+acheron "Acheron Blade" Weapon B 37 bone -
+radiance "Radiance" Weapon B 35 fire -
+manta "Manta Style" Weapon B 29 invisible -
+venom_dagger "Venom Dagger" Weapon C 25 poison - 
+orb "Ominous Orb" Weapon C 26 -
+mace "Glowing mace" Weapon C 26 -
+warhammer "War hammer" Weapon C 17 -
+battleaxe "Battleaxe" Weapon D 10 -
+morning "Morning star" Weapon D 9 -
+scimitar "Scimitar" Weapon D 7 -
+shillelagh "Shillelagh" Weapon D 7 -
+quarterstaff "Quarterstaff" Weapon E 2 -
+shortsword "Shortsword" Weapon E 2 -
+javelin "Javelin" Weapon E 1 -
+wand "Wand" Weapon E 1 -
+dart "Dart" Weapon E 1 -
+vecna_hand "Hand of Vecna" Pendant S -
+holy_pendant "Pendant of Light" Pendant S -
+fire_pendant "Fire Pendant" Pendant S -
+lionheart "Lionheart" Pendant A -
+shimenawa "Shimenawa's Reminiscence" Pendant A -
+lost_flower "Flower of Paradise Lost" Pendant A -
+ring "The One Ring" Pendant A -
+vitality_amulet "Amulet of Vitality" Pendant A -
+winter_amulet "Winter Amulet" Pendant B -
+prismatic_orb "Prismatic Orb" Pendant B -
+vine_circlet "Vine Circlet" Pendant C -
+basilius "Ring of Basilius" Pendant C -
+magic_wand "Magic Wand" Pendant D -
+elem_crystal "Elemental Crystal" Pendant E -
+fire_pot "Fire Potion" Potion A -
+invis_pot "Invisibility Potion" Potion A -
+immunity "Potion of Immunity" Potion B -
+toxic "Toxic" Potion C poison -
+large_heal_pot "Large Healing Potion" Potion A -
+heal_pot "Healing Potion" Potion C -
+heal_salve "Healing Salve" Potion E -
+large_refresh_orb "Large Refresher Orb" Potion A -
+refresh_orb "Refresher Orb" Potion C -
+refresh_shard "Refresher Shard" Potion E - 
+xattack "Attack X" Potion C -
+xdefense "Defense X" Potion C -
