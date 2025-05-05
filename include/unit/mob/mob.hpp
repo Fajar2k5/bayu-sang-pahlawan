@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <ctime>
 #include "../unit.hpp"
+#include "../../inventory/Inventory.hpp"
 using namespace std;
 
 class Unit;
@@ -38,6 +39,7 @@ public:
     void addSkill(Skill* newSkill, double chance);
     vector<pair<string, double> > getLootChance();
     void addLoot(string item, double chance);
+    void dropLoot(Inventory& inventory);
     virtual void decideMove(Unit& enemy) = 0;
     void levelUp(int level);
     double getRandomDouble();

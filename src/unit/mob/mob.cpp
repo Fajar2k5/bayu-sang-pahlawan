@@ -72,6 +72,16 @@ void Mob::addLoot(string item, double chance) {
     this->lootChance.push_back(make_pair(item, chance));
 }
 
+void Mob::dropLoot(Inventory& inventory) {
+    for (pair<string, double> item : this->lootChance) {
+        if (this->getRandomDouble() < item.second) {
+            shared_ptr<Item> newItem = move(ItemFactory::createItem(item.first, to_string(rank)));
+            if (!inventory.checkFit(newItem.get(), 1)) continue;
+            inventory.add(newItem.get(), 1);
+        }
+    }
+}
+
 void Mob::levelUp(int level) {
     this->level += level;
     this->maxHealth.addBase(level*5);
