@@ -43,7 +43,7 @@ void EffectFactory::registerEffectFromFile(const string& filePath) {
             if (!valid) throw ConfigInvalidException(filePath);
             unique_ptr<Effect> effect = make_unique<InstantEffect>(id, name, level, description, nullptr, duration, healthAddition, manaAddition);
             registerEffect(id, move(effect));
-        } else if (effectType == "dos") {
+        } else if (effectType == "dot") {
             string sourceType, amplifierType;
             valid &= reader.getNextItem(sourceType);
             unique_ptr<ISource> source = ModifierCreator::createSource(reader, sourceType, valid);

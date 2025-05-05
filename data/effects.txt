@@ -1,6 +1,6 @@
 fire "Fire Burst" 1 instant "Burns the enemy" 3 50 10
-poison "Poison" 1 dos "Poisons the target" 5 constant 20 None
-corrosion "Corrosion" 1 dos "Acidic Corrosion caused by slime" 3 constant 10 intelligence 0.3
+poison "Poison" 1 dot "Poisons the target" 5 constant 20 None
+corrosion "Corrosion" 1 dot "Acidic Corrosion caused by slime" 3 constant 10 intelligence 0.3
 bone "Your whole body is a weak spot" 1 attribute "Cause target Brittle (lower defense)" 1 defense 0 0.75
 stun "Gak bisa gerak lu anj" 1 flag "Cause stun for 1 turn" 1 stun
 invisible "Kok bisa ilang gitu bang" 1 flag "Be Invisible for 1 Turn" 1 invisible
