@@ -78,6 +78,7 @@ void Mob::dropLoot(Inventory& inventory) {
             shared_ptr<Item> newItem = move(ItemFactory::createItem(item.first, to_string(rank)));
             if (!inventory.checkFit(newItem.get(), 1)) continue;
             inventory.add(newItem.get(), 1);
+            BattleLogs::addLog(this->getName() + " dropped " + newItem->getName());
         }
     }
 }
