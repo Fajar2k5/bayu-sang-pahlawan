@@ -68,46 +68,56 @@ void printCheatSuccess() {
 }
 
 Character* createCharacter() {
-    IOHandler::showMessage(IOHandler::newCharacter);
-    int characterType = chooseCharacter();
-    clearScreen();
-    IOHandler::showMessage(IOHandler::newCharacter);
-    string name = inputName();
-    clearScreen();
-
+    int characterType;
+    string name;
     Character* character = nullptr;
     Inventory* inventory = new Inventory();
+    while (true) {
+        IOHandler::showMessage(IOHandler::newCharacter);
+        characterType = chooseCharacter();
+        clearScreen();
+        IOHandler::showMessage(IOHandler::newCharacter);
+        name = inputName();
+        clearScreen();
 
-    if (characterType == 1) {
-        character = new Assassin(
-            name, 1, 100, 40, 5, 2, 30, 9, 13, 8,
-            vector<Skill*>(), 0, 0, 1000, inventory, 100, 20, 1.5
-        );
-        inventory->setCharacter(character);
-    } else if (characterType == 2) {
-        character = new Berserker(
-            name,  1, 100, 40, 5, 2, 35, 13, 8, 7,
-            vector<Skill*>(), 0, 0, 1000, inventory, 100
-        );
-        inventory->setCharacter(character);
-    } else if (characterType == 3) {
-        character = new Fighter(
-            name, 1, 100, 40, 5, 2, 35, 12, 10, 7,
-            vector<Skill*>(), 0, 0, 1000, inventory, 100, 20
-        );
-        inventory->setCharacter(character);
-    } else if (characterType == 4) {
-        character = new Mage(
-            name, 1, 100, 40, 5, 2, 25, 7, 8, 14,
-                vector<Skill*>(), 0, 0, 1000, inventory, 100, 5
-        );
-        inventory->setCharacter(character);
-    } else if (characterType == 5) {
-        character = new Necromancer(
-            name, 1, 100, 40, 5, 2, 25, 7, 7, 14,
-            vector<Skill*>(), 0, 0, 1000, inventory, 100, vector<Mob*>(), 50
-        );
-        inventory->setCharacter(character);
+        if (characterType == 1) {
+            character = new Assassin(
+                name, 1, 100, 40, 5, 2, 30, 9, 13, 8,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 20, 1.5
+            );
+            inventory->setCharacter(character);
+            break;
+        } else if (characterType == 2) {
+            character = new Berserker(
+                name,  1, 100, 40, 5, 2, 35, 13, 8, 7,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100
+            );
+            inventory->setCharacter(character);
+            break;
+        } else if (characterType == 3) {
+            character = new Fighter(
+                name, 1, 100, 40, 5, 2, 35, 12, 10, 7,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, 20
+            );
+            inventory->setCharacter(character);
+            break;
+        } else if (characterType == 4) {
+            character = new Mage(
+                name, 1, 100, 40, 5, 2, 25, 7, 8, 14,
+                    vector<Skill*>(), 0, 0, 1000, inventory, 100, 5
+            );
+            inventory->setCharacter(character);
+            break;
+        } else if (characterType == 5) {
+            character = new Necromancer(
+                name, 1, 100, 40, 5, 2, 25, 7, 7, 14,
+                vector<Skill*>(), 0, 0, 1000, inventory, 100, vector<Mob*>(), 50
+            );
+            inventory->setCharacter(character);
+            break;
+        } else {
+            continue;
+        }
     }
     character->addSkill(character->getSkillTree().getRoot()->getSkill().get());
 
@@ -196,7 +206,7 @@ int main() {
         cin >> command;
         clearScreen();
 
-        if (command != "1" || command != "2" || command != "3") {
+        if (command != "1" && command != "2" && command != "3") {
             IOHandler::showMessage(IOHandler::title);
             IOHandler::showMessage("Invalid command. Please try again.\n");
             continue;
@@ -336,7 +346,7 @@ int main() {
         {
             IOHandler::showMessage(IOHandler::berkah);
             string code = "apalah";
-            vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE"};
+            vector<string> cheatOptions = {"ADD_GOLD", "HESOYAM", "BAYUSANGPAHLAWAN", "NO_GOD_MODE", "ADD_EXP"};
             while (!isStringEqual(code, "back")) {
                 std::string code = inputCodeCheat();
                 if (isStringEqual(code, "back")) {
@@ -356,8 +366,10 @@ int main() {
 
                         } else if (isStringEqual(code, "BAYUSANGPAHLAWAN")) {
                             std::cout << "God mode activated for player.\n";
-                        } else {
+                        } else if (isStringEqual(code, "NO_GOD_MODE")){
                             std::cout << "God mode deactivated for player.\n";
+                        } else {
+                            std::cout << "Exp Obtained : 1000\n";
                         }
                         break;
                     }

@@ -91,14 +91,16 @@ void Assassin::levelUp() {
     this->stats.getIntelligence().addBase(2);
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + 1.2 * this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
-    this->expToLevelUp = this->expToLevelUp * 1.2;
+    this->expToLevelUp = this->expToLevelUp * 1.1;
     this->criticalChance += 1;
     this->criticalMultiplier += 0.05;
     this->mastery = ((int) level / 3) + 1; 
+    this->currentHealth = this->maxHealth.calculateValue();
+    this->currentMana = this->maxMana.calculateValue();
 }
 
 void Assassin::display() {
-    cout << "   Assassin" << endl;
+    cout << "        Assassin" << endl;
     Character::display();
 }
 

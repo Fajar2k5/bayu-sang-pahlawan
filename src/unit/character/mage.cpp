@@ -71,14 +71,16 @@ void Mage::levelUp()
     this->extraMana += 5;
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
-    this->expToLevelUp = this->expToLevelUp * 1.2;
+    this->expToLevelUp = this->expToLevelUp * 1.1;
     this->mastery = ((int) level / 3) + 1; 
+    this->currentHealth = this->maxHealth.calculateValue();
+    this->currentMana = this->maxMana.calculateValue();
 }
 
 
 void Mage::display()
 {
-    cout << "    Mage" << endl;
+    cout << "           Mage" << endl;
     Character::display();
 }
 

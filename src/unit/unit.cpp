@@ -320,7 +320,7 @@ void Unit::display() {
     for (char& c : upperName) {
         c = toupper(c);
     }
-    cout << "    " << upperName << endl;
+    cout << "          " << upperName << endl;
     cout << this->generateHealthBar() << endl;
     cout << this->generateManaBar() << endl;
     cout << "Level : " << this->level << endl;

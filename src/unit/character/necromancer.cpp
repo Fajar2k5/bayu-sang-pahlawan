@@ -71,10 +71,15 @@ void Necromancer::attack(Unit &enemy)
         {
             Mob *mobEnemy = dynamic_cast<Mob *>(&enemy);
             Mob *newSummon;
-            if (mobEnemy->getMobType() == "Basic")
+            if (mobEnemy->getMobType() == "Basic") {
                 newSummon = new BasicMob(dynamic_cast<BasicMob &>(enemy));
+                newSummon->heal(9999999999999);
+                newSummon->setName("Summon " + newSummon->getName());
+            }
             else {
                 newSummon = new BossMob(dynamic_cast<BossMob &>(enemy));
+                newSummon->heal(9999999999999);
+                newSummon->setName("Summon " + newSummon->getName());
             }
             summons.push_back(newSummon);
             BattleLogs::addLog(this->getName() + " summoned\n" + newSummon->getName() + "\n");
@@ -143,8 +148,10 @@ void Necromancer::levelUp()
     this->stats.getIntelligence().addBase(4);
     this->attackDamage = Attribute<int>(this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + 1.2 * this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
-    this->expToLevelUp = this->expToLevelUp * 1.2;
+    this->expToLevelUp = this->expToLevelUp * 1.1;
     this->mastery = ((int) level / 3) + 1; 
+    this->currentHealth = this->maxHealth.calculateValue();
+    this->currentMana = this->maxMana.calculateValue();
 }
 
 void Necromancer::reset()
@@ -156,8 +163,12 @@ void Necromancer::reset()
 
 void Necromancer::display()
 {
-    cout << "   Necromancer" << endl;
+    cout << "        Necromancer" << endl;
     Character::display();
+    cout << "===========[ Summon ]==========" << endl;
+    for (auto summon : this->summons) {
+        summon->display();
+    }
 }
 
 void Necromancer::viewCharStats() {

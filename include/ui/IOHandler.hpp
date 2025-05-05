@@ -239,7 +239,12 @@ int runBattleMenu(const std::vector<std::string>& options, const std::string& ti
         cout << IOHandler::battleBanner << endl;
         if (targets.empty()) cout << banner << endl;
         else if (selected != targets.size()) cout << IOHandler::musuh << endl;
-        if (unit != nullptr && targets.empty()) unit->display();
+        if (unit != nullptr && targets.empty()) {
+            unit->display();
+            for (auto enemy : targets) {
+                enemy->display();
+            }
+        }
         else if (selected != targets.size()) targets[selected]->display();
         printMenu(title, options, selected);
         char ch = getInput();
@@ -760,8 +765,9 @@ string inputName() {
   )";
   std::cout << "\033[2A";
   std::cout << "\033[6C";
+  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
   string name;
-  std::cin >> name;
+  std::getline(std::cin, name);
   return name;
 }
 
@@ -799,9 +805,14 @@ int chooseCharacter() {
   )";
   std::cout << "\033[2A";
   std::cout << "\033[6C";
-  int characterType;
+  string characterType;
   std::cin >> characterType;
-  return characterType;
+  if (characterType != "1" && characterType != "2" && characterType != "3" && characterType != "4" && characterType != "5")
+  {
+    return 0;    
+  }
+  
+  return stoi(characterType);
 }
 
 void clearScreen() {

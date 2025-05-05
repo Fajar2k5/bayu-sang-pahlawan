@@ -34,7 +34,13 @@ void cheatOutCombat(Character& player,string cheatCode) {
         player.godMode = true;
     } else if (command == "NO_GOD_MODE"){
         player.godMode = false;
-    }
+    } else if (command == "ADD_EXP"){
+        player.addExp(100000);
+        while (player.getExp() >= player.getExpToLevelUp())
+        {
+            player.levelUp();
+        }
+    } 
 }
 
 void cheatInCombat(Dungeon& dungeon,Character& player,string cheatCode) {

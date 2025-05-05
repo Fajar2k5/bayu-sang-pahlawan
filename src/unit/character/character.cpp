@@ -69,11 +69,6 @@ int Character::getExpToLevelUp()
 
 void Character::addExp(int expObtained)
 {
-    if (this->exp + expObtained >= this->expToLevelUp)
-    {
-        this->levelUp();
-    }
-
     if (this->exp + expObtained < 0)
     {
         this->exp = 0;
@@ -129,7 +124,7 @@ void Character::removeExp(int expRemoved)
 void Character::viewCharStats() {
     Unit::viewCharStats();
     cout << "===============[ EXPERIENCE & GOLD ]================" << endl;
-    cout << "Exp            : " << this->exp << endl;
+    cout << "Exp            : " << this->exp << "/" << this->expToLevelUp << endl;
     cout << "Mastery        : " << this->mastery << endl;
     cout << "Gold           : " << this->gold << endl;
 }

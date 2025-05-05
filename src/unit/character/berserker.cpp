@@ -66,8 +66,10 @@ void Berserker::levelUp() {
     this->stats.getIntelligence().addBase(2);
     this->attackDamage = Attribute<int>(1.2 * this->stats.getStrength().calculateValue() + this->stats.getAgility().calculateValue() + this->stats.getIntelligence().calculateValue());
     this->exp -= this->expToLevelUp;
-    this->expToLevelUp = this->expToLevelUp * 1.2;
+    this->expToLevelUp = this->expToLevelUp * 1.1;
     this->mastery = ((int) level / 3) + 1; 
+    this->currentHealth = this->maxHealth.calculateValue();
+    this->currentMana = this->maxMana.calculateValue();
 }
 
 void Berserker::rage() {
@@ -90,7 +92,7 @@ void Berserker::reset() {
 }
 
 void Berserker::display() {
-    cout << "   Berserker" << endl;
+    cout << "        Berserker" << endl;
     Character::display();
 }
 
