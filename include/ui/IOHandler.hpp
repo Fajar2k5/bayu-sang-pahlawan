@@ -40,6 +40,10 @@ class IOHandler {
         static const std::string mage;
         static const std::string necromancer;
         static const std::string dungeonBanner;
+        static const std::string shopBanner;
+        static const std::string inventoryBanner;
+        static const std::string skillBanner;
+        static const std::string saveBanner;
         static void showMessage(const std::string& msg);
         static void showSkillMenu();
         static void showMenu();
@@ -493,6 +497,34 @@ const std::string IOHandler::battleBanner = R"ART( █████████�
 ░░░░░░░░░░░   ░░░░░░░░    ░░░░░     ░░░░░  ░░░░░  ░░░░░░  
                                                           
                                                           
+)ART";
+const std::string IOHandler::shopBanner = R"ART(███████╗██╗  ██╗ ██████╗ ██████╗ 
+██╔════╝██║  ██║██╔═══██╗██╔══██╗
+███████╗███████║██║   ██║██████╔╝
+╚════██║██╔══██║██║   ██║██╔═══╝ 
+███████║██║  ██║╚██████╔╝██║     
+╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝     
+)ART";
+const std::string IOHandler::skillBanner = R"ART(███████╗██╗  ██╗██╗██╗     ██╗     
+██╔════╝██║ ██╔╝██║██║     ██║     
+███████╗█████╔╝ ██║██║     ██║     
+╚════██║██╔═██╗ ██║██║     ██║     
+███████║██║  ██╗██║███████╗███████╗
+╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝
+)ART";
+const std::string IOHandler::inventoryBanner = R"ART(██╗███╗   ██╗██╗   ██╗███████╗███╗   ██╗████████╗ ██████╗ ██████╗ ██╗   ██╗
+██║████╗  ██║██║   ██║██╔════╝████╗  ██║╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝
+██║██╔██╗ ██║██║   ██║█████╗  ██╔██╗ ██║   ██║   ██║   ██║██████╔╝ ╚████╔╝ 
+██║██║╚██╗██║╚██╗ ██╔╝██╔══╝  ██║╚██╗██║   ██║   ██║   ██║██╔══██╗  ╚██╔╝  
+██║██║ ╚████║ ╚████╔╝ ███████╗██║ ╚████║   ██║   ╚██████╔╝██║  ██║   ██║   
+╚═╝╚═╝  ╚═══╝  ╚═══╝  ╚══════╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   
+)ART";
+const std::string IOHandler::saveBanner = R"ART(███████╗ █████╗ ██╗   ██╗███████╗
+██╔════╝██╔══██╗██║   ██║██╔════╝
+███████╗███████║██║   ██║█████╗  
+╚════██║██╔══██║╚██╗ ██╔╝██╔══╝  
+███████║██║  ██║ ╚████╔╝ ███████╗
+╚══════╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝
 )ART";
 
 void IOHandler::showMessage(const std::string& msg) {

@@ -67,3 +67,4 @@ refresh_orb "Refresher Orb" Potion C -
 refresh_shard "Refresher Shard" Potion E - 
 xattack "Attack X" Potion C -
 xdefense "Defense X" Potion C -
+drag_helmet "Dragon Helmet" Armor S Helmet 30 -
