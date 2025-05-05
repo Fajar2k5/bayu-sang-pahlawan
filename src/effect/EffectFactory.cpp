@@ -1,6 +1,8 @@
 #include "../../include/effect/EffectFactory.hpp"
 #include "../../include/effect/InstantEffect.hpp"
 #include "../../include/effect/DamageOverTimeEffect.hpp"
+#include "../../include/effect/ManaDrainEffect.hpp"
+#include "../../include/effect/LifeStealEffect.hpp"
 #include "../../include/effect/AttributeEffect.hpp"
 #include "../../include/effect/FlagEffect.hpp"
 #include "../../include/config/FileReader.hpp"
@@ -50,6 +52,30 @@ void EffectFactory::registerEffectFromFile(const string& filePath) {
 
             if (!valid) throw ConfigInvalidException(filePath);
             unique_ptr<Effect> effect = make_unique<DamageOverTimeEffect>(id, name, level, effectType, description, nullptr, duration, move(source), move(amplifier));
+            registerEffect(id, move(effect));
+        } else if (effectType == "manadrain") {
+            string sourceType, amplifierType;
+            float manaStealPercentage;
+            valid &= reader.getNextItem(sourceType);
+            unique_ptr<ISource> source = ModifierCreator::createSource(reader, sourceType, valid);
+            valid &= reader.getNextItem(amplifierType);
+            unique_ptr<IAmplifier> amplifier = ModifierCreator::createAmplifier(reader, amplifierType, valid);
+            valid &= reader.getNextFloat(manaStealPercentage);
+
+            if (!valid) throw ConfigInvalidException(filePath);
+            unique_ptr<Effect> effect = make_unique<ManaDrainEffect>(id, name, level, effectType, description, nullptr, duration, move(source), move(amplifier), manaStealPercentage);
+            registerEffect(id, move(effect));
+        } else if (effectType == "lifesteal") {
+            string sourceType, amplifierType;
+            float lifeStealPercentage;
+            valid &= reader.getNextItem(sourceType);
+            unique_ptr<ISource> source = ModifierCreator::createSource(reader, sourceType, valid);
+            valid &= reader.getNextItem(amplifierType);
+            unique_ptr<IAmplifier> amplifier = ModifierCreator::createAmplifier(reader, amplifierType, valid);
+            valid &= reader.getNextFloat(lifeStealPercentage);
+
+            if (!valid) throw ConfigInvalidException(filePath);
+            unique_ptr<Effect> effect = make_unique<ManaDrainEffect>(id, name, level, effectType, description, nullptr, duration, move(source), move(amplifier), lifeStealPercentage);
             registerEffect(id, move(effect));
         } else if (effectType == "attribute") {
             string attributeName;
