@@ -469,9 +469,14 @@ int main() {
             else if (choice == 1) {
                 while (true) {
             std::vector<std::string> options = {"Weapon", "Armor", "Potion", "Pendant", "Sell Item", "Return"};
-             int choice = cli_menu::runMenu(options, "Shop");
-            if (choice == 0) {
-                shop.display("Weapon");
+             int choice = cli_menu::runMenu(options, "Shop",IOHandler::);
+            else if (choice == 1) {
+                while (true) {
+                    std::vector<std::string> options = {"Weapon", "Armor", "Potion", "Pendant", "Sell Item", "Return"};
+                    int choice = cli_menu::runMenu(options, "Shop", IOHandler::shopBanner);
+                    if (choice == 0) {
+                        cout << IOHandler::shopBanner << endl;
+                        shop.display("Weapon");
                 try {
                     int totalItems = shop.getWeaponStocks().size();
                     std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
@@ -509,6 +514,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 1) {
+                cout << IOHandler::shopBanner << endl;
                 shop.display("Armor");
                 int totalItems = shop.getArmorStocks().size();
                 std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kemabli): \n";
@@ -547,6 +553,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 2) {
+                cout << IOHandler::shopBanner << endl;
                 shop.display("Potion");
                 try {
                     int totalItems = shop.getPotionStocks().size();
@@ -585,6 +592,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 3) {
+                cout << IOHandler::shopBanner << endl;
                 shop.display("Pendant");
                 try {
                     int totalItems = shop.getPendantStocks().size();
@@ -623,6 +631,7 @@ int main() {
                 character->getInventory().displayBackpack();
                 pressEnterToContinue();
             } else if (choice == 4) {
+                cout << IOHandler::shopBanner << endl;
                 character->getInventory().displayBackpack();
                 std::cout << "Enter the item ID of the item you want to sell (atau back untuk kembali): \n";
                 string itemID, amount;
@@ -658,8 +667,9 @@ int main() {
             else if (choice == 2) {
                 while (true) {
                 std::vector<std::string> options = {"Description", "Equip", "Remove", "Move" ,"Back"};
-                int choice = cli_menu::runMenu(options, "Inventory");
+                int choice = cli_menu::runMenu(options, "Inventory", IOHandler::inventoryBanner);
                 if (choice == 0) {
+                    cout << IOHandler::inventoryBanner << endl;
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to see (or type 'back' to return): ";
@@ -694,6 +704,7 @@ int main() {
                     } 
                     
                 } else if (choice == 1) {
+                    cout << IOHandler::inventoryBanner << endl;
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to equip (or type 'back' to return): ";
@@ -728,6 +739,7 @@ int main() {
                         std::cout << e.what() << std::endl;
                     } 
                 } else if (choice == 2) {
+                    cout << IOHandler::inventoryBanner << endl;
                     character->getInventory().displayEquipment();
                     std::cout << "Enter the type of item you want to remove (Weapon, Helmet, Chestplate, Leggings, Pendant) or type 'back' to return: ";
                     try {
@@ -753,6 +765,7 @@ int main() {
                     }
                     pressEnterToContinue();
                 } else if (choice == 3) {
+                    cout << IOHandler::inventoryBanner << endl;
                     character->getInventory().displayBackpack();
                     try {
                         std::cout << "Enter row and column of the item you want to move (or type 'back' to return): ";
