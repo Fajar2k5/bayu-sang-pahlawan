@@ -43,6 +43,8 @@ class IOHandler {
         static const std::string mage;
         static const std::string necromancer;
         static const std::string dungeonBanner;
+        static const std::string enemyTurn;
+        static const std::string yourTurn;
         static void showMessage(const std::string& msg);
         static void showSkillMenu();
         static void showMenu();
@@ -555,6 +557,19 @@ const std::string IOHandler::battleBanner = R"ART( █████████�
                                                           
                                                           
 )ART";
+
+const std::string IOHandler::enemyTurn = R"ART(
+╦ ╦╔═╗╦ ╦╦═╗  ╔╦╗╦ ╦╦═╗╔╗╔
+╚╦╝║ ║║ ║╠╦╝   ║ ║ ║╠╦╝║║║
+ ╩ ╚═╝╚═╝╩╚═   ╩ ╚═╝╩╚═╝╚╝
+ )ART";
+
+const std::string IOHandler::yourTurn = R"ART(
+╔═╗╔╗╔╔═╗╔╦╗╦ ╦  ╔╦╗╦ ╦╦═╗╔╗╔
+║╣ ║║║║╣ ║║║╚╦╝   ║ ║ ║╠╦╝║║║
+╚═╝╝╚╝╚═╝╩ ╩ ╩    ╩ ╚═╝╩╚═╝╚╝
+)ART";
+
 const std::string IOHandler::shopBanner = R"ART(███████╗██╗  ██╗ ██████╗ ██████╗ 
 ██╔════╝██║  ██║██╔═══██╗██╔══██╗
 ███████╗███████║██║   ██║██████╔╝
@@ -838,10 +853,21 @@ void IOHandler::showSkillMenu() {
     }
 }
 
+bool pressEnterToContinue1() {
+    std::string temp;
+    std::getline(std::cin, temp);  // tunggu sampai user tekan Enter
+    return true;
+}
+
 bool pressEnterToContinue() {
-  // std::cout << "\nPress Enter to continue...";
-  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-  return true;
+    // Buang sisa karakter dalam buffer
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    // Tunggu sampai user benar-benar tekan Enter
+    std::string temp;
+    std::getline(std::cin, temp);
+    return true;
 }
 
 string inputName() {

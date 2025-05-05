@@ -187,6 +187,10 @@ void Unit::restoreMana(int manaValue) {
         this->currentMana = this->maxMana.calculateValue();
         return;
     }
+    if (this->currentMana + manaValue < 0) {
+        this->currentMana = 0;
+        return;
+    }
     this->currentMana += manaValue;
 }
 

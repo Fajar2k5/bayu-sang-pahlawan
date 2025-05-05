@@ -56,14 +56,14 @@ void BasicMob::decideMove(Unit& enemy) {
     
     // 1. Heal kalau randomChance <= 5
     if (randomChance <= 5.0) {
-        int healAmount = (int) (this->healValue * this->getStats().getIntelligence().calculateValue() / 4);
+        int healAmount = (int) std::round(this->healValue * this->getStats().getIntelligence().calculateValue() / 4.0);
         this->heal(healAmount);
         BattleLogs::addLog(this->getName() + " healed for " + std::to_string(healAmount));
         return;
     }
     
     // 2. Pakai skill kalau randomChance < averageChance
-    if (randomChance <= 100) {
+    if (randomChance <= averageChance && randomChance > 5.0) {
         double skillRandom = getRandomDouble();
         double cumulative = 0.0;
         for (size_t i = 0; i < skills.size(); ++i) {

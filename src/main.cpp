@@ -198,7 +198,10 @@ int main() {
     std::vector<std::string> dungeonOptions = {"1. Enter Dungeon", "2. Return"};
     int dungeonChoice;
 
-    IOHandler::showMessage(IOHandler::lore);
+    // IOHandler::showMessage(IOHandler::lore);
+    // IOHandler::showMessage(IOHandler::musuh);
+    // std::cout << "\nPress Enter to continue...";
+    // pressEnterToContinue();
     printWelcome();
 
     clearScreen();
@@ -227,11 +230,9 @@ int main() {
                 std::this_thread::sleep_for(std::chrono::seconds(3));
                 IOHandler::showMessage(IOHandler::musuh); cout << std::endl;
                 cout << "> Press Enter to continue" << endl;
-                if (pressEnterToContinue()) {
-                    clearScreen();
-                }
+                if (pressEnterToContinue()) clearScreen();
                 printWelcome();
-                if (pressEnterToContinue()) {
+                if (pressEnterToContinue1()) {
                     clearScreen();
                     character = createCharacter();
                     shop.loadFromFile("data/shop.txt");
