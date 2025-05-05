@@ -314,7 +314,7 @@ int main() {
         // choice = cli_menu::runMenu(options, "Main Menu");
         // std::cout << "You chose: " << options[choice] << "\n";
         while (true) {
-            player.front()->heal(10000);
+            // player.front()->heal(10000);
             IOHandler::showMessage(IOHandler::title);
             std::vector<std::string> options = {"1. Dungeon", "2. Shop", "3. Inventory & Equip", "4. View Character", "5. Skill", "6. Save", "7. Misterious", "8. Exit"};
             choice = cli_menu::runMenu(options, "Main Menu", IOHandler::title);

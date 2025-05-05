@@ -76,6 +76,8 @@ int Skill::getDamage(Unit& caster) const { return this->damageSource->calculate(
 vector<pair<unique_ptr<Effect>, double>>& Skill::getEffectChances() { return this->effectChances; }
 
 void Skill::use(Unit& caster, Unit& target) {
+    caster.restoreMana(-this->getManaCost());
+    BattleLogs::addLog(target.getName() + " used up " + to_string(this->getManaCost()) + " mana");
     int damage = this->getDamage(caster);
     target.takeDamage(damage);
     srand(static_cast<unsigned int>(time(nullptr)));
@@ -85,6 +87,7 @@ void Skill::use(Unit& caster, Unit& target) {
             Effect* effect = it->first->clone().release();
             effect->setSource(&caster);
             target.addEffect(effect);
+            BattleLogs::addLog(caster.getName() + " used " + this->name + " on " + target.getName() + " and applied effect: " + effect->getName());
         }
     }
 }
