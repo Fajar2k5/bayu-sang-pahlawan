@@ -52,6 +52,14 @@ vector<Skill*> SkillTree::findLearnable(const vector<Skill*> knownSkills) {
     return learnableSkills;
 }
 
+bool SkillTree::isForgettable(Skill* skill, const vector<Skill*> knownSkills) {
+    SkillTreeNode* node = this->findNodeWithSkill(skill->getId())->getSelf().get();
+    for (shared_ptr<SkillTreeNode> child : node->getChildren()) {
+        if (!child->hasSkillList(knownSkills)) return false;
+    }
+    return true;
+}
+
 void SkillTree::addChild(const string& childId, const string& parentId) {
     auto childSkill = SkillRegistry::getSkill(childId);
     shared_ptr<SkillTreeNode> child = make_shared<SkillTreeNode>(childSkill);

@@ -5,6 +5,19 @@
 #include <iomanip>
 using namespace std;
 
+Inventory::~Inventory() {
+    for (auto& pair : backpack) {
+        delete pair.first;
+    }
+    backpack.clear();
+    delete weapon;
+    delete headArmor;
+    delete chestArmor;
+    delete legArmor;
+    delete pendant;
+    delete character;
+}
+
 void Inventory::saveBackpackToFile(const std::string& filePath) const {
     FileWriter writer(filePath);
 

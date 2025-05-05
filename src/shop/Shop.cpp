@@ -5,6 +5,26 @@
 
 Shop::Shop() {
 }
+Shop::~Shop() {
+    for (auto& pair : weaponStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : armorStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : potionStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : pendantStocks) {
+        delete pair.first;
+    }
+    weaponStocks.clear();
+    armorStocks.clear();
+    potionStocks.clear();
+    pendantStocks.clear();
+    itemPrices.clear();
+    rarityPriceFactors.clear();
+}
 
 const std::map<Item*, int>& Shop::getWeaponStocks() const {
     return weaponStocks;
@@ -24,6 +44,25 @@ const std::map<Item*, int>& Shop::getPendantStocks() const {
 
 const std::map<std::string, int>& Shop::getItemPrices() const {
     return itemPrices;
+}
+
+void Shop::saveToFile(const std::string& filePath) {
+    FileWriter writer(filePath);
+    
+    bool isFirst;
+    for (const std::map<Item*, int>& stocks : {weaponStocks, armorStocks, potionStocks, pendantStocks}) {
+        for (const auto& pair : stocks) {
+            if (!isFirst) {
+                writer.endLine();
+            } else {
+                isFirst = false;
+            }
+            writer.writeItem(pair.first->getId());
+            writer.writeItem(pair.first->getRarity());
+            writer.writeInt(itemPrices[pair.first->getId()]);
+            writer.writeInt(pair.second);
+        }
+    }
 }
 
 void Shop::loadFromFile(const std::string& filePath) {
@@ -305,4 +344,22 @@ void Shop::addStock(Item* item, int amount) {
     } else {
         std::cout << "Unknown item type!" << std::endl;
     }
+}
+void Shop::resetShop() {
+    for (auto& pair : weaponStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : armorStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : potionStocks) {
+        delete pair.first;
+    }
+    for (auto& pair : pendantStocks) {
+        delete pair.first;
+    }
+    weaponStocks.clear();
+    armorStocks.clear();
+    potionStocks.clear();
+    pendantStocks.clear();
 }

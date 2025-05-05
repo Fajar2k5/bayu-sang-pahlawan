@@ -745,9 +745,8 @@ void IOHandler::showSkillMenu() {
 
 bool pressEnterToContinue() {
   // std::cout << "\nPress Enter to continue...";
-  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Buang karakter sisa
-  char c = std::cin.get(); // Tangkap satu karakter
-  return c == '\n'; // Hanya lanjut jika yang ditekan adalah Enter
+  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+  return true;
 }
 
 string inputName() {

@@ -9,7 +9,7 @@ unique_ptr<ISource> ModifierCreator::createSource(FileReader &reader, const stri
     if (sourceType == "constant") {
         int base;
         success &= reader.getNextInt(base);
-        return make_unique<ConstantSource>();
+        return make_unique<ConstantSource>(base);
     } else if (sourceType == "basicdamage") {
         double multiplier;
         success &= reader.getNextDouble(multiplier);

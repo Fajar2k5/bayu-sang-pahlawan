@@ -12,6 +12,7 @@
 #include "../inventory/Inventory.hpp"
 #include "../unit/character/character.hpp"
 #include "../config/FileReader.hpp"
+#include "../config/FileWriter.hpp"
 #include "../items/ItemFactory.hpp"
 #include "ShopException.hpp"
 #include "../config/ConfigExceptions.hpp"
@@ -27,6 +28,7 @@ private:
 
 public:
     Shop();
+    ~Shop();
 
     const std::map<Item*, int>& getWeaponStocks() const;
     const std::map<Item*, int>& getArmorStocks() const;
@@ -34,6 +36,7 @@ public:
     const std::map<Item*, int>& getPendantStocks() const;
     const std::map<std::string, int>& getItemPrices() const;
 
+    void saveToFile(const std::string& filePath);
     void loadFromFile(const std::string& filePath);
 
     void restock();
@@ -44,6 +47,7 @@ public:
     void loadShop();
     void addStock(Item* item, int amount);
     int calculateStats(int baseDamage, string rarity) const;
+    void resetShop();
     
 };
 

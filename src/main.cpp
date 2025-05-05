@@ -22,6 +22,7 @@
 #include <iomanip>
 #include <thread>
 #include <algorithm>
+#include <filesystem>
 #include "../include/ui/IOHandler.hpp"
 #include <queue>
 
@@ -169,7 +170,6 @@ int main() {
     Mage::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Necromancer::skillTree = SkillTree::growTreeFromFile("data/tree.txt");
     Shop shop;
-    shop.loadFromFile("data/shop.txt");
     MobFactory::registerMobsFromFile("data/mobs.txt");
 
     BasicMob mob = MobFactory::createRandomBasicMob();
@@ -209,6 +209,7 @@ int main() {
                 if (pressEnterToContinue()) {
                     clearScreen();
                     character = createCharacter();
+                    shop.loadFromFile("data/shop.txt");
                     // for (int i = 0; i < 100; i++) {
                     //     character->levelUp();
                     // }
@@ -231,6 +232,7 @@ int main() {
                     std::string equipmentFilePath = std::string(folderPath) + "/equipment.txt";
                     std::string backpackFilePath = std::string(folderPath) + "/backpack.txt";
                     std::string characterFilePath = std::string(folderPath) + "/character.txt";
+                    std::string shopFilePath = std::string(folderPath) + "/shop.txt";
                     try{
                         character = CharacterCreator::createCharacterFromFile(characterFilePath).release();
                         character->display();
@@ -261,8 +263,15 @@ int main() {
                     } catch (const exception& e) {
                         IOHandler::showMessage(std::string("Failed to load backpack: ") + e.what());
                     }
+
+                    try {
+                        shop.loadFromFile(shopFilePath);
+                        IOHandler::showMessage("Shop successfully loaded!");
+                    } catch (const exception& e) {
+                        IOHandler::showMessage(std::string("Failed to load shop: ") + e.what());
+                    }
+
                     player.push(character);
-                    // character->addGold(100000);
                     if (player.empty()) throw std::runtime_error("Player queue is empty.");
                     if (player.front() == nullptr) throw std::runtime_error("Player character is null.");
                 break;
@@ -453,9 +462,12 @@ int main() {
                 shop.display("Weapon");
                 try {
                     int totalItems = shop.getWeaponStocks().size();
-                    std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                    std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
                     string index, itemID,amount,rarity;
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -487,10 +499,13 @@ int main() {
             } else if (choice == 1) {
                 shop.display("Armor");
                 int totalItems = shop.getArmorStocks().size();
-                std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kemabli): \n";
                 string index, itemID,amount,rarity;
                 try {
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -523,9 +538,12 @@ int main() {
                 shop.display("Potion");
                 try {
                     int totalItems = shop.getPotionStocks().size();
-                    std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                    std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
                     string index, itemID,amount,rarity;
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -558,9 +576,12 @@ int main() {
                 shop.display("Pendant");
                 try {
                     int totalItems = shop.getPendantStocks().size();
-                    std::cout << "Pilih nomor item yang ingin dibeli: \n";
+                    std::cout << "Pilih nomor item yang ingin dibeli (atau back untuk kembali): \n";
                     string index, itemID,amount,rarity;
                     cin >> index;
+                    if (index == "back") {
+                        break;
+                    }
                     int indexInt = std::stoi(index);
                     indexInt--;
                     if (indexInt < 0 || indexInt >= totalItems) {
@@ -591,11 +612,19 @@ int main() {
                 pressEnterToContinue();
             } else if (choice == 4) {
                 character->getInventory().displayBackpack();
-                std::cout << "Enter the item ID and amount of the item you want to sell: \n";
+                std::cout << "Enter the item ID of the item you want to sell (atau back untuk kembali): \n";
                 string itemID, amount;
-                cin >> itemID >> amount;
-                int amountInt = std::stoi(amount);
                 try {
+                    cin >> itemID;
+                    if (itemID == "back") {
+                        break;
+                    }
+                    std::cout << "Enter the amount of the item you want to sell: \n";
+                    cin >> amount;
+                    if (amount == "back") {
+                        break;
+                    }
+                    int amountInt = std::stoi(amount);
                     shop.sellItem(*character, itemID, character->getInventory(), amountInt);
                 } catch (const ShopException& e) {
                     std::cout << e.what() << std::endl;
@@ -835,6 +864,11 @@ int main() {
                                     character->addSkill(newSkill);
                                     character->addMastery(-newSkill->getMasteryCost());
                                     cout << "You have learned " << newSkill->getName() << endl;
+                                    Skill* parentSkill = character->getSkillTree().findNodeWithSkill(newSkill->getId())->getParent()->getSkill().get();
+                                    if (character->getSkillTree().isForgettable(parentSkill, character->getSkills())) {
+                                        character->removeSkill(parentSkill);
+                                        cout << "You have also forgotten " << parentSkill->getName() << endl;
+                                    }
                                 }
                                 cout << endl << "> Press Enter to continue" << endl;
                                 if (pressEnterToContinue()) {
@@ -859,9 +893,30 @@ int main() {
                 string characterSave = saveFilePath + "/character.txt";
                 string backpackSave = saveFilePath + "/backpack.txt";
                 string equipmentSave = saveFilePath + "/equipment.txt";
+                string shopSave = saveFilePath + "/shop.txt";
+                if (filesystem::exists(saveFilePath) && filesystem::is_directory(saveFilePath)) {
+                    if (std::filesystem::exists(characterSave) && std::filesystem::is_regular_file(characterSave)) {
+                        std::filesystem::remove(characterSave);
+                    }
+                    if (std::filesystem::exists(backpackSave) && std::filesystem::is_regular_file(backpackSave)) {
+                        std::filesystem::remove(backpackSave);
+                    }
+                    if (std::filesystem::exists(equipmentSave) && std::filesystem::is_regular_file(equipmentSave)) {
+                        std::filesystem::remove(equipmentSave);
+                    }
+                    if (std::filesystem::exists(shopSave) && std::filesystem::is_regular_file(shopSave)) {
+                        std::filesystem::remove(shopSave);
+                    }
+                } else if (filesystem::exists(saveFilePath) && !filesystem::is_directory(saveFilePath)) {
+                    cli_menu::runBattleMenu(cli_menu::okayStringV, "That is already a file.", player.front());
+                    break;
+                } else {
+                    std::filesystem::create_directory(saveFilePath);
+                }
                 CharacterCreator::saveCharacterToFile(*character, characterSave);
                 character->getInventory().saveBackpackToFile(backpackSave);
                 character->getInventory().saveEquipmentToFile(equipmentSave);
+                shop.saveToFile(shopSave);
             }
             else {
                 // cli_menu::err_msg = "Invalid choice. Please try again.";
@@ -1022,9 +1077,9 @@ int main() {
                                         unitsPointerV.push_back(unit);
                                     }
 
-                                    cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
+                                    int targetNum = cli_menu::runBattleMenu(unitsV, ally->getName() + "Choose a target\nto use the skill to", ally, unitsPointerV);
                                     
-                                    dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(ally, target);
+                                    dung->getCurrentChamber()->getBattle()->currentTurnUseSkillTo(unitsPointerV[targetNum], target);
                                     cli_menu::runBattleMenu(cli_menu::okayStringV, ally->getName() + " used\n" + target->getName(), ally);
                                     while (allyChar->getExp() >= allyChar->getExpToLevelUp()) {
                                         // expRemainder = allyChar->getExp() - allyChar->getExpToLevelUp();

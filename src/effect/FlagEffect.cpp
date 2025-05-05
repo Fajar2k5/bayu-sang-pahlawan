@@ -1,0 +1,37 @@
+#include "../../include/effect/FlagEffect.hpp"
+
+FlagEffect::FlagEffect() : Effect() {
+    this->effectType = "flag";
+    this->flag = "None";
+}
+
+FlagEffect::FlagEffect(string id, string name, int level, string description, Unit* source, int duration, string flag) : 
+                Effect(id, name, level, "flag", description, source, duration) {
+    this->flag = flag;
+}
+
+FlagEffect::FlagEffect(const FlagEffect& other) : Effect(other) {
+    this->flag = other.flag;
+}
+
+FlagEffect::~FlagEffect() {}
+
+FlagEffect& FlagEffect::operator=(const FlagEffect& other) {
+    Effect::operator=(other);
+    this->flag = other.flag;
+    return *this;
+}
+
+void FlagEffect::display() const {
+    Effect::display();
+}
+
+void FlagEffect::apply(Unit& target) {}
+
+void FlagEffect::onTick(Unit& target) {}
+
+void FlagEffect::remove(Unit& target) {}
+
+unique_ptr<Effect> FlagEffect::clone() const {
+    return make_unique<FlagEffect>(*this);
+}

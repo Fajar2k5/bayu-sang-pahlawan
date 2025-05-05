@@ -20,6 +20,7 @@ public:
     void setRoot(shared_ptr<SkillTreeNode> newRoot);
 
     vector<Skill*> findLearnable(const vector<Skill*> knownSkills);
+    bool isForgettable(Skill* skill, const vector<Skill*> knownSkills);
 
     void addChild(const string& childId, const string& parentId);
 

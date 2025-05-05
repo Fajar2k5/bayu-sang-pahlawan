@@ -1,6 +1,8 @@
 #include "../../include/effect/EffectFactory.hpp"
 #include "../../include/effect/InstantEffect.hpp"
 #include "../../include/effect/DamageOverTimeEffect.hpp"
+#include "../../include/effect/AttributeEffect.hpp"
+#include "../../include/effect/FlagEffect.hpp"
 #include "../../include/config/FileReader.hpp"
 #include "../../include/modifier/ModifierCreator.hpp"
 #include "../../include/config/ConfigExceptions.hpp"
@@ -48,6 +50,24 @@ void EffectFactory::registerEffectFromFile(const string& filePath) {
 
             if (!valid) throw ConfigInvalidException(filePath);
             unique_ptr<Effect> effect = make_unique<DamageOverTimeEffect>(id, name, level, effectType, description, nullptr, duration, move(source), move(amplifier));
+            registerEffect(id, move(effect));
+        } else if (effectType == "attribute") {
+            string attributeName;
+            int bonus;
+            float multiplier;
+            valid &= reader.getNextItem(attributeName);
+            valid &= reader.getNextInt(bonus);
+            valid &= reader.getNextFloat(multiplier);
+
+            if (!valid) throw ConfigInvalidException(filePath);
+            unique_ptr<Effect> effect = make_unique<AttributeEffect>(id, name, level, description, nullptr, duration, attributeName, bonus, multiplier);
+            registerEffect(id, move(effect));
+        } else if (effectType == "flag") {
+            string flag;
+            valid &= reader.getNextItem(flag);
+
+            if (!valid) throw ConfigInvalidException(filePath);
+            unique_ptr<Effect> effect = make_unique<FlagEffect>(id, name, level, description, nullptr, duration, flag);
             registerEffect(id, move(effect));
         }
 

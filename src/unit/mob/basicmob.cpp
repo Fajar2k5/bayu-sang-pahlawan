@@ -5,7 +5,6 @@
 #include "../../../include/unit/stats.hpp"
 
 BasicMob::BasicMob() : Mob() {
-    this->mobType = "Basic";
     this->currentHealth /= 2;
     this->currentMana /= 2;
     this->maxHealth = Attribute<int>(50);
@@ -70,7 +69,7 @@ void BasicMob::display() {
     cout << "Basic Mob" << endl;
     cout << "Name : " << this->name << endl;
     cout << "Level : " << this->level << endl;
-    cout << "Mob Type : " << this->mobType << endl;
+    cout << "Mob Type : " << this->getMobType() << endl;
 }
 
 BasicMob* BasicMob::clone() const {
