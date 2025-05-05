@@ -94,7 +94,7 @@ void Assassin::levelUp() {
     this->expToLevelUp = this->expToLevelUp * 1.1;
     this->criticalChance += 1;
     this->criticalMultiplier += 0.05;
-    this->mastery = ((int) level / 3) + 1; 
+    this->mastery += (((int) level / 3) + 1); 
     this->currentHealth = this->maxHealth.calculateValue();
     this->currentMana = this->maxMana.calculateValue();
 }

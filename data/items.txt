@@ -1,7 +1,69 @@
-drag_helmet "Dragon Helmet" Armor S Helmet 30 -
-drag_sword "Dragon Sword" Weapon A 20 fire -
-fire_pot "Fire Potion" Potion A -
-fire_pendant "Fire Pendant" Pendant S -
-bayu_helmet "Bayu's Helmet" Armor S Helmet 99 -
-bayu_leggings "Bayu's Kolor" Armor S Legging 99 -
-bayu_chestplate "Bayu's Kutang" Armor S Chestplate 99 -
+BHE "Bayu's Helmet" Armor S Helmet 99 -
+BKO "Bayu's Kolor" Armor S Legging 99 -
+BKU "Bayu's Kutang" Armor S Chestplate 99 -
+HMA "Hallowed Mask" Armor A Helmet 30 -
+HPM "Hallowed Plate Mail" Armor A Chestplate 45 -
+HGR "Hallowed Greaves" Armor A Legging 30 -
+RAM "Radiant Armor" Armor A Chestplate 40 -
+GMA "Chlorophyte Mask" Armor B Helmet 20 -
+GPM "Chlorophyte Plate Mail" Armor B Chestplate 35 -
+GGR "Chlorophyte Greaves" Armor B Legging 20 -
+AMA "Adamantine Helmet" Armor C Helmet 15 -
+APM "Adamantine Plate Mail" Armor C Chestplate 28 -
+AGR "Adamantine Greaves" Armor C Legging 15 -
+ECL "Cloak of Elvenkind" Armor C Chestplate 5 invisible -
+VHA "Viking Hat" Armor D Helmet 5 -
+CMA "Chain mail shirt" Armor D Chestplate 10 -
+CGR "Chain mail greaves" Armor D Legging 5 -
+LMA "Leather Cap" Armor E Helmet 2 -
+LPM "Leather Armor" Armor E Chestplate 5 -
+LGR "Leather Greaves" Armor E Legging 3 -
+TPR "Terraprisma" Weapon S 90 -
+MMR "Meowmere" Weapon S 85 -
+LON "Spear of Longinus" Weapon S 70 stun -
+DSW "Dragon Sword" Weapon A 40 fire -
+VOR "Vorpal Sword" Weapon A 60 -
+GRI "Arcane Grimoire" Weapon A 45 stun -
+STA "Star Razor" Weapon A 52 poison -
+ACH "Acheron Blade" Weapon B 37 bone -
+RAD "Radiance" Weapon B 35 fire -
+MAN "Manta Style" Weapon B 29 invisible -
+VEN "Venom Dagger" Weapon C 25 poison - 
+ORB "Ominous Orb" Weapon C 26 -
+MAC "Glowing mace" Weapon C 26 -
+WAR "War hammer" Weapon C 17 -
+BAT "Battleaxe" Weapon D 10 -
+MOR "Morning star" Weapon D 9 -
+SCI "Scimitar" Weapon D 7 -
+SHI "Shillelagh" Weapon D 7 -
+QUA "Quarterstaff" Weapon E 2 -
+SHO "Shortsword" Weapon E 2 -
+JAV "Javelin" Weapon E 1 -
+WAN "Wand" Weapon E 1 -
+DAR "Dart" Weapon E 1 -
+VEC "Hand of Vecna" Pendant S -
+HOL "Pendant of Light" Pendant S -
+FIR "Fire Pendant" Pendant S -
+LIO "Lionheart" Pendant A -
+SMN "Shimenawa's Reminiscence" Pendant A -
+LOF "Flower of Paradise Lost" Pendant A -
+RNG "The One Ring" Pendant A -
+VAM "Amulet of Vitality" Pendant A -
+WAM "Winter Amulet" Pendant B -
+POR "Prismatic Orb" Pendant B -
+VCI "Vine Circlet" Pendant C -
+BAS "Ring of Basilius" Pendant C -
+MWA "Magic Wand" Pendant D -
+ECR "Elemental Crystal" Pendant E -
+FRP "Fire Potion" Potion A -
+INV "Invisibility Potion" Potion A -
+IMP "Potion of Immunity" Potion B -
+TOX "Toxic" Potion C poison -
+LHP "Large Healing Potion" Potion A -
+HLP "Healing Potion" Potion C -
+HLS "Healing Salve" Potion E -
+LRO "Large Refresher Orb" Potion A -
+REO "Refresher Orb" Potion C -
+RES "Refresher Shard" Potion E - 
+XAT "Attack X" Potion C -
+XDF "Defense X" Potion C -

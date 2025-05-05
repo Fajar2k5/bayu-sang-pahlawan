@@ -266,6 +266,11 @@ void Battle::currentTurnAttack(Unit* target) {
 
         allyTurns.front()->attack(*target);
         if (target->getCurrentHealth() <= 0) {
+            Mob* mob = dynamic_cast<Mob*>(target);
+            Character* chara = dynamic_cast<Character*>(allyTurns.front());
+            chara->addExp(mob->getExpDrop());
+            BattleLogs::addLog(mob->getName() + " dropped " + std::to_string(mob->getExpDrop()) + " exp");
+            mob->dropLoot(chara->getInventory());
             removeEnemy(target);
         }
     } else {

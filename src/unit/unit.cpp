@@ -167,7 +167,7 @@ int Unit::calculateDamage(int attackDamage, float defense) {
     {
         return 0;
     }
-    float k = 10;
+    float k = 50;
     return (int) attackDamage * (1.0 / (1.0 + (defense / k)));
 }
 
@@ -297,6 +297,22 @@ string Unit::generateManaBar() {
     std::string color = BLUE;
     std::string barChar = u8"▇";
 
+    std::string manaBar = "|" + color;
+
+    for (int i = 0; i < filledBars; ++i) {
+        manaBar += barChar;
+    }
+
+    manaBar += RESET;
+
+    for (int i = 0; i < emptyBars; ++i) {
+        manaBar += " ";
+    }
+
+    manaBar += "| " + std::to_string(currentMana) + "/" +
+               std::to_string(maxMana.calculateValue());
+
+    return manaBar;
     std::string manaBar = "|" + color;
 
     for (int i = 0; i < filledBars; ++i) {
